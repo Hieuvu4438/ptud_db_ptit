@@ -67,7 +67,7 @@ for (const q of ALL_QUESTIONS) {
     if (!trimmed) {
       fail(`Question ${q.id} option ${idx} is empty`);
     }
-    const norm = normalizeText(trimmed);
+    const norm = trimmed.toLowerCase().replace(/\s+/g, ' ');
     if (optSet.has(norm)) {
       fail(`Question ${q.id} has duplicate options`);
     }
