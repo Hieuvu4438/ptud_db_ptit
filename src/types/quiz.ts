@@ -1,0 +1,127 @@
+export type TopicId =
+  | 'MAD-MVP'
+  | 'MAD-ARCH'
+  | 'MAD-TEAM'
+  | 'MAD-UXUI'
+  | 'MAD-FLOW'
+  | 'MAD-API'
+  | 'MAD-DATA'
+  | 'MAD-ASYNC'
+  | 'MAD-DEVICE'
+  | 'MAD-SEC'
+  | 'MAD-TEST'
+  | 'MAD-RELEASE';
+
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
+export interface Topic {
+  id: TopicId;
+  order: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  keywords: readonly string[];
+  studyGuide: string;
+}
+
+export interface Question {
+  id: string;
+  topicId: TopicId;
+  difficulty: Difficulty;
+  keywords: readonly string[];
+  question: string;
+  codeSnippet?: string;
+  options: readonly [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+  theory: string;
+  examTip: string;
+}
+
+export type StudyMode = 'practice' | 'exam' | 'wrong-review' | 'bookmarked' | 'keyword';
+
+export type DifficultyFilter = 'all' | Difficulty;
+
+export type QuestionStatusFilter = 'all' | 'unseen' | 'wrong' | 'bookmarked';
+
+export interface SessionQuestionItem {
+  questionId: string;
+  /** Maps displayed option slot (0..3) -> original option index (0..3) */
+  optionOrder: readonly [number, number, number, number];
+}
+
+export interface QuestionAttempt {
+  /** Displayed option index chosen by the user (0..3), or null if unselected */
+  selectedDisplayIndex: number | null;
+  /** True once the answer has been checked (immediately in practice, or upon submit in exam) */
+  checked: boolean;
+  /** True/false once checked, null before check */
+  isCorrect: boolean | null;
+  /** User flagged this question inside the current session */
+  flagged: boolean;
+  checkedAt?: number;
+}
+
+export interface QuizSession {
+  id: string;
+  mode: StudyMode;
+  title: string;
+  subtitle: string;
+  topicId?: TopicId;
+  keyword?: string;
+  difficultyFilter: DifficultyFilter;
+  items: SessionQuestionItem[];
+  attempts: Record<string, QuestionAttempt>;
+  currentIndex: number;
+  startedAt: number;
+  updatedAt: number;
+  /** Set for exam mode (in seconds) */
+  timeLimitSeconds?: number;
+  /** Remaining countdown seconds for exam mode */
+  remainingSeconds?: number;
+  completed: boolean;
+  completedAt?: number;
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+}
+
+export interface QuestionStat {
+  attempts: number;
+  correct: number;
+  lastCorrect: boolean;
+  lastSeenAt: number;
+  inWrongBank: boolean;
+}
+
+export interface SessionHistoryEntry {
+  id: string;
+  mode: StudyMode;
+  title: string;
+  topicId?: TopicId;
+  totalQuestions: number;
+  answeredCount: number;
+  correctCount: number;
+  accuracyPercent: number;
+  scoreOutOf10: number;
+  durationSeconds: number;
+  completedAt: number;
+}
+
+export interface UserPreferences {
+  theme: 'light' | 'dark';
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  autoShowExplanation: boolean;
+  removeWrongWhenCorrect: boolean;
+}
+
+export interface UserProgressStore {
+  version: 1;
+  activeSession: QuizSession | null;
+  questionStats: Record<string, QuestionStat>;
+  bookmarks: string[];
+  history: SessionHistoryEntry[];
+  /** ISO date strings YYYY-MM-DD when the user answered at least one question */
+  studyDays: string[];
+  preferences: UserPreferences;
+}
