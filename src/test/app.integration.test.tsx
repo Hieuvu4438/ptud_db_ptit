@@ -80,7 +80,8 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: /Thi thử Tổng hợp/i }));
-    await user.click(screen.getByRole('button', { name: /Bắt đầu làm bài thi/i }));
+    const startExamBtn = await screen.findByRole('button', { name: /Bắt đầu làm bài thi/i });
+    await user.click(startExamBtn);
 
     expect(screen.getByRole('timer')).toBeInTheDocument();
 
@@ -91,19 +92,36 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     const dialog = screen.getByRole('dialog');
     await user.click(within(dialog).getByRole('button', { name: /Nộp bài ngay/i }));
 
-    expect(screen.getByText(/Điểm hệ 10 PTIT/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Điểm hệ 10 PTIT/i)).toBeInTheDocument();
     expect(screen.getByText(/Phân tích kết quả theo chủ đề/i)).toBeInTheDocument();
   });
 
-  it('searches and filters questions by keyword in Study Hub', async () => {
+  it('searches with accent folding in Study Hub and avoids Enter hijacking on header buttons', async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    // Enter quiz, select option 1, focus Theme button in header, press Enter -> should NOT check answer
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
+    await user.click(practiceButtons[0]);
+    fireEvent.keyDown(window, { key: '1' });
+
+    const themeBtn = screen.getByRole('button', { name: /Chuyển sang giao diện/i });
+    themeBtn.focus();
+    fireEvent.keyDown(themeBtn, { key: 'Enter' });
+    expect(screen.queryByText(/Lý thuyết cốt lõi cần nắm/i)).not.toBeInTheDocument();
+
+    // Repeat Enter does not trigger check either
+    fireEvent.keyDown(window, { key: 'Enter', repeat: true });
+    expect(screen.queryByText(/Lý thuyết cốt lõi cần nắm/i)).not.toBeInTheDocument();
+
+    // Navigate to Study Hub and test accent-insensitive search ("vong doi" matches "vòng đời")
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' });
     await user.click(within(nav).getByRole('button', { name: /Từ khóa & Tra cứu/i }));
 
-    const searchInput = screen.getByRole('searchbox', { name: /Tìm kiếm câu hỏi và lý thuyết/i });
-    await user.type(searchInput, 'Crashlytics');
+    const searchInput = await screen.findByRole('searchbox', {
+      name: /Tìm kiếm câu hỏi và lý thuyết/i,
+    });
+    await user.type(searchInput, 'vong doi');
 
     expect(screen.getByText(/Tìm thấy/i)).toBeInTheDocument();
     const revealButtons = screen.getAllByRole('button', { name: /Xem đáp án & lý thuyết/i });

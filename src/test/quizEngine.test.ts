@@ -125,4 +125,50 @@ describe('Quiz Engine & Persistence', () => {
     const bad = parseImportedProgressJson('{not-json', validIds);
     expect(bad.ok).toBe(false);
   });
+
+  it('defends against hostile/corrupted JSON import payloads (missing scoreOutOf10, bad optionOrder, NaN, proto keys)', () => {
+    const validIds = new Set(ALL_QUESTIONS.map((q) => q.id));
+    const qId = ALL_QUESTIONS[0].id;
+    const hostilePayload = JSON.stringify({
+      version: 1,
+      activeSession: {
+        id: 'sess_bad',
+        mode: 'practice',
+        title: 'Bad Session',
+        items: [
+          { questionId: qId, optionOrder: [0, 0, 0, 0] }, // invalid duplicate optionOrder
+          { questionId: qId, optionOrder: [0.5, 1, 2, 3] }, // invalid float
+          { questionId: qId, optionOrder: [3, 2, 1, 0] }, // valid
+          { questionId: qId, optionOrder: [0, 1, 2, 3] }, // duplicate questionId -> ignored
+        ],
+        attempts: {
+          [qId]: { selectedDisplayIndex: 1.5, checked: true, isCorrect: null, flagged: true },
+        },
+        remainingSeconds: -50,
+      },
+      questionStats: {
+        constructor: { attempts: 99, correct: 99 },
+        [qId]: { attempts: 3, correct: 999, lastCorrect: true, lastSeenAt: -10, inWrongBank: false },
+      },
+      history: [
+        { id: 'h1', title: 'Missing score', totalQuestions: 10, completedAt: Date.now() },
+        { id: 'h1', title: 'Duplicate id', totalQuestions: 10, completedAt: Date.now() },
+      ],
+    });
+
+    const parsed = parseImportedProgressJson(hostilePayload, validIds);
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    const s = parsed.store;
+    expect(s.activeSession?.items).toHaveLength(1);
+    expect(s.activeSession?.items[0].optionOrder).toEqual([3, 2, 1, 0]);
+    expect(s.activeSession?.attempts[qId].selectedDisplayIndex).toBeNull();
+    expect(s.activeSession?.attempts[qId].checked).toBe(false);
+    expect(s.questionStats[qId].correct).toBe(3); // clamped <= attempts
+    expect(Object.prototype.hasOwnProperty.call(s.questionStats, 'constructor')).toBe(false);
+    expect(s.history).toHaveLength(1);
+    expect(s.history[0].scoreOutOf10).toBe(0);
+    expect(formatTimer(Number.NaN)).toBe('00:00');
+  });
 });
