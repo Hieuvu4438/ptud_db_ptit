@@ -1,5 +1,6 @@
 import type { Question, QuestionBankId, RawQuestion, TopicId } from '../../types/quiz';
 import { MAD_API_QUESTIONS } from './madApi';
+import { PTIT_PHOTO_QUESTIONS } from './photoQuestions';
 import { MAD_ARCH_QUESTIONS } from './madArch';
 import { MAD_ASYNC_QUESTIONS } from './madAsync';
 import { MAD_DATA_QUESTIONS } from './madData';
@@ -28,7 +29,7 @@ function tagBank(list: readonly RawQuestion[], bankId: QuestionBankId): Question
   return list.map((q) => ({ ...q, bankId }));
 }
 
-export const PTIT_QUESTIONS_BY_TOPIC: Record<TopicId, readonly Question[]> = {
+export const PTIT_BASE_QUESTIONS_BY_TOPIC: Record<TopicId, readonly Question[]> = {
   'MAD-MVP': tagBank(MAD_MVP_QUESTIONS, 'ptit-curated'),
   'MAD-ARCH': tagBank(MAD_ARCH_QUESTIONS, 'ptit-curated'),
   'MAD-TEAM': tagBank(MAD_TEAM_QUESTIONS, 'ptit-curated'),
@@ -42,6 +43,16 @@ export const PTIT_QUESTIONS_BY_TOPIC: Record<TopicId, readonly Question[]> = {
   'MAD-TEST': tagBank(MAD_TEST_QUESTIONS, 'ptit-curated'),
   'MAD-RELEASE': tagBank(MAD_RELEASE_QUESTIONS, 'ptit-curated'),
 };
+
+const photoQuestions = tagBank(PTIT_PHOTO_QUESTIONS, 'ptit-curated');
+
+export const PTIT_QUESTIONS_BY_TOPIC = { ...PTIT_BASE_QUESTIONS_BY_TOPIC };
+for (const question of photoQuestions) {
+  PTIT_QUESTIONS_BY_TOPIC[question.topicId] = [
+    ...PTIT_QUESTIONS_BY_TOPIC[question.topicId],
+    question,
+  ];
+}
 
 export const SOURCED_QUESTIONS_BY_TOPIC: Record<TopicId, readonly Question[]> = {
   'MAD-MVP': tagBank(SRC_MVP_QUESTIONS, 'official-sources'),

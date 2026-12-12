@@ -1,4 +1,6 @@
+import { QUESTION_MAP } from '../data/questions';
 import { TOPIC_MAP } from '../data/topics';
+import { isOptionIndex } from './answers';
 import type {
   QuestionBankFilter,
   QuizSession,
@@ -130,14 +132,15 @@ function sanitizeSession(
     const a = Object.prototype.hasOwnProperty.call(rawAttempts, item.questionId)
       ? rawAttempts[item.questionId]
       : undefined;
+    const multiple = Boolean(QUESTION_MAP[item.questionId]?.correctIndices);
     if (isObject(a)) {
-      const selectedDisplayIndex =
-        typeof a.selectedDisplayIndex === 'number' &&
-        Number.isInteger(a.selectedDisplayIndex) &&
-        a.selectedDisplayIndex >= 0 &&
-        a.selectedDisplayIndex <= 3
-          ? a.selectedDisplayIndex
-          : null;
+      const selectedDisplayIndex = !multiple && isOptionIndex(a.selectedDisplayIndex)
+        ? a.selectedDisplayIndex
+        : null;
+      const savedSelections = Array.isArray(a.selectedDisplayIndices)
+        ? a.selectedDisplayIndices.filter(isOptionIndex)
+        : [];
+      const selectedDisplayIndices = multiple ? [...new Set(savedSelections)] : undefined;
       const rawChecked = Boolean(a.checked);
       const rawIsCorrect = typeof a.isCorrect === 'boolean' ? a.isCorrect : null;
       const checked = rawChecked && rawIsCorrect !== null;
@@ -145,6 +148,7 @@ function sanitizeSession(
 
       attempts[item.questionId] = {
         selectedDisplayIndex,
+        selectedDisplayIndices,
         checked,
         isCorrect,
         flagged: Boolean(a.flagged),
@@ -156,6 +160,7 @@ function sanitizeSession(
     } else {
       attempts[item.questionId] = {
         selectedDisplayIndex: null,
+        selectedDisplayIndices: multiple ? [] : undefined,
         checked: false,
         isCorrect: null,
         flagged: false,

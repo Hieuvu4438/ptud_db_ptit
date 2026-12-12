@@ -6,7 +6,7 @@ export const QUESTION_BANKS: readonly QuestionBankInfo[] = [
     shortLabel: 'Bộ 1 · Biên soạn PTIT',
     title: 'Bộ Biên soạn Chuẩn đề cương PTIT',
     description:
-      '360 câu hỏi biên soạn bám sát 12 chủ đề và 100% từ khóa đề cương môn Phát triển Ứng dụng Di động, giàu tình huống thực chiến Kotlin/Android/iOS và bẫy phòng thi.',
+      'Câu hỏi biên soạn theo 12 chủ đề đề cương môn Phát triển Ứng dụng Di động, bổ sung bài ôn từ ảnh đề và tài liệu kiểm chứng.',
     attribution: 'Biên soạn & rà soát chuyên sâu theo đề cương MAD PTIT',
   },
   {

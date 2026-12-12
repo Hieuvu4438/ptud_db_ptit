@@ -14,6 +14,7 @@ import {
 import { QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPIC_MAP, TOPICS } from '../data/topics';
+import { getCorrectOptionIndices } from '../lib/answers';
 import { foldVietnameseAccents } from '../lib/shuffle';
 import type { Question, QuestionBankFilter, TopicId } from '../types/quiz';
 import { BankBadge, SourceCitationBox } from './SourceCitationBox';
@@ -387,7 +388,7 @@ export function StudyHubView({
 
                 <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {q.options.map((opt, idx) => {
-                    const isRight = revealed && idx === q.correctIndex;
+                    const isRight = revealed && getCorrectOptionIndices(q).includes(idx);
                     return (
                       <li
                         key={idx}

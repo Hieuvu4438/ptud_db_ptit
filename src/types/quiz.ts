@@ -43,6 +43,8 @@ export interface Topic {
   studyGuide: string;
 }
 
+export type OptionIndex = 0 | 1 | 2 | 3;
+
 export interface RawQuestion {
   id: string;
   topicId: TopicId;
@@ -51,7 +53,10 @@ export interface RawQuestion {
   question: string;
   codeSnippet?: string;
   options: readonly [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
+  correctIndex: OptionIndex;
+  /** Complete answer key for a question with multiple correct options. */
+  correctIndices?: readonly [OptionIndex, OptionIndex, ...OptionIndex[]];
+  hint?: string;
   explanation: string;
   theory: string;
   examTip: string;
@@ -76,7 +81,9 @@ export interface SessionQuestionItem {
 
 export interface QuestionAttempt {
   /** Displayed option index chosen by the user (0..3), or null if unselected */
-  selectedDisplayIndex: number | null;
+  selectedDisplayIndex: OptionIndex | null;
+  /** Selected display slots for a multiple-answer question. */
+  selectedDisplayIndices?: readonly OptionIndex[];
   /** True once the answer has been checked (immediately in practice, or upon submit in exam) */
   checked: boolean;
   /** True/false once checked, null before check */

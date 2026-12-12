@@ -22,7 +22,8 @@ import {
 import { QUESTION_MAP } from '../data/questions';
 import { TOPIC_MAP } from '../data/topics';
 import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
-import { formatTimer, getDisplayedCorrectIndex } from '../lib/shuffle';
+import { getCorrectOptionIndices, getSelectedDisplayIndices, hasSelectedOptions } from '../lib/answers';
+import { formatTimer } from '../lib/shuffle';
 import type { QuizSession } from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
 import { QuestionNavigator } from './QuestionNavigator';
@@ -117,7 +118,7 @@ export function QuizView({
     for (const item of session.items) {
       const a = session.attempts[item.questionId];
       if (!a) continue;
-      if (a.selectedDisplayIndex !== null) answered += 1;
+      if (hasSelectedOptions(a)) answered += 1;
       if (a.checked) {
         checked += 1;
         if (a.isCorrect) correct += 1;
@@ -151,7 +152,7 @@ export function QuizView({
 
     // Immediate-check modes (practice / wrong-review / bookmarked / keyword)
     if (!attempt.checked) {
-      if (attempt.selectedDisplayIndex !== null) {
+      if (hasSelectedOptions(attempt)) {
         onCheckAnswer(question.id);
       }
     } else if (!isLastQuestion) {
@@ -236,7 +237,12 @@ export function QuizView({
     );
   }
 
-  const correctDisplayIndex = getDisplayedCorrectIndex(question, currentItem.optionOrder);
+  const multiple = Boolean(question.correctIndices);
+  const correctOptions = getCorrectOptionIndices(question);
+  const correctLetters = currentItem.optionOrder.flatMap((index, displayIndex) =>
+    correctOptions.includes(index) ? [OPTION_LETTERS[displayIndex]] : []
+  ).join(', ');
+  const selectedOptions = getSelectedDisplayIndices(attempt);
   const topic = TOPIC_MAP[question.topicId];
   const diffMeta = DIFFICULTY_META[question.difficulty];
 
@@ -480,15 +486,21 @@ export function QuizView({
             )}
 
             {/* Answer Options */}
+            {multiple && (
+              <p id="multiple-answer-help" className="mt-5 text-sm font-medium text-[var(--text-secondary)]">
+                Chọn tất cả phương án đúng
+              </p>
+            )}
             <div
               className="mt-6 space-y-2.5"
-              role="radiogroup"
+              role={multiple ? 'group' : 'radiogroup'}
               aria-label="Các phương án trả lời"
+              aria-describedby={multiple ? 'multiple-answer-help' : undefined}
             >
               {currentItem.optionOrder.map((originalIdx, displayIdx) => {
                 const optionText = question.options[originalIdx];
-                const isSelected = attempt.selectedDisplayIndex === displayIdx;
-                const isCorrectOption = displayIdx === correctDisplayIndex;
+                const isSelected = selectedOptions.some((index) => index === displayIdx);
+                const isCorrectOption = correctOptions.includes(originalIdx);
                 const isLocked = session.mode !== 'exam' && attempt.checked;
 
                 let containerStyle =
@@ -525,7 +537,7 @@ export function QuizView({
                   <button
                     key={`${question.id}-${originalIdx}`}
                     type="button"
-                    role="radio"
+                    role={multiple ? 'checkbox' : 'radio'}
                     data-kb-option="true"
                     aria-checked={isSelected}
                     disabled={isLocked}
@@ -547,6 +559,7 @@ export function QuizView({
                         <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--success)]">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span className="hidden sm:inline">{statusTag.text}</span>
+                          {multiple && !isSelected && <span>· Bỏ sót</span>}
                         </span>
                       )}
                       {statusTag?.type === 'wrong' && (
@@ -554,6 +567,9 @@ export function QuizView({
                           <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           <span className="hidden sm:inline">{statusTag.text}</span>
                         </span>
+                      )}
+                      {!attempt.checked && multiple && isSelected && (
+                        <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                       )}
                       {!attempt.checked && (
                         <kbd className="kbd-cap hidden opacity-60 group-hover:opacity-100 sm:inline-flex">
@@ -618,7 +634,7 @@ export function QuizView({
                   !attempt.checked ? (
                     <button
                       type="button"
-                      disabled={attempt.selectedDisplayIndex === null}
+                      disabled={!hasSelectedOptions(attempt)}
                       onClick={() => onCheckAnswer(question.id)}
                       className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"
                     >
@@ -669,13 +685,13 @@ export function QuizView({
                     {attempt.isCorrect ? (
                       <>
                         <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                        <span>Chính xác! Đáp án đúng là {OPTION_LETTERS[correctDisplayIndex]}.</span>
+                        <span>Chính xác! Đáp án đúng là {correctLetters}.</span>
                       </>
                     ) : (
                       <>
                         <XCircle className="h-5 w-5" aria-hidden="true" />
                         <span>
-                          Chưa chính xác. Đáp án đúng là {OPTION_LETTERS[correctDisplayIndex]}.
+                          Chưa chính xác. Đáp án đúng là {correctLetters}.
                         </span>
                       </>
                     )}
@@ -695,7 +711,7 @@ export function QuizView({
                     <div>
                       <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                         <BookOpenCheck className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                        <span>Giải thích vì sao chọn {OPTION_LETTERS[correctDisplayIndex]}</span>
+                        <span>Giải thích vì sao chọn {correctLetters}</span>
                       </h3>
                       <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[var(--text-primary)]">
                         {question.explanation}

@@ -18,6 +18,7 @@ import {
 import { QUESTION_BANK_MAP, QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
+import { hasSelectedOptions } from '../lib/answers';
 import { computeStudyStreak, formatDurationVietnamese } from '../lib/shuffle';
 import type {
   DifficultyFilter,
@@ -122,7 +123,7 @@ export function DashboardView({
     if (!activeSession) return null;
     const total = activeSession.items.length;
     const answered = activeSession.items.filter(
-      (item) => activeSession.attempts[item.questionId]?.selectedDisplayIndex !== null
+      (item) => hasSelectedOptions(activeSession.attempts[item.questionId])
     ).length;
     const checked = activeSession.items.filter(
       (item) => activeSession.attempts[item.questionId]?.checked

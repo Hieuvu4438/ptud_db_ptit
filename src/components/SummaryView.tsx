@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { QUESTION_MAP } from '../data/questions';
 import { computeSessionMetrics, STUDY_MODE_LABELS } from '../lib/quizEngine';
-import { formatDurationVietnamese, getDisplayedCorrectIndex } from '../lib/shuffle';
+import { getCorrectOptionIndices, getSelectedDisplayIndices, hasSelectedOptions } from '../lib/answers';
+import { formatDurationVietnamese } from '../lib/shuffle';
 import type { QuizSession, TopicId } from '../types/quiz';
 import { BankBadge, SourceCitationBox } from './SourceCitationBox';
 
@@ -55,7 +56,7 @@ export function SummaryView({
       .filter((entry) => {
         if (!entry.question || !entry.attempt) return false;
         if (reviewFilter === 'wrong') return entry.attempt.isCorrect === false;
-        if (reviewFilter === 'unanswered') return entry.attempt.selectedDisplayIndex === null;
+        if (reviewFilter === 'unanswered') return !hasSelectedOptions(entry.attempt);
         if (reviewFilter === 'correct') return entry.attempt.isCorrect === true;
         if (reviewFilter === 'flagged') return entry.attempt.flagged;
         return true;
@@ -289,7 +290,8 @@ export function SummaryView({
             </div>
           ) : (
             filteredItems.map(({ index, item, question, attempt }) => {
-              const correctDisplayIdx = getDisplayedCorrectIndex(question, item.optionOrder);
+              const correctOptions = getCorrectOptionIndices(question);
+              const selectedOptions = getSelectedDisplayIndices(attempt);
               const isCorrect = attempt.isCorrect === true;
 
               return (
@@ -330,7 +332,7 @@ export function SummaryView({
                         <>
                           <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
-                            {attempt.selectedDisplayIndex === null ? 'Bỏ trống' : 'Sai'}
+                            {!hasSelectedOptions(attempt) ? 'Bỏ trống' : 'Sai'}
                           </span>
                         </>
                       )}
@@ -349,8 +351,8 @@ export function SummaryView({
 
                   <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {item.optionOrder.map((origIdx, dispIdx) => {
-                      const isRight = dispIdx === correctDisplayIdx;
-                      const isChosen = attempt.selectedDisplayIndex === dispIdx;
+                      const isRight = correctOptions.includes(origIdx);
+                      const isChosen = selectedOptions.some((index) => index === dispIdx);
                       let optClass =
                         'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]';
                       if (isRight) {
@@ -370,6 +372,9 @@ export function SummaryView({
                             {OPTION_LETTERS[dispIdx]}.
                           </span>
                           <span className="flex-1 leading-snug">{question.options[origIdx]}</span>
+                          {isRight && question.correctIndices && hasSelectedOptions(attempt) && !isChosen && (
+                            <span className="shrink-0 text-xs font-medium text-[var(--success)]">Bỏ sót</span>
+                          )}
                           {isRight && (
                             <CheckCircle2
                               className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]"
