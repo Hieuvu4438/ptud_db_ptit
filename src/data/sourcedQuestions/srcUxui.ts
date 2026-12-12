@@ -162,8 +162,8 @@ export const SRC_UXUI_QUESTIONS: readonly RawQuestion[] = [
     examTip:
       'Học thuộc từ viết tắt kinh điển của WCAG: P-O-U-R (Perceivable, Operable, Understandable, Robust).',
     source: {
-      name: 'freeCodeCamp Developer Quiz (Accessibility) / W3C WCAG',
-      url: 'https://www.w3.org/TR/WCAG20/#guidelines',
+      name: 'freeCodeCamp Developer Quiz (Accessibility) / MDN WCAG',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG',
       license: 'BSD-3-Clause',
       originalQuestion:
         'What are the four principles under the Web Content Accessibility Guidelines (WCAG) 2.0?',
