@@ -328,6 +328,11 @@ export function StudyHubView({
                       {q.id}
                     </span>
                     <BankBadge bankId={q.bankId} />
+                    {q.correctIndices && (
+                      <span className="rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--info)]">
+                        Chọn nhiều đáp án
+                      </span>
+                    )}
                     {q.keywords.map((kw) => (
                       <span
                         key={kw}

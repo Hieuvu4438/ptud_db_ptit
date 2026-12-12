@@ -280,7 +280,7 @@ export function QuizView({
   async function handleCopyQuestion() {
     if (!question || !currentItem) return;
     const lines = [
-      `[${question.id} - ${question.topicId}] ${question.question}`,
+      `[${question.id} - ${question.topicId}] ${question.question}${question.correctIndices ? ' (Chọn nhiều đáp án)' : ''}`,
       ...(question.codeSnippet ? ['', question.codeSnippet] : []),
       '',
       ...currentItem.optionOrder.map(
@@ -426,6 +426,11 @@ export function QuizView({
                 >
                   {diffMeta.label}
                 </span>
+                {multiple && (
+                  <span className="rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--info)]">
+                    Chọn nhiều đáp án
+                  </span>
+                )}
                 <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
                   · {topic?.title}
                 </span>

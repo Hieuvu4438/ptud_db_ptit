@@ -308,6 +308,11 @@ export function SummaryView({
                         {question.id}
                       </span>
                       <BankBadge bankId={question.bankId} />
+                      {question.correctIndices && (
+                        <span className="rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--info)]">
+                          Chọn nhiều đáp án
+                        </span>
+                      )}
                       {attempt.flagged && (
                         <span className="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-xs font-medium text-[var(--warning)]">
                           <Flag className="h-3 w-3 fill-current" aria-hidden="true" />

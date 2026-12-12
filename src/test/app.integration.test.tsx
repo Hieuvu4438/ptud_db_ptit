@@ -129,7 +129,11 @@ describe('PTIT MAD Prep — Full User Flows, Theory Study, Hints & Keyboard Ergo
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...createEmptyStore(), activeSession }));
     render(<App />);
     await user.click(screen.getByRole('button', { name: /Tiếp tục làm bài/i }));
+    expect(screen.getByText('Chọn nhiều đáp án')).toBeInTheDocument();
     expect(screen.getByText('Chọn tất cả phương án đúng')).toBeInTheDocument();
+    // Hint works seamlessly on multiple-answer questions too
+    fireEvent.keyDown(window, { key: 'h' });
+    expect(screen.getByText(question.hint)).toBeInTheDocument();
     const options = screen.getAllByRole('checkbox');
     const [first, second] = question.correctIndices!;
     await user.click(options[first]);

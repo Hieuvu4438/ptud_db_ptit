@@ -36,7 +36,7 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
-      - name: Validate 600-question banks, anti-bias & theory guides
+      - name: Validate 777-question banks, anti-bias & theory guides
         run: npm run validate:bank
 
       - name: Run unit & integration tests
