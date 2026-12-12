@@ -1,3 +1,4 @@
+import { hasSelectedOptions } from './lib/answers';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { ConfirmDialog } from './components/ConfirmDialog';
@@ -365,7 +366,7 @@ export default function App() {
       .filter((item) => {
         const a = s.attempts[item.questionId];
         if (!a) return false;
-        return a.isCorrect === false || a.selectedDisplayIndex === null;
+        return a.isCorrect === false || !hasSelectedOptions(a);
       })
       .map((item) => QUESTION_MAP[item.questionId])
       .filter((q): q is Question => Boolean(q));

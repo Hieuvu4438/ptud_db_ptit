@@ -64,6 +64,40 @@ describe('Quiz Engine & Persistence', () => {
     expect(triedChange.attempts[firstQ.id].selectedDisplayIndex).toBe(correctDisplayIdx);
   });
 
+  it('grades exactly the selected set after shuffling and restoring a mixed session', () => {
+    const question = QUESTION_MAP['MAD-PHOTO-5264'];
+    const session = createQuizSession({
+      mode: 'exam',
+      title: 'Mock Exam',
+      subtitle: 'Chọn nhiều phương án',
+      questions: [question, ALL_QUESTIONS[0]],
+      shuffleQuestions: false,
+      shuffleOptions: true,
+      rng: () => 0,
+    });
+
+    const order = session.items[0].optionOrder;
+    const [first, second] = question.correctIndices!.map((index) => order.indexOf(index));
+    expect(order).not.toEqual([0, 1, 2, 3]);
+    const distractor = order.findIndex((index) => !question.correctIndices!.some((key) => key === index));
+    const subset = selectOptionInSession(session, question.id, first);
+    expect(submitSession(subset, QUESTION_MAP).gradedIds[0]?.isCorrect).toBe(false);
+    const exact = selectOptionInSession(subset, question.id, second);
+    const extra = selectOptionInSession(exact, question.id, distractor);
+    expect(submitSession(extra, QUESTION_MAP).gradedIds[0]?.isCorrect).toBe(false);
+    const toggled = selectOptionInSession(extra, question.id, distractor);
+    const restored = sanitizeStore({ ...createEmptyStore(), activeSession: toggled }).activeSession!;
+    expect(restored.attempts[question.id].selectedDisplayIndices).toEqual([first, second]);
+    expect(restored.attempts[ALL_QUESTIONS[0].id].selectedDisplayIndex).toBeNull();
+    const result = submitSession(restored, QUESTION_MAP);
+    expect(result.gradedIds).toEqual([{ questionId: question.id, isCorrect: true }]);
+    expect(computeSessionMetrics(result.session, QUESTION_MAP)).toMatchObject({
+      answered: 1,
+      correct: 1,
+      unanswered: 1,
+    });
+  });
+
   it('allows changing answers in exam mode until submit and grades blanks as wrong', () => {
     const sample = ALL_QUESTIONS.slice(0, 4);
     let session = createQuizSession({

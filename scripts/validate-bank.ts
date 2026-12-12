@@ -1,10 +1,13 @@
 import { TOPICS } from '../src/data/topics';
 import {
   ALL_QUESTIONS,
+  PTIT_BASE_QUESTIONS_BY_TOPIC,
   PTIT_QUESTIONS_BY_TOPIC,
   QUESTIONS_BY_BANK,
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../src/data/questions';
+import { PTIT_PHOTO_QUESTIONS } from '../src/data/questions/photoQuestions';
+import { isOptionIndex } from '../src/lib/answers';
 import { TOPIC_THEORIES, TOPIC_THEORY_MAP } from '../src/data/theory';
 import type { Question, TopicId } from '../src/types/quiz';
 
@@ -37,24 +40,27 @@ const difficultyDist: Record<string, number> = { easy: 0, medium: 0, hard: 0 };
 function validateBankCollection(
   label: string,
   byTopic: Record<TopicId, readonly Question[]>,
-  expectedPerTopic: number,
+  expectedPerTopic: (topicId: TopicId) => number,
   requireSource: boolean
 ) {
   const bankCorrect: Record<number, number> = { 0: 0, 1: 0, 2: 0, 3: 0 };
   let bankTotal = 0;
+  let singleAnswerCount = 0;
   let bankStrictlyLongest = 0;
   let bankRatioSum = 0;
 
   for (const topic of TOPICS) {
     const list = byTopic[topic.id] ?? [];
-    if (list.length !== expectedPerTopic) {
-      fail(`[${label}] Topic ${topic.id} has ${list.length} questions (expected ${expectedPerTopic})`);
+    const expectedCount = expectedPerTopic(topic.id);
+    if (list.length !== expectedCount) {
+      fail(`[${label}] Topic ${topic.id} has ${list.length} questions (expected ${expectedCount})`);
     }
 
     const kwCounts = new Map<string, number>();
     for (const kw of topic.keywords) kwCounts.set(kw, 0);
 
     let topicLongest = 0;
+    let topicSingleAnswerCount = 0;
     let topicRatioSum = 0;
 
     for (const q of list) {
@@ -89,9 +95,19 @@ function validateBankCollection(
         optSet.add(norm);
       });
 
-      if (![0, 1, 2, 3].includes(q.correctIndex)) {
+      if (!isOptionIndex(q.correctIndex)) {
         fail(`Question ${q.id} has invalid correctIndex: ${q.correctIndex}`);
+      } else if (q.correctIndices) {
+        const keys = new Set(q.correctIndices);
+        if (
+          keys.size !== q.correctIndices.length || keys.size < 2 ||
+          !keys.has(q.correctIndex) || !q.correctIndices.every(isOptionIndex)
+        ) {
+          fail(`Question ${q.id} has invalid multiple-answer key`);
+        }
       } else {
+        singleAnswerCount += 1;
+        topicSingleAnswerCount += 1;
         correctDist[q.correctIndex] += 1;
         bankCorrect[q.correctIndex] += 1;
 
@@ -136,7 +152,7 @@ function validateBankCollection(
         fail(`Question ${q.id} contains raw Markdown **bold** syntax`);
       }
 
-      if (requireSource) {
+      if (requireSource || q.id.startsWith('MAD-PHOTO-')) {
         if (!q.source) {
           fail(`Sourced question ${q.id} is missing source metadata`);
         } else {
@@ -165,8 +181,8 @@ function validateBankCollection(
       fail(`[${label}] Topic ${topic.id} has uncovered keywords: ${missing.join(', ')}`);
     }
 
-    const topicLongestRatio = topicLongest / (list.length || 1);
-    const topicAvgRatio = topicRatioSum / (list.length || 1);
+    const topicLongestRatio = topicLongest / (topicSingleAnswerCount || 1);
+    const topicAvgRatio = topicRatioSum / (topicSingleAnswerCount || 1);
     if (topicLongestRatio > 0.40) {
       fail(
         `[${label}] Topic ${topic.id} has length bias: correct is strictly longest in ${(topicLongestRatio * 100).toFixed(1)}% of questions (max 40%)`
@@ -180,14 +196,14 @@ function validateBankCollection(
   }
 
   for (const idx of [0, 1, 2, 3]) {
-    const ratio = bankCorrect[idx] / (bankTotal || 1);
+    const ratio = bankCorrect[idx] / (singleAnswerCount || 1);
     if (ratio < 0.2 || ratio > 0.3) {
       fail(`[${label}] Correct answer index ${idx} unbalanced: ${(ratio * 100).toFixed(1)}%`);
     }
   }
 
-  const bankLongestPct = (bankStrictlyLongest / (bankTotal || 1)) * 100;
-  const bankAvgRatio = bankRatioSum / (bankTotal || 1);
+  const bankLongestPct = (bankStrictlyLongest / (singleAnswerCount || 1)) * 100;
+  const bankAvgRatio = bankRatioSum / (singleAnswerCount || 1);
   if (bankLongestPct < 15 || bankLongestPct > 35) {
     fail(
       `[${label}] Overall strictly-longest rate unbalanced: ${bankLongestPct.toFixed(1)}% (target 15–35%)`
@@ -198,7 +214,7 @@ function validateBankCollection(
   }
 
   console.log(
-    `- ${label}: ${bankTotal} questions | A/B/C/D: ${JSON.stringify(bankCorrect)} | strictlyLongest: ${bankStrictlyLongest}/${bankTotal} (${bankLongestPct.toFixed(1)}%) | avgRatio: ${bankAvgRatio.toFixed(2)}x`
+    `- ${label}: ${bankTotal} questions (${bankTotal - singleAnswerCount} multiple-answer) | single-answer A/B/C/D: ${JSON.stringify(bankCorrect)} | strictlyLongest: ${bankStrictlyLongest}/${singleAnswerCount} (${bankLongestPct.toFixed(1)}%) | avgRatio: ${bankAvgRatio.toFixed(2)}x`
   );
 }
 
@@ -244,8 +260,20 @@ function validateTheoryGuides() {
 }
 
 console.log('\n=== PTIT MAD Multi-Bank & Theory Validation ===');
-validateBankCollection('Bộ 1 · Biên soạn PTIT', PTIT_QUESTIONS_BY_TOPIC, EXPECTED_PTIT_PER_TOPIC, false);
-validateBankCollection('Bộ 2 · Nguồn chính thống', SOURCED_QUESTIONS_BY_TOPIC, EXPECTED_SOURCED_PER_TOPIC, true);
+for (const topic of TOPICS) {
+  const baseCount = PTIT_BASE_QUESTIONS_BY_TOPIC[topic.id].length;
+  if (baseCount !== EXPECTED_PTIT_PER_TOPIC) {
+    fail(`Original PTIT topic ${topic.id} has ${baseCount} questions (expected ${EXPECTED_PTIT_PER_TOPIC})`);
+  }
+}
+
+validateBankCollection(
+  'Bộ 1 · Biên soạn PTIT',
+  PTIT_QUESTIONS_BY_TOPIC,
+  (topicId) => EXPECTED_PTIT_PER_TOPIC + PTIT_PHOTO_QUESTIONS.filter((question) => question.topicId === topicId).length,
+  false
+);
+validateBankCollection('Bộ 2 · Nguồn chính thống', SOURCED_QUESTIONS_BY_TOPIC, () => EXPECTED_SOURCED_PER_TOPIC, true);
 validateTheoryGuides();
 
 console.log(

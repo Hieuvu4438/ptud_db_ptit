@@ -1,3 +1,4 @@
+import { hasSelectedOptions } from '../lib/answers';
 import { useMemo, useState } from 'react';
 import { Flag, X } from 'lucide-react';
 import type { QuizSession } from '../types/quiz';
@@ -25,7 +26,7 @@ export function QuestionNavigator({
     for (const item of session.items) {
       const a = session.attempts[item.questionId];
       if (!a) continue;
-      if (a.selectedDisplayIndex !== null) answered += 1;
+      if (hasSelectedOptions(a)) answered += 1;
       if (a.checked) {
         if (a.isCorrect) correct += 1;
         else wrong += 1;
@@ -48,7 +49,7 @@ export function QuestionNavigator({
       const a = session.attempts[item.questionId];
       if (!a) return;
       if (filter === 'all') indices.push(idx);
-      else if (filter === 'unanswered' && a.selectedDisplayIndex === null) indices.push(idx);
+      else if (filter === 'unanswered' && !hasSelectedOptions(a)) indices.push(idx);
       else if (filter === 'wrong' && a.checked && a.isCorrect === false) indices.push(idx);
       else if (filter === 'flagged' && a.flagged) indices.push(idx);
     });
@@ -137,7 +138,7 @@ export function QuestionNavigator({
                     'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)] font-semibold';
                   statusText = 'Sai';
                 }
-              } else if (a?.selectedDisplayIndex !== null) {
+              } else if (hasSelectedOptions(a)) {
                 stateClasses =
                   'border-[var(--info-border)] bg-[var(--info-soft)] text-[var(--info)] font-semibold';
                 statusText = 'Đã chọn đáp án';

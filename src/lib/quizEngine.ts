@@ -12,7 +12,8 @@ import type {
   StudyMode,
   TopicId,
 } from '../types/quiz';
-import { buildOptionOrder, getDisplayedCorrectIndex, shuffleArray } from './shuffle';
+import { getCorrectOptionIndices, getSelectedDisplayIndices, hasSelectedOptions, isOptionIndex } from './answers';
+import { buildOptionOrder, shuffleArray } from './shuffle';
 
 export const STUDY_MODE_LABELS: Record<StudyMode, string> = {
   practice: 'Luyện tập',
@@ -140,9 +141,10 @@ export function createQuizSession(params: CreateSessionParams): QuizSession {
   }));
 
   const attempts: Record<string, QuestionAttempt> = {};
-  for (const item of items) {
-    attempts[item.questionId] = {
+  for (const question of orderedQuestions) {
+    attempts[question.id] = {
       selectedDisplayIndex: null,
+      selectedDisplayIndices: question.correctIndices ? [] : undefined,
       checked: false,
       isCorrect: null,
       flagged: false,
@@ -178,23 +180,40 @@ export function selectOptionInSession(
   displayIndex: number,
   now: number = Date.now()
 ): QuizSession {
-  if (session.completed) return session;
+  if (session.completed || !isOptionIndex(displayIndex)) return session;
   const current = session.attempts[questionId];
   if (!current) return session;
-  // In immediate-check modes, lock the option after checking
-  if (session.mode !== 'exam' && current.checked) return session;
+  if (current.checked) return session;
+
+  const selected = current.selectedDisplayIndices;
+  const nextAttempt = selected
+    ? {
+        ...current,
+        selectedDisplayIndices: selected.includes(displayIndex)
+          ? selected.filter((index) => index !== displayIndex)
+          : [...selected, displayIndex],
+      }
+    : { ...current, selectedDisplayIndex: displayIndex };
 
   return {
     ...session,
     updatedAt: now,
     attempts: {
       ...session.attempts,
-      [questionId]: {
-        ...current,
-        selectedDisplayIndex: displayIndex,
-      },
+      [questionId]: nextAttempt,
     },
   };
+}
+
+function isAnswerCorrect(
+  question: Question,
+  item: SessionQuestionItem,
+  attempt: QuestionAttempt
+): boolean {
+  const selected = getSelectedDisplayIndices(attempt);
+  const correct = getCorrectOptionIndices(question);
+  return selected.length === correct.length &&
+    selected.every((index) => correct.includes(item.optionOrder[index]));
 }
 
 export function checkQuestionInSession(
@@ -209,10 +228,9 @@ export function checkQuestionInSession(
   const question = questionMap[questionId];
 
   if (!attempt || !item || !question) return null;
-  if (attempt.selectedDisplayIndex === null || attempt.checked) return null;
+  if (!hasSelectedOptions(attempt) || attempt.checked) return null;
 
-  const correctDisplayIndex = getDisplayedCorrectIndex(question, item.optionOrder);
-  const isCorrect = attempt.selectedDisplayIndex === correctDisplayIndex;
+  const isCorrect = isAnswerCorrect(question, item, attempt);
 
   const updated: QuizSession = {
     ...session,
@@ -286,9 +304,8 @@ export function submitSession(
     if (!q || !attempt) continue;
 
     if (!attempt.checked) {
-      if (attempt.selectedDisplayIndex !== null) {
-        const correctDisplayIndex = getDisplayedCorrectIndex(q, item.optionOrder);
-        const isCorrect = attempt.selectedDisplayIndex === correctDisplayIndex;
+      if (hasSelectedOptions(attempt)) {
+        const isCorrect = isAnswerCorrect(q, item, attempt);
         nextAttempts[item.questionId] = {
           ...attempt,
           checked: true,
@@ -370,7 +387,7 @@ export function computeSessionMetrics(
     row.total += 1;
 
     if (attempt.flagged) flagged += 1;
-    if (attempt.selectedDisplayIndex !== null) {
+    if (hasSelectedOptions(attempt)) {
       answered += 1;
       row.answered += 1;
     }

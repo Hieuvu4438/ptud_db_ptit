@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
-import { STORAGE_KEY } from '../lib/storage';
+import { QUESTION_MAP } from '../data/questions';
+import { createQuizSession } from '../lib/quizEngine';
+import { createEmptyStore, STORAGE_KEY } from '../lib/storage';
 
 async function launchFirstTopicQuizNow(user: ReturnType<typeof userEvent.setup>) {
   const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
@@ -110,6 +112,43 @@ describe('PTIT MAD Prep — Full User Flows, Theory Study, Hints & Keyboard Ergo
     expect(screen.getByText(/Checkpoint đã lưu/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Tiếp tục làm bài/i }));
     expect(screen.getByText(/Câu 2/i)).toBeInTheDocument();
+  });
+
+  it('lets a learner toggle multiple options, check them and review the answer', async () => {
+    const user = userEvent.setup();
+    const question = QUESTION_MAP['MAD-PHOTO-5264'];
+    const activeSession = createQuizSession({
+      mode: 'practice',
+      title: 'Luyện chọn nhiều đáp án',
+      subtitle: 'PTIT',
+      questions: [question],
+      shuffleQuestions: false,
+      shuffleOptions: false,
+    });
+
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...createEmptyStore(), activeSession }));
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Tiếp tục làm bài/i }));
+    expect(screen.getByText('Chọn tất cả phương án đúng')).toBeInTheDocument();
+    const options = screen.getAllByRole('checkbox');
+    const [first, second] = question.correctIndices!;
+    await user.click(options[first]);
+    await user.click(options[second]);
+    expect(options[first]).toHaveAttribute('aria-checked', 'true');
+    expect(options[second]).toHaveAttribute('aria-checked', 'true');
+    await user.click(options[first]);
+    expect(options[first]).toHaveAttribute('aria-checked', 'false');
+    await user.click(options[first]);
+    await user.click(screen.getByRole('button', { name: /Kiểm tra đáp án/i }));
+    expect(options[first]).toBeDisabled();
+    expect(options[second]).toBeDisabled();
+    expect(screen.getAllByText('Đáp án đúng')).toHaveLength(2);
+    expect(screen.getByText(question.explanation)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Xem bảng tổng kết/i }));
+    expect(await screen.findByText('Độ chính xác')).toBeInTheDocument();
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Đáp án đúng')).toHaveLength(2);
   });
 
   it('runs a Mock Exam session (without hints) and transitions to Summary with topic breakdown', async () => {

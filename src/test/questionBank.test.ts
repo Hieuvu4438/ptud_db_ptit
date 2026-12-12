@@ -1,28 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_QUESTIONS,
+  PTIT_BASE_QUESTIONS_BY_TOPIC,
   PTIT_QUESTIONS_BY_TOPIC,
   QUESTIONS_BY_BANK,
   QUESTIONS_BY_TOPIC,
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../data/questions';
+import { PTIT_PHOTO_QUESTIONS } from '../data/questions/photoQuestions';
 import { TOPIC_THEORIES, TOPIC_THEORY_MAP } from '../data/theory';
 import { TOPICS } from '../data/topics';
 
 const LAZY_OPTION_REGEX =
   /^(tất cả (các )?(đáp án|phương án)|cả [a-d] và [a-d]|không có (đáp án|phương án) nào)/i;
 
-describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 questions)', () => {
-  it('contains 600 total questions (360 PTIT curated + 240 official-sources across 12 topics)', () => {
+describe('PTIT MAD Multi-Bank Question Integrity', () => {
+  it('includes the original banks and every imported photo question', () => {
     expect(TOPICS).toHaveLength(12);
-    expect(QUESTIONS_BY_BANK['ptit-curated']).toHaveLength(360);
+    expect(PTIT_PHOTO_QUESTIONS.length).toBeGreaterThan(0);
+    expect(QUESTIONS_BY_BANK['ptit-curated']).toHaveLength(360 + PTIT_PHOTO_QUESTIONS.length);
     expect(QUESTIONS_BY_BANK['official-sources']).toHaveLength(240);
-    expect(ALL_QUESTIONS).toHaveLength(600);
+    expect(ALL_QUESTIONS).toHaveLength(600 + PTIT_PHOTO_QUESTIONS.length);
 
     for (const topic of TOPICS) {
-      expect(PTIT_QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(30);
+      const imported = PTIT_PHOTO_QUESTIONS.filter((q) => q.topicId === topic.id);
+      expect(PTIT_BASE_QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(30);
+      expect(PTIT_QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(30 + imported.length);
       expect(SOURCED_QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(20);
-      expect(QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(50);
+      expect(QUESTIONS_BY_TOPIC[topic.id]).toHaveLength(50 + imported.length);
+      for (const question of imported) {
+        expect(PTIT_QUESTIONS_BY_TOPIC[topic.id]).toContainEqual({ ...question, bankId: 'ptit-curated' });
+      }
     }
   });
 
@@ -63,7 +71,7 @@ describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 ques
         `Raw markdown bold in ${q.id}`
       ).toBe(false);
 
-      if (q.bankId === 'official-sources') {
+      if (q.bankId === 'official-sources' || q.id.startsWith('MAD-PHOTO-')) {
         expect(q.source, `Missing source metadata on ${q.id}`).toBeDefined();
         expect(q.source!.name.trim().length).toBeGreaterThan(3);
         expect(q.source!.url).toMatch(/^https:\/\/[^\s]+$/i);
@@ -82,7 +90,7 @@ describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 ques
       let bankRatioSum = 0;
 
       for (const topic of TOPICS) {
-        const qs = map[topic.id];
+        const qs = map[topic.id].filter((q) => !q.correctIndices);
         let topicLongest = 0;
         let topicRatioSum = 0;
 
@@ -127,7 +135,7 @@ describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 ques
 
   it('covers 100% of syllabus keywords in EACH bank independently', () => {
     for (const [bankName, map] of [
-      ['ptit-curated', PTIT_QUESTIONS_BY_TOPIC],
+      ['ptit-curated', PTIT_BASE_QUESTIONS_BY_TOPIC],
       ['official-sources', SOURCED_QUESTIONS_BY_TOPIC],
     ] as const) {
       for (const topic of TOPICS) {
@@ -160,7 +168,7 @@ describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 ques
     const srcCorrect = [0, 0, 0, 0];
 
     for (const topic of TOPICS) {
-      const ptitQs = PTIT_QUESTIONS_BY_TOPIC[topic.id];
+      const ptitQs = PTIT_BASE_QUESTIONS_BY_TOPIC[topic.id];
       const pDiff = { easy: 0, medium: 0, hard: 0 };
       for (const q of ptitQs) {
         pDiff[q.difficulty] += 1;
