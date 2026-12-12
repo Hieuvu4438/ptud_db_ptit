@@ -1,0 +1,115 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../App';
+import { STORAGE_KEY } from '../lib/storage';
+
+describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.scrollTo = vi.fn();
+  });
+
+  it('renders dashboard with 12 MAD topics and launches practice via pure keyboard workflow', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Ôn thi Phát triển Ứng dụng Di động'
+    );
+    expect(screen.getByText('MAD-MVP')).toBeInTheDocument();
+    expect(screen.getByText('MAD-RELEASE')).toBeInTheDocument();
+
+    // Launch first topic practice
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
+    await user.click(practiceButtons[0]);
+
+    // Inside QuizView: Câu 1/30
+    expect(screen.getByText(/Câu 1/i)).toBeInTheDocument();
+
+    // Select option 1 using keyboard key '1'
+    fireEvent.keyDown(window, { key: '1' });
+    const radios = screen.getAllByRole('radio');
+    expect(radios[0]).toHaveAttribute('aria-checked', 'true');
+
+    // Press Enter to check answer -> Explanation + Theory + Exam Tip appear!
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(screen.getByText(/Lý thuyết cốt lõi cần nắm/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mẹo phòng thi & Bẫy thường gặp/i)).toBeInTheDocument();
+
+    // Press 'f' to flag and 's' to bookmark
+    fireEvent.keyDown(window, { key: 'f' });
+    fireEvent.keyDown(window, { key: 's' });
+    expect(screen.getByRole('button', { name: /Đã lưu/i })).toHaveAttribute('aria-pressed', 'true');
+
+    // Press Enter again to advance to question 2
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(screen.getByText(/Câu 2/i)).toBeInTheDocument();
+
+    // Press ArrowLeft to go back to question 1
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(screen.getByText(/Câu 1/i)).toBeInTheDocument();
+  });
+
+  it('persists checkpoint across page reload (unmount + remount)', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
+    await user.click(practiceButtons[0]);
+
+    fireEvent.keyDown(window, { key: '2' });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    fireEvent.keyDown(window, { key: 'Enter' }); // now on Q2
+
+    await user.click(screen.getByRole('button', { name: /Lưu & Thoát/i }));
+    expect(screen.getByText(/Checkpoint đã lưu/i)).toBeInTheDocument();
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeTruthy();
+
+    // Simulate full browser reload
+    unmount();
+    render(<App />);
+
+    expect(screen.getByText(/Checkpoint đã lưu/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Tiếp tục làm bài/i }));
+    expect(screen.getByText(/Câu 2/i)).toBeInTheDocument();
+  });
+
+  it('runs a Mock Exam session and transitions to Summary with topic breakdown', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Thi thử Tổng hợp/i }));
+    await user.click(screen.getByRole('button', { name: /Bắt đầu làm bài thi/i }));
+
+    expect(screen.getByRole('timer')).toBeInTheDocument();
+
+    // Answer question 1 and submit exam
+    fireEvent.keyDown(window, { key: '1' });
+    await user.click(screen.getByRole('button', { name: /Nộp bài thi/i }));
+
+    const dialog = screen.getByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: /Nộp bài ngay/i }));
+
+    expect(screen.getByText(/Điểm hệ 10 PTIT/i)).toBeInTheDocument();
+    expect(screen.getByText(/Phân tích kết quả theo chủ đề/i)).toBeInTheDocument();
+  });
+
+  it('searches and filters questions by keyword in Study Hub', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' });
+    await user.click(within(nav).getByRole('button', { name: /Từ khóa & Tra cứu/i }));
+
+    const searchInput = screen.getByRole('searchbox', { name: /Tìm kiếm câu hỏi và lý thuyết/i });
+    await user.type(searchInput, 'Crashlytics');
+
+    expect(screen.getByText(/Tìm thấy/i)).toBeInTheDocument();
+    const revealButtons = screen.getAllByRole('button', { name: /Xem đáp án & lý thuyết/i });
+    expect(revealButtons.length).toBeGreaterThan(0);
+
+    await user.click(revealButtons[0]);
+    expect(screen.getByText(/Giải thích:/i)).toBeInTheDocument();
+  });
+});
