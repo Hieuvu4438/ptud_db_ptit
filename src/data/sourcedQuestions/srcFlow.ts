@@ -15,6 +15,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'onStop()',
     ],
     correctIndex: 1,
+    hint:
+      'Hãy phân biệt thời điểm Activity vừa mất tiêu điểm tương tác ở Foreground với thời điểm màn hình bị che khuất hoàn toàn.',
     explanation:
       'Theo tài liệu và bài kiểm tra chính thức của Google Android Developers, `onPause()` luôn là callback đầu tiên được gọi khi Activity không còn giữ tiêu điểm tương tác (focus), ví dụ khi hộp thoại xuất hiện hoặc người dùng chuyển sang ứng dụng khác. `onStop()` chỉ chạy sau đó khi màn hình không còn hiển thị nữa, còn `onCreate()` và `onStart()` thuộc pha khởi chạy đi lên Foreground.',
     theory:
@@ -42,6 +44,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'onStop()',
     ],
     correctIndex: 3,
+    hint:
+      'Một Activity có thể đã mất focus nhưng vẫn còn nhìn thấy một phần; chỉ khi qua bước nào tiếp theo nó mới hoàn toàn khuất khỏi màn hình?',
     explanation:
       'Sau khi `onStop()` được gọi, Activity không còn hiển thị (no longer visible) trên màn hình và ứng dụng chuyển sang trạng thái Background (Stopped). Ở thời điểm `onPause()`, Activity vẫn có thể hiển thị một phần (như khi có dialog bán trong suốt hoặc chế độ chia đôi màn hình), còn `onCreate()` và `onStart()` là các bước khởi tạo để hiển thị Activity.',
     theory:
@@ -69,6 +73,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Route',
     ],
     correctIndex: 0,
+    hint:
+      'Cơ chế này ánh xạ một liên kết từ bên ngoài (trình duyệt, thông báo) thẳng tới đúng màn hình đích trong Navigation Graph.',
     explanation:
       'Theo khóa học Jetpack Compose của Google Android Developers, Deep Link là cơ chế dẫn người dùng trực tiếp vào một màn hình đích cụ thể bên trong ứng dụng (từ trình duyệt, email hoặc thông báo) mà không phải tự bấm qua nhiều bước từ màn hình chủ. Route chỉ là chuỗi định danh đích trong NavGraph, Named argument dùng để truyền dữ liệu kèm theo, còn Back stack lưu lịch sử điều hướng.',
     theory:
@@ -91,13 +97,15 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Trong Jetpack Compose Navigation, thành phần Composable nào đóng vai trò khung chứa quyết định màn hình nào đang được hiển thị dựa trên route hiện tại?',
     options: [
       'NavController',
-      'NavHostController',
+      'NavOptions',
       'NavHost',
-      'ComposableNavigator',
+      'NavGraph',
     ],
     correctIndex: 2,
+    hint:
+      'Trong Compose Navigation, hãy phân biệt đối tượng giữ trạng thái điều hướng với hàm Composable thực sự làm khung hiển thị màn hình.',
     explanation:
-      '`NavHost` là hàm Composable thực sự đảm nhiệm việc ánh xạ các `route` trong đồ thị điều hướng tới nội dung Composable tương ứng và hiển thị màn hình ứng với route hiện tại (bắt buộc khai báo `startDestination`). Ngược lại, `NavController` và `NavHostController` là các đối tượng giữ trạng thái điều hướng (không phải Composable hiển thị giao diện), còn `ComposableNavigator` không phải là Composable khung chứa màn hình.',
+      '`NavHost` là hàm Composable thực sự đảm nhiệm việc ánh xạ các `route` trong đồ thị điều hướng tới nội dung Composable tương ứng và hiển thị màn hình ứng với route hiện tại (bắt buộc khai báo `startDestination`). Ngược lại, `NavController` là đối tượng giữ trạng thái điều hướng, `NavGraph` là tập hợp cấu trúc dữ liệu các destination, còn `NavOptions` chứa các tùy chọn chuyển trang như `launchSingleTop` hay `popUpTo`.',
     theory:
       'Trong Navigation Compose, `NavHost` đóng vai trò vùng chứa giao diện hiển thị destination hiện hành, liên kết chặt với `NavHostController` và danh sách các nhánh `composable(route)`.',
     examTip:
@@ -124,6 +132,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'popToBackStack()',
     ],
     correctIndex: 1,
+    hint:
+      'Trong cấu trúc ngăn xếp lưu lịch sử màn hình, hãy tìm tên hàm của NavController mang nghĩa lấy (pop) phần tử ra khỏi ngăn xếp quay lui.',
     explanation:
       '`NavController.popBackStack()` là API chuẩn dùng để gỡ màn hình hiện tại (hoặc nhiều màn hình cho tới một `route` chỉ định với cờ `inclusive`) khỏi Back Stack và hiển thị lại màn hình nằm ngay bên dưới. Các tên hàm `popToStartDestination()`, `popComposable()` và `popToBackStack()` không tồn tại trong API chuẩn của `NavController`.',
     theory:
@@ -151,6 +161,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'mutable',
     ],
     correctIndex: 0,
+    hint:
+      'Hàm này không tự theo dõi thay đổi kiểu State mà giúp Composition ghi nhớ lại đối tượng đã tạo để không bị khởi tạo lại sau mỗi lần vẽ lại.',
     explanation:
       'Hàm `remember` ghi nhớ giá trị được tính ở lần Initial Composition và trả về lại đúng đối tượng đó qua các lần recomposition tiếp theo (hỗ trợ cả đối tượng mutable lẫn immutable). Nếu chỉ dùng `mutableStateOf` mà không bọc trong `remember`, biến trạng thái sẽ bị tạo mới và đặt lại giá trị ban đầu sau mỗi lần Composable vẽ lại, còn `mutableListOf` là hàm tạo collection thông thường của Kotlin.',
     theory:
@@ -174,13 +186,15 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Trong Jetpack Compose, để khai báo một biến trạng thái cục bộ có thể bảo toàn giá trị xuyên suốt một Configuration Change (như xoay màn hình), lập trình viên cần dùng hàm nào?',
     options: [
       'remember {}',
-      'MutableState {}',
-      'State Hoisting',
+      'derivedStateOf {}',
+      'rememberUpdatedState()',
       'rememberSaveable {}',
     ],
     correctIndex: 3,
+    hint:
+      'Trạng thái giữ trong Composition sẽ mất khi Activity bị hủy và tạo lại lúc xoay máy — hãy chọn biến thể lưu được vào SavedInstanceState.',
     explanation:
-      '`rememberSaveable {}` hoạt động tương tự `remember {}` nhưng tự động lưu các kiểu dữ liệu có thể đặt vào `Bundle` (hoặc dùng `Saver` tùy chỉnh), nhờ đó giá trị được khôi phục nguyên vẹn sau Configuration Change (xoay màn hình, đổi ngôn ngữ) cũng như Process Death. Ngược lại, `remember {}` sẽ mất toàn bộ giá trị khi Activity bị hủy và tạo lại, `MutableState` chỉ là giao diện giữ giá trị quan sát được, còn State Hoisting là mẫu thiết kế đưa trạng thái lên thành phần cha chứ không tự lưu dữ liệu vào `Bundle`.',
+      '`rememberSaveable {}` hoạt động tương tự `remember {}` nhưng tự động lưu các kiểu dữ liệu có thể đặt vào `Bundle` (hoặc dùng `Saver` tùy chỉnh), nhờ đó giá trị được khôi phục nguyên vẹn sau Configuration Change (xoay màn hình, đổi ngôn ngữ) cũng như Process Death. Ngược lại, `remember {}`, `derivedStateOf {}` và `rememberUpdatedState()` chỉ tồn tại trong bộ nhớ Composition hiện tại và sẽ mất giá trị khi Activity bị tái tạo.',
     theory:
       '`rememberSaveable` mở rộng khả năng của `remember` bằng cơ chế SavedInstanceState, bảo đảm State Restoration cho trạng thái UI cục bộ khi xảy ra Configuration Change.',
     examTip:
@@ -207,6 +221,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'onDestroy() vì hệ thống lập tức hủy mọi Activity không còn giữ tiêu điểm ở Foreground',
     ],
     correctIndex: 2,
+    hint:
+      'Activity phía sau vẫn còn hiển thị một phần nên chưa vào trạng thái ẩn hoàn toàn, nhưng người dùng không thể chạm trực tiếp vào nó lúc này.',
     explanation:
       'Khi một hộp thoại hệ thống (như hộp thoại xin quyền) hoặc một Activity bán trong suốt chỉ che một phần màn hình và lấy mất quyền tập trung tương tác, Activity phía sau vẫn còn nhìn thấy (visible) nên hệ thống KHÔNG gọi `onStop()` hay `onDestroy()`. Tuy nhiên, vì nó không còn nhận tương tác trực tiếp (mất focus), hệ thống gọi `onPause()`. Khi hộp thoại đóng lại, hệ thống gọi thẳng `onResume()` để khôi phục focus.',
     theory:
@@ -235,6 +251,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'onStart(), onCreate(), onDestroy(), onStop()',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy áp dụng tính đối xứng của vòng đời Activity: khởi tạo trước rồi mới hiển thị, còn khi đóng thì ẩn khỏi màn hình trước rồi mới hủy.',
     explanation:
       'Khi Activity được khởi tạo và đi lên Foreground, hệ thống gọi `onCreate()` -> `onStart()` (-> `onResume()`). Khi Activity bị đóng hoàn toàn và đi xuống Background để kết thúc, hệ thống đi theo chiều ngược đối xứng: (`onPause()` ->) `onStop()` -> `onDestroy()`. Mọi thứ tự đảo `onStart()` trước `onCreate()` hoặc `onDestroy()` trước `onStop()` đều sai với sơ đồ vòng đời chuẩn của Android.',
     theory:
@@ -263,6 +281,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Chỉ bị hủy sau khi Activity gọi `onDestroy()` trong trường hợp không phải Configuration Change',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy nhớ mục tiêu cốt lõi của ViewModel trong Android Architecture Components: nó có bị hủy cùng Activity khi người dùng xoay màn hình không?',
     explanation:
       '`ViewModel` được thiết kế đặc biệt để tồn tại vượt qua quá trình hủy và tạo lại Activity do Configuration Change (ví dụ xoay ngang thiết bị). Vì vậy, khi Activity chạy `onDestroy()` do xoay máy, `ViewModel` vẫn sống nguyên vẹn; nó chỉ thực sự bị hủy và gọi `onCleared()` sau `onDestroy()` khi Activity kết thúc vĩnh viễn (finish).',
     theory:
@@ -290,6 +310,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Nút Up luôn đóng hoàn toàn ứng dụng về màn hình chính, còn nút Back chỉ quay về màn hình khởi đầu của đồ thị',
     ],
     correctIndex: 1,
+    hint:
+      'Hãy đối chiếu xem điều khiển nào do hệ điều hành cung cấp trên toàn thiết bị và điều khiển nào nằm trong thanh tiêu đề của riêng ứng dụng.',
     explanation:
       'Trên Android, nút Back (hoặc cử chỉ vuốt cạnh) là điều khiển cấp hệ thống luôn hiện diện để lùi theo Back Stack, trong khi nút Up (mũi tên quay lại) là một phần của `TopAppBar` trong ứng dụng. Lập trình viên chủ động quyết định ẩn nút Up ở màn hình gốc (`startDestination`) và chỉ hiển thị khi có màn hình trước đó trong Back Stack (`navController.previousBackStackEntry != null`), đồng thời phải gắn sự kiện `navigateUp()`.',
     theory:
@@ -311,14 +333,16 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong khuyến nghị thiết kế chính thức của Jetpack Compose Navigation, vì sao lập trình viên KHÔNG nên truyền trực tiếp đối tượng `NavHostController` xuống từng màn hình Composable con?',
     options: [
-      'Vì trình biên dịch Kotlin cấm truyền tham số kiểu `NavHostController` vào hàm có chú thích `@Composable`',
-      'Vì mỗi lần truyền `NavHostController` xuống hàm con sẽ tự động xóa sạch toàn bộ Back Stack hiện tại',
-      'Vì truyền các hàm callback sự kiện (lambda) thay cho `NavHostController` giúp màn hình con độc lập, dễ tái sử dụng, dễ `@Preview` và dễ viết kiểm thử đơn vị',
-      'Vì `NavHostController` chỉ hoạt động bên trong `ViewModel` và không thể khởi tạo bằng `rememberNavController()`',
+      'Vì `NavHostController` không triển khai cơ chế ổn định (stability) nên luôn kích hoạt recomposition toàn bộ cây UI ở mỗi khung hình',
+      'Vì truyền `NavHostController` qua nhiều tầng Composable khiến các destination con tự động bị loại khỏi đồ thị điều hướng hiện tại',
+      'Vì truyền lambda sự kiện thay cho `NavHostController` giúp Composable con độc lập, dễ tái sử dụng, dễ `@Preview` và dễ kiểm thử',
+      'Vì `NavHostController` chỉ hoạt động trong phạm vi `ViewModel` và không thể khởi tạo bằng `rememberNavController()` ở tầng giao diện',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy nghĩ đến khả năng tái sử dụng, xem trước (@Preview) và viết kiểm thử đơn vị khi một màn hình con bị phụ thuộc chặt vào thư viện điều hướng.',
     explanation:
-      'Theo nguyên tắc Single Source of Truth và tách biệt mối quan tâm của Google Android Developers, mọi lời gọi `navController.navigate()` nên tập trung tại một chỗ (thường là trong `NavHost`). Truyền lambda sự kiện như `onOrderClicked: () -> Unit` xuống Composable con thay vì `NavHostController` giúp màn hình con không phụ thuộc thư viện Navigation, hiển thị `@Preview` mượt mà và kiểm thử UI độc lập dễ dàng.',
+      'Theo nguyên tắc Single Source of Truth và tách biệt mối quan tâm của Google Android Developers, mọi lời gọi `navController.navigate()` nên tập trung tại một chỗ (thường là trong `NavHost`). Truyền lambda sự kiện như `onOrderClicked: () -> Unit` xuống Composable con thay vì `NavHostController` giúp màn hình con không phụ thuộc thư viện Navigation, hiển thị `@Preview` mượt mà và kiểm thử UI độc lập dễ dàng. Bản thân `NavHostController` được khởi tạo bằng `rememberNavController()` ở tầng Compose, không gây loại destination khỏi đồ thị hay tự ép recompose toàn cây mỗi khung hình.',
     theory:
       'Không truyền `NavHostController` trực tiếp xuống từng Composable; hãy nâng sự kiện điều hướng (hoist navigation callbacks) lên tầng `NavHost` để giữ Composable thuần khiết và dễ kiểm thử.',
     examTip:
@@ -339,14 +363,16 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong kiến trúc giao diện khai báo (Jetpack Compose), nhận định nào sau đây phản ánh đúng đặc điểm cốt lõi của mô hình Luồng Dữ Liệu Một Chiều (Unidirectional Data Flow — UDF)?',
     options: [
-      'Mỗi Composable có thể tự do thay đổi trực tiếp nhiều bản sao trạng thái độc lập ở nhiều nơi khác nhau',
-      'Trạng thái và giao diện hiển thị gắn chặt với nhau khiến việc kiểm thử độc lập trở nên bất khả thi',
-      'Các thay đổi trạng thái không được phản ánh tức thì lên giao diện mà phải chờ người dùng xoay màn hình',
-      'Chỉ tồn tại một nguồn chân lý duy nhất (Single Source of Truth) cho trạng thái, giúp giảm lỗi trạng thái không nhất quán và dễ kiểm thử cô lập',
+      'Mỗi Composable có thể tự do sửa đổi trực tiếp nhiều bản sao trạng thái độc lập để cập nhật nhanh các nhánh giao diện riêng lẻ',
+      'Trạng thái dữ liệu và logic vẽ giao diện được gộp chặt trong cùng một hàm nhằm loại bỏ nhu cầu truyền callback sự kiện ngược lên',
+      'Các thay đổi trạng thái được gom vào hàng đợi cục bộ và chỉ đồng bộ lại lên giao diện khi người dùng thực hiện chuyển màn hình',
+      'Chỉ tồn tại một nguồn chân lý duy nhất (Single Source of Truth) cho trạng thái, giảm lỗi bất đồng bộ và dễ kiểm thử cô lập',
     ],
     correctIndex: 3,
+    hint:
+      'Theo nguyên tắc "State flows down, events flow up", chỉ có bao nhiêu nơi nắm quyền thay đổi trạng thái, và điều đó giúp gì cho kiểm thử?',
     explanation:
-      'Trong Unidirectional Data Flow (UDF), trạng thái luôn chảy một chiều từ trên xuống (State Holder -> UI) còn sự kiện tương tác chảy một chiều từ dưới lên (UI -> State Holder). Do chỉ có một nguồn chân lý duy nhất quản lý và cập nhật trạng thái, ứng dụng tránh được xung đột đồng bộ giữa nhiều bản sao dữ liệu, cập nhật UI nhất quán và dễ viết unit test cho logic trạng thái tách rời khỏi UI.',
+      'Trong Unidirectional Data Flow (UDF), trạng thái luôn chảy một chiều từ trên xuống (State Holder -> UI) còn sự kiện tương tác chảy một chiều từ dưới lên (UI -> State Holder). Do chỉ có một nguồn chân lý duy nhất quản lý và cập nhật trạng thái, ứng dụng tránh được xung đột đồng bộ giữa nhiều bản sao dữ liệu, cập nhật UI tức thì và dễ viết unit test cho logic trạng thái tách rời khỏi UI.',
     theory:
       'Unidirectional Data Flow (UDF) tuân theo quy tắc "State flows down, events flow up", đảm bảo Single Source of Truth, tính đóng gói trạng thái và khả năng kiểm thử cao.',
     examTip:
@@ -372,6 +398,8 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
       'Thu thập dữ liệu dài hạn từ cơ sở dữ liệu Room và thực hiện gọi REST API đồng bộ trên luồng chính',
     ],
     correctIndex: 1,
+    hint:
+      'Trong vòng đời Fragment, hãy tách rạch ròi bước tạo/inflate cây View ban đầu với bước cấu hình Adapter và listener khi cây View đã sẵn sàng.',
     explanation:
       'Theo quy chuẩn vòng đời Fragment của Google Android Developers, `onCreateView()` chỉ nên tập trung vào việc inflate cây layout XML (ví dụ `FragmentBinding.inflate(...)`) và trả về `binding.root`. Các thao tác gán thuộc tính chi tiết cho View con như gắn `RecyclerView.Adapter`, `onClickListener` hay quan sát trạng thái nên đặt ở `onViewCreated()`, khi cây View đã được đảm bảo khởi tạo hoàn chỉnh.',
     theory:
@@ -394,14 +422,16 @@ export const SRC_FLOW_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Vì sao các thành phần giữ dữ liệu có thể quan sát như `LiveData` hoặc `StateFlow` nên được khởi tạo và lưu trữ trong `ViewModel` thay vì đặt trực tiếp trong Activity hoặc Fragment (UI Controller)?',
     options: [
-      'Để dữ liệu không bị hủy khi UI Controller tái tạo qua Configuration Change, cho phép UI Controller quan sát theo vòng đời an toàn và tách biệt logic dữ liệu khỏi mã giao diện',
-      'Vì hệ điều hành Android cấm khai báo bất kỳ thuộc tính `LiveData` hoặc `StateFlow` nào bên trong lớp kế thừa `Activity`',
-      'Vì đặt trong `ViewModel` sẽ tự động đồng bộ toàn bộ dữ liệu đó lên máy chủ đám mây mỗi khi có thay đổi',
-      'Vì `ViewModel` tự động mã hóa phần cứng mọi đối tượng `LiveData` và ngăn giao diện cập nhật tự động',
+      'Để dữ liệu sống sót qua Configuration Change khi UI Controller tái tạo, hỗ trợ quan sát an toàn theo vòng đời và tách logic khỏi giao diện',
+      'Vì hệ thống Android chỉ cho phép thu thập dữ liệu từ `LiveData` hoặc `StateFlow` khi đối tượng đó được khai báo bên trong một `ViewModel`',
+      'Vì đặt trong `ViewModel` giúp dữ liệu tự động lưu xuống bộ nhớ đĩa và được khôi phục nguyên vẹn kể cả sau khi hệ điều hành thu hồi tiến trình',
+      'Vì `ViewModel` luôn chạy mọi thao tác cập nhật `LiveData` trên luồng nền cố định nên ngăn được hoàn toàn nguy cơ chặn Main Thread',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy đối chiếu vòng đời của Activity/Fragment với vòng đời của ViewModel khi xảy ra xoay màn hình và nguyên tắc tách biệt lớp UI khỏi logic.',
     explanation:
-      'Khởi tạo và lưu `LiveData`/`StateFlow` trong `ViewModel` giải quyết đồng thời ba mục tiêu kiến trúc: bảo toàn dữ liệu không bị hủy cùng Activity/Fragment khi xảy ra Configuration Change, cho phép UI Controller quan sát dữ liệu an toàn theo vòng đời (`LiveData` tự nhận thức vòng đời khi `observe`, còn `StateFlow` thu thập an toàn qua `repeatOnLifecycle`/`collectAsStateWithLifecycle()`), và tách rời chi tiết xử lý dữ liệu khỏi UI Controller giúp mã nguồn linh hoạt và dễ kiểm thử.',
+      'Khởi tạo và lưu `LiveData`/`StateFlow` trong `ViewModel` giải quyết đồng thời ba mục tiêu kiến trúc: bảo toàn dữ liệu không bị hủy cùng Activity/Fragment khi xảy ra Configuration Change, cho phép UI Controller quan sát dữ liệu an toàn theo vòng đời (`LiveData` tự nhận thức vòng đời khi `observe`, còn `StateFlow` thu thập an toàn qua `repeatOnLifecycle`/`collectAsStateWithLifecycle()`), và tách rời logic xử lý dữ liệu khỏi UI Controller. Lưu ý rằng `ViewModel` giữ dữ liệu trong RAM (không tự lưu xuống đĩa qua Process Death) và không tự ép mọi tác vụ sang luồng nền.',
     theory:
       'UI Controller (Activity/Fragment) chỉ nên đảm nhận vẽ giao diện và chuyển tiếp sự kiện; dữ liệu quan sát (`LiveData`/`StateFlow`) phải được quản lý trong `ViewModel` để sống sót qua Configuration Change.',
     examTip:
@@ -428,9 +458,11 @@ holder.view.findNavController().navigate(action)`,
       'Tham số `bookIndex` được khai báo là `<argument>` thuộc về đích nguồn `BooksListFragment` chứ không thuộc `NotesListFragment`',
       'Đoạn mã trên tự động xóa `BooksListFragment` khỏi Back Stack ngay cả khi đồ thị không khai báo thuộc tính `popUpTo`',
       'Chỉ có `NotesListFragment` là destination trong Navigation Graph, còn `BooksListFragment` là một Activity độc lập bên ngoài đồ thị',
-      'Cả `BooksList` và `NotesList` đều là destination có một action đi từ `BooksList` tới `NotesList`, và tham số `bookIndex` được khai báo trên đích đến `NotesList`',
+      'Cả `BooksList` và `NotesList` đều là destination có action nối giữa chúng, và tham số `bookIndex` được khai báo ở đích đến `NotesList`',
     ],
     correctIndex: 3,
+    hint:
+      'Với Safe Args, hãy xác định màn hình nào khởi phát hành động điều hướng (<action>) và màn hình nào nhận dữ liệu đầu vào (<argument>).',
     explanation:
       'Trong Safe Args của Jetpack Navigation, lớp `BooksListFragmentDirections` và hàm `actionBooksListToNotesList(bookIndex = index)` được sinh tự động từ định nghĩa `<action>` xuất phát từ destination `BooksList` trỏ tới destination `NotesList`. Điểm bẫy rất hay nhầm: đối số `<argument android:name="bookIndex" />` được khai báo trên đích NHẬN (`NotesList`), không phải đích gửi (`BooksList`).',
     theory:
@@ -453,12 +485,14 @@ holder.view.findNavController().navigate(action)`,
     question:
       'Xét trọn vẹn vòng đời của một thực thể Activity đơn lẻ (chưa bị tái tạo do Configuration Change) khi người dùng nhiều lần chuyển ra màn hình Home rồi mở lại ứng dụng. Khẳng định nào sau đây là ĐÚNG?',
     options: [
-      'Cả `onStop()` lẫn `onDestroy()` đều chắc chắn được gọi mỗi lần người dùng đưa ứng dụng xuống Background',
-      '`onStart()` và `onResume()` có thể được gọi nhiều lần khi chuyển qua lại giữa Background và Foreground, còn `onCreate()` chỉ chạy duy nhất một lần cho thực thể Activity đó',
-      '`onStop()` có thể chạy nhiều lần trong vòng đời Activity, nhưng `onPause()` chỉ được hệ thống gọi tối đa một lần duy nhất',
-      '`onCreate()` sẽ tự động chạy lại mỗi khi người dùng quay về ứng dụng từ chế độ Background dù tiến trình vẫn còn trong RAM',
+      'Cả `onStop()` lẫn `onDestroy()` đều chắc chắn được hệ thống gọi mỗi khi người dùng nhấn Home đưa ứng dụng xuống chế độ Background',
+      '`onStart()` và `onResume()` có thể chạy nhiều lần khi qua lại giữa Background và Foreground, còn `onCreate()` chỉ chạy một lần',
+      '`onStop()` có thể chạy nhiều lần trong vòng đời Activity, nhưng `onPause()` chỉ được hệ thống gọi tối đa một lần lúc đóng app',
+      '`onCreate()` sẽ tự động được hệ thống gọi lại mỗi khi người dùng mở lại ứng dụng từ Background ngay cả khi tiến trình vẫn ở RAM',
     ],
     correctIndex: 1,
+    hint:
+      'Hãy phân biệt ba vòng đời lồng nhau của một thực thể Activity: toàn phần (Entire), hiển thị (Visible) và tương tác trực tiếp (Foreground).',
     explanation:
       'Trong vòng đời một thực thể Activity duy nhất, `onCreate()` chỉ chạy đúng một lần lúc khởi tạo ban đầu. Mỗi lần người dùng đưa ứng dụng xuống nền rồi quay lại (tiến trình chưa bị thu hồi), hệ thống lặp lại chu kỳ `onPause()` -> `onStop()` và `onRestart()` -> `onStart()` -> `onResume()`, nên các hàm này đều có thể chạy nhiều lần; đồng thời `onDestroy()` KHÔNG chạy đơn thuần vì vào Background.',
     theory:
@@ -480,12 +514,14 @@ holder.view.findNavController().navigate(action)`,
     question:
       'Theo hướng dẫn chính thức "Save UI states" của Android Developers, khi đối chiếu ba cơ chế lưu trữ (`ViewModel`, Saved Instance State / `SavedStateHandle`, và Persistent Storage như Room/DataStore) trước ba biến cố: xoay màn hình (Configuration Change), hệ điều hành thu hồi tiến trình ở Background (System-initiated Process Death), và người dùng chủ động đóng hẳn ứng dụng (User-initiated dismissal), bảng ánh xạ khả năng sống sót nào dưới đây là CHÍNH XÁC?',
     options: [
-      '`ViewModel` sống sót qua cả Configuration Change lẫn System-initiated Process Death; Saved Instance State sống sót qua cả User-initiated dismissal',
+      '`ViewModel` sống sót qua cả Configuration Change lẫn System-initiated Process Death; Saved Instance State và Persistent Storage sống sót qua cả ba tình huống',
       'Cả `ViewModel` và `SavedStateHandle` chỉ sống sót qua Configuration Change; chỉ duy nhất Persistent Storage sống sót qua System-initiated Process Death',
-      '`ViewModel` chỉ sống sót qua Configuration Change; Saved Instance State (`rememberSaveable`/`SavedStateHandle`) sống sót qua Configuration Change và System-initiated Process Death; còn Persistent Storage sống sót qua cả ba tình huống',
-      'Saved Instance State lưu trữ không giới hạn dung lượng dữ liệu phức tạp giống Room, còn `ViewModel` chỉ dùng để lưu chuỗi văn bản nhỏ hơn 1 MB',
+      '`ViewModel` chỉ qua Configuration Change; Saved Instance State qua thêm System-initiated Process Death; còn Persistent Storage bền vững qua cả ba tình huống',
+      'Saved Instance State lưu trữ bền vững dữ liệu lớn tương đương Room khi người dùng đóng hẳn app, còn `ViewModel` chỉ bảo toàn trạng thái qua Process Death',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy sắp xếp ba lớp lưu trữ theo độ bền tăng dần: dữ liệu giữ trong RAM, dữ liệu tuần tự hóa ra Bundle của hệ thống, và dữ liệu ghi xuống đĩa.',
     explanation:
       'Theo ma trận lưu trạng thái chính thức của Android Developers: `ViewModel` giữ đối tượng phức tạp trong RAM nên cực nhanh nhưng chỉ sống sót qua Configuration Change (mất khi Process Death). Các API Saved Instance State (`onSaveInstanceState`, `rememberSaveable`, `SavedStateHandle`) tuần tự hóa dữ liệu gọn nhẹ ra ngoài tiến trình nên sống sót qua cả Configuration Change lẫn System-initiated Process Death, nhưng sẽ bị xóa khi người dùng chủ động đóng app. Chỉ Persistent Storage (Room, DataStore, tệp) mới bền vững qua cả 3 tình huống.',
     theory:
@@ -506,14 +542,16 @@ holder.view.findNavController().navigate(action)`,
     question:
       'Theo tài liệu chính thức của Jetpack Navigation về Deep Link, điểm khác biệt kiến trúc cốt lõi giữa Explicit Deep Link và Implicit Deep Link là gì?',
     options: [
-      'Explicit Deep Link sử dụng `PendingIntent` (thường tạo bởi `NavDeepLinkBuilder` cho Notification hoặc App Widget) để mở thẳng một destination cùng Synthetic Back Stack, còn Implicit Deep Link khớp một URI/action/MIME type từ bên ngoài qua Intent Filter',
-      'Implicit Deep Link chỉ dùng nội bộ giữa hai Fragment trong cùng Activity, còn Explicit Deep Link bắt buộc phải xác minh tệp `assetlinks.json` trên máy chủ HTTPS',
-      'Explicit Deep Link tự động bỏ qua toàn bộ Navigation Graph và không thể dựng Back Stack, còn Implicit Deep Link luôn đóng mọi ứng dụng khác trên thiết bị',
-      'Implicit Deep Link chỉ hỗ trợ giao thức `https://`, còn Explicit Deep Link không cho phép truyền bất kỳ tham số Bundle nào sang màn hình đích',
+      'Explicit dùng `PendingIntent` (tạo bởi `NavDeepLinkBuilder` cho Notification/Widget) kèm Synthetic Back Stack; Implicit khớp URI/action/MIME từ bên ngoài',
+      'Implicit Deep Link chỉ dùng để điều hướng nội bộ giữa các Fragment cùng Activity, còn Explicit Deep Link bắt buộc xác minh tệp `assetlinks.json` qua HTTPS',
+      'Explicit Deep Link mở thẳng Activity đích mà bỏ qua Navigation Graph và không dựng Back Stack, còn Implicit Deep Link luôn đóng toàn bộ tác vụ cũ trước đó',
+      'Implicit Deep Link chỉ chấp nhận lược đồ `https://` đã xác thực tên miền, còn Explicit Deep Link không hỗ trợ truyền tham số `Bundle` sang màn hình đích',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy đối chiếu điểm xuất phát: loại nào do chính ứng dụng tạo PendingIntent (Notification/Widget) và loại nào đón URI từ trình duyệt hay app ngoài?',
     explanation:
-      'Tài liệu Jetpack Navigation chia Deep Link thành hai loại rõ rệt: Explicit Deep Link dùng một `PendingIntent` (tạo bằng `NavDeepLinkBuilder` hoặc `NavController.createDeepLink()`) cho các điểm vào do chính ứng dụng phát ra như Notification hay Widget và tự dựng Synthetic Back Stack theo phân cấp đồ thị. Ngược lại, Implicit Deep Link khai báo URI pattern (cùng action/MIME type tùy chọn) để hệ điều hành định tuyến các liên kết từ trình duyệt hoặc ứng dụng khác vào đúng destination.',
+      'Tài liệu Jetpack Navigation chia Deep Link thành hai loại rõ rệt: Explicit Deep Link dùng một `PendingIntent` (tạo bằng `NavDeepLinkBuilder` hoặc `NavController.createDeepLink()`) cho các điểm vào do chính ứng dụng phát ra như Notification hay Widget, hỗ trợ truyền Bundle đối số và tự dựng Synthetic Back Stack theo phân cấp đồ thị. Ngược lại, Implicit Deep Link khai báo URI pattern (cùng action/MIME type tùy chọn) để hệ điều hành định tuyến các liên kết từ trình duyệt hoặc ứng dụng khác vào đúng destination.',
     theory:
       'Jetpack Navigation phân tách Explicit Deep Link (`PendingIntent` từ Notification/Widget kèm Synthetic Back Stack) và Implicit Deep Link (URI/Intent Filter cho truy cập từ ứng dụng hoặc trang web bên ngoài).',
     examTip:
@@ -532,14 +570,16 @@ holder.view.findNavController().navigate(action)`,
     question:
       'Trong kiến trúc Navigation của Jetpack Compose, khi đối chiếu trách nhiệm giữa `NavController` và `NavHost`, khẳng định nào phân định ranh giới nhiệm vụ CHÍNH XÁC nhất?',
     options: [
-      '`NavController` trực tiếp vẽ giao diện Composable của đích hiện tại lên màn hình, còn `NavHost` chỉ lưu một danh sách chuỗi route trong bộ nhớ mà không tham gia hiển thị',
-      'Cả `NavController` và `NavHost` đều chỉ quản lý trạng thái mạng và không liên quan đến việc thao tác Back Stack của ứng dụng',
-      '`NavController` theo dõi các mục Back Stack, cho phép thao tác Back Stack và điều phối chuyển đổi giữa các trạng thái đích, còn `NavHost` là Composable đảm nhiệm việc hiển thị nội dung của đích hiện tại trong đồ thị',
-      '`NavController` chỉ khởi tạo một lần duy nhất trong `AndroidManifest.xml`, còn `NavHost` tự động thay thế hoàn toàn `ViewModel` để lưu dữ liệu nghiệp vụ',
+      '`NavController` trực tiếp kết xuất Composable của đích hiện tại lên màn hình, còn `NavHost` chỉ lưu danh sách chuỗi route tĩnh mà không tham gia hiển thị',
+      'Cả `NavController` và `NavHost` đều cùng vẽ giao diện màn hình đích, chỉ khác nhau ở chỗ `NavHost` dùng cho XML còn `NavController` dùng cho Compose',
+      '`NavController` quản lý Back Stack và điều phối chuyển trạng thái giữa các đích, còn `NavHost` là Composable hiển thị nội dung của đích hiện tại',
+      '`NavHost` tự quản lý toàn bộ Back Stack và điều hướng mà không cần `NavController`, còn `NavController` chỉ dùng để truyền tham số Deep Link từ ngoài',
     ],
     correctIndex: 2,
+    hint:
+      'Trong Compose Navigation, hãy phân định rạch ròi giữa thành phần đóng vai trò State Holder thao tác Back Stack và thành phần Composable vẽ UI.',
     explanation:
-      'Trong bài kiểm tra chính thức của Google Android Developers, câu hỏi về `NavController` cố tình đặt một mục gây nhiễu là "Displays the current destination of the graph". Thực tế, `NavController` là State Holder trung tâm theo dõi các `NavBackStackEntry`, thực hiện thao tác Back Stack (`navigate`, `popBackStack`) và chuyển đổi trạng thái đích; còn việc hiển thị (render) Composable của đích hiện hành thuộc về `NavHost`.',
+      'Trong bài kiểm tra chính thức của Google Android Developers, câu hỏi về `NavController` cố tình đặt một mục gây nhiễu là "Displays the current destination of the graph". Thực tế, `NavController` là State Holder trung tâm theo dõi các `NavBackStackEntry`, thực hiện thao tác Back Stack (`navigate`, `popBackStack`) và chuyển đổi trạng thái đích; còn việc hiển thị (render) Composable của đích hiện hành thuộc về `NavHost` — cả hai phối hợp cùng nhau trong Navigation Compose.',
     theory:
       'Tách biệt vai trò trong Compose Navigation: `NavController` đóng vai trò State Holder quản lý Back Stack và luồng điều hướng, trong khi `NavHost` là UI Container hiển thị destination hiện tại.',
     examTip:

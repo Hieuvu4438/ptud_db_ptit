@@ -15,6 +15,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'GlobalScope — biến toàn cục chịu trách nhiệm chuyển đổi giữa Main Thread và luồng nền',
     ],
     correctIndex: 1,
+    hint: 'Phân biệt giữa thành phần quản lý vòng đời/cấu trúc cha-con của coroutine với thành phần chọn luồng hoặc thread pool thực thi.',
     explanation:
       'CoroutineDispatcher (ví dụ Dispatchers.Main, Dispatchers.IO, Dispatchers.Default) chịu trách nhiệm phân bổ coroutine lên luồng hoặc thread pool thích hợp ở tầng dưới. CoroutineScope chỉ quản lý vòng đời và ngữ cảnh chung của các coroutine con, Job đại diện cho một đơn vị công việc có thể hủy, còn GlobalScope là một phạm vi toàn cục không nên dùng trực tiếp trong UI.',
     theory:
@@ -43,6 +44,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Là một đơn vị công việc có vòng đời xác định và có thể hủy (cancelable unit of work)',
     ],
     correctIndex: 3,
+    hint: 'Liên hệ vai trò tay cầm (handle) do launch() trả về: bạn dùng nó để theo dõi trạng thái vòng đời, chờ hoàn tất hay chủ động hủy tác vụ?',
     explanation:
       'Job là tay cầm (handle) đại diện cho một tác vụ bất đồng bộ có vòng đời (New, Active, Completing, Completed, Cancelling, Cancelled) và hỗ trợ hủy chủ động qua job.cancel() hoặc chờ hoàn thành qua job.join(). Job không khóa cứng luồng như cơ chế đồng bộ cũ và hoàn toàn có thể bị hủy giữa chừng theo cơ chế hợp tác.',
     theory:
@@ -71,6 +73,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Hàm gọi đó bắt buộc phải khai báo trong lớp kế thừa từ Thread mới có thể biên dịch thành công',
     ],
     correctIndex: 0,
+    hint: 'Hàm suspend cần cơ chế Continuation do trình biên dịch sinh ra, nên nó chỉ có thể được gọi trực tiếp trong ngữ cảnh hỗ trợ tạm ngưng.',
     explanation:
       'Trình biên dịch Kotlin quy định nghiêm ngặt: một hàm suspend chỉ được phép gọi từ bên trong một hàm suspend khác hoặc bên trong một coroutine (được tạo bởi launch, async, runBlocking...). Nếu một hàm thường gọi trực tiếp hàm suspend mà không có từ khóa suspend, mã nguồn sẽ báo lỗi biên dịch ngay lập tức.',
     theory:
@@ -99,6 +102,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Layout Inspector dùng để phân tích cây phân cấp View trên giao diện người dùng',
     ],
     correctIndex: 2,
+    hint: 'Trong cửa sổ App Inspection của Android Studio, công cụ nào chuyên trực quan hóa đồ thị chuỗi và trạng thái thời gian thực của tác vụ nền?',
     explanation:
       'Background Task Inspector (thuộc App Inspection của Android Studio) được thiết kế riêng để quan sát WorkManager Workers, xem đồ thị chuỗi (graph view), kiểm tra dữ liệu đầu vào/đầu ra, ràng buộc và thậm chí dừng chủ động Worker đang chạy để gỡ lỗi. Logcat chỉ hiện văn bản log, Device Manager quản lý máy ảo, còn Layout Inspector chỉ kiểm tra cây giao diện.',
     theory:
@@ -123,10 +127,11 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
     options: [
       'Truyền trực tiếp các biến tham số đầu vào vào chữ ký hàm doWork() ngay khi gọi enqueue()',
       'Gán trực tiếp giá trị dữ liệu mới vào thuộc tính worker.inputData ngay sau khi tạo lớp Worker',
-      'Chỉ truyền một chuỗi String duy nhất với độ dài cố định dưới 140 ký tự vào tên lớp Worker',
+      'Dùng Intent kèm Bundle rồi gắn trực tiếp vào hàm khởi tạo WorkManager.getInstance() khi đăng ký Worker',
       'Đóng gói cặp khóa-giá trị bằng đối tượng Data và gắn vào WorkRequest qua setInputData()',
     ],
     correctIndex: 3,
+    hint: 'WorkManager lưu trạng thái tác vụ xuống CSDL nội bộ để chạy bền vững sau khi khởi động lại, nên dữ liệu truyền vào phải tuần tự hóa gọn nhẹ.',
     explanation:
       'WorkManager sử dụng lớp bất biến androidx.work.Data để lưu trữ các cặp key-value gọn nhẹ (giới hạn kích thước tối đa 10KB) có thể tuần tự hóa bền vững xuống CSDL nội bộ của WorkManager. Lập trình viên truyền đối tượng Data qua setInputData() trên WorkRequest.Builder và đọc lại bên trong doWork() thông qua thuộc tính chỉ đọc inputData.',
     theory:
@@ -155,6 +160,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Backoff Policy (chính sách giãn cách thời gian khi thử lại)',
     ],
     correctIndex: 0,
+    hint: 'Phân biệt bốn khái niệm cốt lõi của WorkManager: ràng buộc điều kiện phần cứng, nối chuỗi thứ tự, hủy hàng đợi và giãn cách thử lại.',
     explanation:
       'Constraints cho phép khai báo các điều kiện trạng thái phần cứng/hệ thống (mạng, sạc pin, pin không yếu, bộ nhớ trống, thiết bị nhàn rỗi) mà bộ lập lịch phải kiểm tra thỏa mãn trước khi cho Worker chạy. Chaining là sắp xếp thứ tự nhiều công việc phụ thuộc, Cancellation là hủy công việc, còn Backoff Policy chỉ áp dụng khi Worker trả về Result.retry().',
     theory:
@@ -183,6 +189,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Tải ảnh sao lưu lên đám mây ở chế độ nền sau khi người dùng đã chuyển sang ứng dụng khác',
     ],
     correctIndex: 2,
+    hint: 'WorkManager tối ưu cho tác vụ nền bền vững (persistent/deferrable); còn tác vụ gắn chặt vòng đời màn hình đang mở nên dùng cơ chế nào?',
     explanation:
       'Một yêu cầu GET thông thường phục vụ trực tiếp cho màn hình đang hiển thị nên dùng Kotlin Coroutines gắn với viewModelScope/lifecycleScope để phản hồi tức thì và tự hủy khi người dùng rời màn hình. Ngược lại, các tác vụ dài hạn, chạy lặp định kỳ hoặc cần hoàn tất bền vững khi app ở nền mới là bài toán đúng của WorkManager.',
     theory:
@@ -210,6 +217,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Khi khởi chạy tác vụ bằng async(), lập trình viên gọi hàm await() trên Deferred để nhận giá trị trả về',
     ],
     correctIndex: 1,
+    hint: 'So sánh kiểu dữ liệu trả về của hai builder: một bên trả về lời hứa tương lai cần gọi await(), bên kia chặn luồng và trả kết quả ngay.',
     explanation:
       'Chỉ có async() trả về Deferred<T> (một lời hứa chứa kết quả tương lai lấy ra qua await()). Ngược lại, runBlocking() chặn (block) luồng hiện tại cho đến khi khối lambda hoàn tất rồi trả về trực tiếp giá trị kiểu T, KHÔNG trả về Deferred. Ba phát biểu còn lại đều hoàn toàn chính xác theo tài liệu Android Developers.',
     theory:
@@ -238,6 +246,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Lớp Thread đã bị đánh dấu lỗi thời (deprecated) và bị loại bỏ hoàn toàn khỏi thư viện chuẩn JVM/Android',
     ],
     correctIndex: 3,
+    hint: 'Tự hỏi xem Kotlin Coroutines ở tầng dưới thực chất đang chạy trên nền tảng luồng nào của JVM/Android để nhận ra phát biểu vô lý.',
     explanation:
       'Lớp java.lang.Thread KHÔNG hề bị deprecated và vẫn là nền tảng hệ điều hành bên dưới mà chính Coroutines Dispatchers sử dụng. Lý do Android khuyến nghị dùng Coroutines thay vì viết trực tiếp với Thread là để tránh các cạm bẫy kinh điển như race conditions, đầu ra bất định, tốn tài nguyên chuyển ngữ cảnh và giao diện giật/treo.',
     theory:
@@ -266,6 +275,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Coroutines loại bỏ hoàn toàn nhu cầu dùng nhiều luồng bằng cách ép toàn bộ tác vụ chạy trên một OS Thread duy nhất',
     ],
     correctIndex: 0,
+    hint: 'Cảnh giác với các khẳng định tuyệt đối như "không bao giờ hủy" hay "luôn chạy trên một luồng", và nhớ lại chế độ khởi chạy LAZY.',
     explanation:
       'Một coroutine có vòng đời độc lập và hoàn toàn có thể không thực thi nếu scope cha bị hủy sớm trước khi Dispatcher kịp điều phối nó, hoặc khi dùng CoroutineStart.LAZY mà không gọi start()/await(). Ba nhận định sai vì coroutine có thể hủy được, có thể chạy trên nhiều Dispatcher/luồng nền khác nhau (IO, Default) chứ không bị trói vào Main Thread hay chỉ 1 luồng.',
     theory:
@@ -293,6 +303,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'COMPLETED, ABORTED và STOPPED là ba trạng thái kết thúc của Worker trên Android',
     ],
     correctIndex: 2,
+    hint: 'Trong 6 trạng thái của WorkInfo.State, hãy tách nhóm đang hoạt động/chờ (ENQUEUED, RUNNING, BLOCKED) khỏi 3 trạng thái đã kết thúc hẳn.',
     explanation:
       'Lớp enum WorkInfo.State của WorkManager định nghĩa 6 trạng thái: ENQUEUED, RUNNING, BLOCKED (chưa kết thúc) và đúng 3 trạng thái kết thúc (terminal states) là SUCCEEDED, FAILED và CANCELLED (có thể kiểm tra qua thuộc tính state.isFinished). Không tồn tại các trạng thái tên DELETED, COMPLETED hay ABORTED trong WorkInfo.State.',
     theory:
@@ -321,6 +332,7 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
       'Worker chỉ dùng cho tác vụ lặp định kỳ 15 phút, còn WorkRequest chỉ dùng cho tác vụ chạy một lần duy nhất',
     ],
     correctIndex: 1,
+    hint: 'Tách rõ hai câu hỏi trong thiết kế WorkManager: lớp nào chứa phần logic "làm gì", còn lớp nào mô tả cấu hình "chạy khi nào và ra sao"?',
     explanation:
       'Một nhầm lẫn rất hay gặp là đảo ngược hai vai trò này: lớp kế thừa Worker (hoặc CoroutineWorker) định nghĩa chính xác đoạn mã nghiệp vụ cần làm trong phương thức doWork(). Trong khi đó, WorkRequest (OneTimeWorkRequest hoặc PeriodicWorkRequest) bao bọc lớp Worker đó cùng với cấu hình lập lịch như Constraints, inputData, tag và BackoffPolicy để giao cho WorkManager enqueue.',
     theory:
@@ -347,12 +359,13 @@ export const SRC_ASYNC_QUESTIONS: readonly RawQuestion[] = [
     .then(uploadImageRequest)
     .enqueue()`,
     options: [
-      'Đối tượng Data đầu ra từ Result.success(outputData) của WorkRequest trước sẽ tự động trở thành inputData cho WorkRequest kế tiếp trong chuỗi',
+      'Đối tượng Data từ Result.success(outputData) của WorkRequest trước sẽ tự động trở thành inputData cho WorkRequest kế tiếp',
       'Lập trình viên bắt buộc phải ghi kết quả ra SharedPreferences vì WorkManager không hỗ trợ truyền dữ liệu giữa các bước trong chuỗi',
       'Hai WorkRequest trong chuỗi luôn chạy song song cùng lúc nên không thể dùng kết quả của bước trước cho bước sau',
       'Nếu bước trước trả về Result.failure(), WorkManager vẫn tiếp tục chạy bước kế tiếp với inputData rỗng',
     ],
     correctIndex: 0,
+    hint: 'Trong một chuỗi công việc phụ thuộc thứ tự, hãy nghĩ cách bước sau nhận kết quả của bước trước mà không phải lưu tạm thủ công ra ngoài.',
     explanation:
       'Cơ chế tạo và đưa vào hàng đợi nhiều tác vụ theo thứ tự phụ thuộc trong WorkManager được gọi là Chaining (không gọi là Linking). Khi bước trước hoàn tất với Result.success(outputData), WorkManager tự động chuyển outputData đó thành inputData cho bước tiếp theo. Nếu bước trước thất bại (Result.failure()) hoặc bị hủy, toàn bộ các bước phụ thuộc phía sau sẽ không chạy và chuyển sang trạng thái tương ứng.',
     theory:
@@ -389,6 +402,7 @@ runBlocking {
       'TestListenableWorkerBuilder vì CoroutineWorker kế thừa từ ListenableWorker và thực thi doWork() bất đồng bộ',
     ],
     correctIndex: 3,
+    hint: 'Kiểm tra cây kế thừa của CoroutineWorker: nó kế thừa từ lớp Worker đồng bộ hay từ lớp nền tảng bất đồng bộ ListenableWorker?',
     explanation:
       'Trong hệ thống phân cấp của WorkManager, CoroutineWorker kế thừa từ ListenableWorker chứ KHÔNG kế thừa từ lớp Worker đồng bộ. Do đó, Android Developers khuyến nghị dùng TestListenableWorkerBuilder để tạo thể hiện CoroutineWorker trong test và gọi trực tiếp worker.doWork() trong coroutine; trong khi TestWorkerBuilder chỉ dùng cho các lớp con của Worker đồng bộ.',
     theory:
@@ -417,6 +431,7 @@ runBlocking {
       'runBlocking mặc định luôn thực thi trên Dispatchers.IO, còn coroutineScope ép mọi coroutine con chạy trên Main Thread',
     ],
     correctIndex: 1,
+    hint: 'Cả hai đều chờ đủ coroutine con theo Structured Concurrency, nhưng hãy xem một bên là hàm thường còn bên kia là hàm suspend thì luồng gọi ra sao.',
     explanation:
       'Tài liệu chính thức Kotlin nhấn mạnh sự khác biệt sống còn: dù cả hai đều đảm bảo Structured Concurrency (chờ toàn bộ coroutine con hoàn tất), runBlocking là regular function làm cầu nối giữa thế giới blocking và suspending nên nó khóa cứng luồng hiện tại trong suốt thời gian chờ. Ngược lại, coroutineScope là suspend function nên chỉ tạm ngưng coroutine gọi và trả lại luồng nền cho tác vụ khác.',
     theory:
@@ -448,6 +463,7 @@ runBlocking {
       'Vì trình biên dịch sẽ bỏ qua hoàn toàn khối finally khi gọi job.cancel(); cần chuyển mã dọn dẹp sang GlobalScope.launch',
     ],
     correctIndex: 2,
+    hint: 'Khi coroutine đã chuyển sang trạng thái Cancelling, mọi điểm tạm ngưng thông thường đều kiểm tra hủy — cần ngữ cảnh đặc biệt nào để bỏ qua hủy tạm thời?',
     explanation:
       'Khi coroutine bị hủy, khối finally vẫn chạy bình thường để giải phóng tài nguyên đồng bộ (như close()). Tuy nhiên, vì Job hiện tại đã ở trạng thái Cancelling, việc gọi bất kỳ hàm suspend có hỗ trợ hủy nào bên trong finally sẽ lập tức ném CancellationException và bỏ dở việc dọn dẹp. Tài liệu Kotlin chỉ rõ cần bọc đoạn mã suspend dọn dẹp thiết yếu trong withContext(NonCancellable).',
     theory:
@@ -479,6 +495,7 @@ runBlocking {
       'Cả hai hàm đều chặn cứng luồng gọi cho tới khi API phản hồi xong rồi mới so sánh tổng thời gian để quyết định hủy',
     ],
     correctIndex: 0,
+    hint: 'Chú ý hậu tố "OrNull" trong tên hàm chuẩn của thư viện Kotlin: nó báo hiệu cách xử lý kết quả khi hết giờ thay vì ném ngoại lệ.',
     explanation:
       'Khi vượt quá thời gian giới hạn, withTimeout() hủy khối thực thi và ném TimeoutCancellationException (một lớp con của CancellationException); nếu không bắt riêng trong cùng coroutine, nó sẽ chấm dứt coroutine hiện tại. Trong nhiều tình huống UI chỉ cần giá trị dự phòng khi quá hạn, withTimeoutOrNull() gọn gàng hơn vì hủy tác vụ và trả về null thay vì ném ngoại lệ.',
     theory:
@@ -501,12 +518,13 @@ runBlocking {
     options: [
       'Bật ProGuard ở bản debug để công cụ biên dịch tự động di chuyển mọi lệnh chặn luồng sang Worker Thread nền',
       'Cấu hình thuộc tính trong AndroidManifest.xml để nới rộng ngưỡng chờ ANR của hệ điều hành Android lên 30 giây',
-      'Thu thập ảnh chụp màn hình do người dùng gửi vì Android không lưu dấu vết luồng thực thi khi tiến trình dính ANR',
+      'Dùng bộ đếm FPS của GPU Renderer để phát hiện gọi mạng trên Main Thread và bắt ngoại lệ ANRException bằng try-catch',
       'Bật StrictMode ở bản debug để bắt Disk/Network trên Main Thread và dùng ApplicationExitInfo (REASON_ANR) ở production',
     ],
     correctIndex: 3,
+    hint: 'Tách hai giai đoạn: bản debug cần cơ chế báo động khi Main Thread chạm đĩa/mạng, còn production cần API lưu nguyên nhân tiến trình thoát.',
     explanation:
-      'Android không cho phép ứng dụng tự nới ngưỡng ANR trong Manifest, và ProGuard không hề tự chuyển luồng thực thi. Theo hướng dẫn chính thức Android Vitals, lập trình viên nên kích hoạt StrictMode.ThreadPolicy (detectDiskReads/Writes, detectNetwork) trên bản debug để bắt lỗi chặn Main Thread ngay khi lập trình, đồng thời thu thập ApplicationExitInfo (Android 11+, REASON_ANR) và báo cáo stack trace trên Play Console/Android Vitals cho môi trường production.',
+      'Android không cho phép ứng dụng tự nới ngưỡng ANR trong Manifest, không có ngoại lệ ANRException để bắt bằng try-catch, và ProGuard không hề tự chuyển luồng thực thi. Theo hướng dẫn chính thức Android Vitals, lập trình viên nên kích hoạt StrictMode.ThreadPolicy (detectDiskReads/Writes, detectNetwork) trên bản debug để bắt lỗi chặn Main Thread ngay khi lập trình, đồng thời thu thập ApplicationExitInfo (Android 11+, REASON_ANR) và báo cáo stack trace trên Play Console/Android Vitals cho môi trường production.',
     theory:
       'Chiến lược phòng chống ANR toàn diện của Android kết hợp phát hiện chủ động khi phát triển bằng StrictMode và thu thập bằng chứng stack trace thực tế qua ApplicationExitInfo (REASON_ANR) và Android Vitals.',
     examTip:
@@ -525,12 +543,13 @@ runBlocking {
     question:
       'Theo tài liệu phân tích nguyên nhân ANR của Google Android Developers, một ứng dụng không hề đọc tệp đĩa hay gọi HTTP trực tiếp trên Main Thread nhưng vẫn thường xuyên gặp ANR khi gọi các dịch vụ hệ thống (như PackageManager, ConnectivityManager hoặc TelephonyManager) trong vòng đời Activity. Nguyên nhân gốc rễ là gì?',
     options: [
-      'Các dịch vụ hệ thống Android luôn yêu cầu thiết bị có quyền Root mới cho phép Activity gọi trực tiếp trong vòng đời',
+      'Các dịch vụ hệ thống này luôn tạo thêm một luồng nền riêng bị khóa mutex với GC khiến bộ thu gom rác dừng Main Thread',
       'Các hàm này thực hiện Binder IPC đồng bộ tới system_server; khi hệ thống tải cao, Main Thread bị chặn nhiều giây gây ANR',
       'Mỗi lần gọi ConnectivityManager đều tự động tải gói kiểm tra mạng dung lượng lớn qua Wi-Fi làm cạn kiệt băng thông',
-      'Android tự động hủy Main Thread nếu ứng dụng gọi cùng một dịch vụ hệ thống nhiều hơn một lần trong một phiên chạy',
+      'Android giới hạn mọi hàm đọc trạng thái hệ thống chỉ được gọi trong Application.onCreate() nên gọi ở Activity sẽ treo',
     ],
     correctIndex: 1,
+    hint: 'Dù trông như một hàm getter ngắn gọn, các service hệ thống như PackageManager thực chất phải giao tiếp liên tiến trình đồng bộ với system_server.',
     explanation:
       'Tài liệu Android Vitals liệt kê "Slow Binder calls on Main Thread" là một trong những thủ phạm gây ANR phổ biến và khó đoán nhất ngoài thực tế. Dù nhìn bề ngoài chỉ như một hàm getter ngắn gọn (ví dụ kiểm tra trạng thái mạng hay danh sách gói ứng dụng), bên dưới nó thực hiện lời gọi Binder IPC đồng bộ tới tiến trình system_server; khi thiết bị bận hoặc bị nghẽn khóa, Main Thread bị treo chờ phản hồi IPC và dính ANR. Cách khắc phục là đẩy lời gọi Binder sang Worker Thread và cache kết quả hợp lý.',
     theory:
@@ -562,6 +581,7 @@ runBlocking {
       'Sau khi xếp hàng, WorkManager chỉ cho phép tra cứu WorkInfo theo tên lớp Worker (work type), không hỗ trợ tra cứu theo Id hay Tag',
     ],
     correctIndex: 2,
+    hint: 'Phân biệt ba định danh tra cứu công việc trong WorkManager (UUID, Unique Name, Tag) và đối chiếu đúng tên hàm hủy tương ứng với từng loại.',
     explanation:
       'Khi dùng beginUniqueWork() hoặc enqueueUniqueWork(), tham số ExistingWorkPolicy là bắt buộc để WorkManager biết phải giữ nguyên (KEEP), thay thế (REPLACE) hay nối tiếp (APPEND) nếu đã có chuỗi cùng tên đang chạy. Sau khi enqueue, ứng dụng có thể truy vấn WorkInfo theo UUID (Id), Unique Name hoặc Tag (không phải theo work type). Để hủy theo tên duy nhất dùng cancelUniqueWork(uniqueWorkName), còn hủy theo tag phải dùng cancelAllWorkByTag(tag).',
     theory:

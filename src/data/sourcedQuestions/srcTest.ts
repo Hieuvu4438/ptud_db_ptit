@@ -9,12 +9,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Mục đích cốt lõi của Unit Test trong phát triển phần mềm và ứng dụng di động là gì?',
     options: [
-      'Xác nhận toàn bộ chức năng tổng thể của ứng dụng khi đã triển khai đầy đủ trên máy chủ thật.',
-      'Đảm bảo sự tích hợp chính xác giữa nhiều tầng dịch vụ và cơ sở dữ liệu trong môi trường sản xuất.',
-      'Chia nhỏ mã nguồn thành các đơn vị độc lập (hàm, lớp) và kiểm thử từng đơn vị trong trạng thái cô lập.',
-      'Đánh giá trực quan tính thẩm mỹ của giao diện người dùng và cảm nhận trải nghiệm trên màn hình cảm ứng.',
+      'Xác nhận toàn bộ luồng chức năng tổng thể của ứng dụng khi đã triển khai đầy đủ trên máy chủ thật.',
+      'Đảm bảo sự tích hợp chính xác giữa nhiều tầng dịch vụ, API mạng và cơ sở dữ liệu trong môi trường thật.',
+      'Chia nhỏ mã nguồn thành các đơn vị độc lập (hàm, lớp) và kiểm thử từng đơn vị một cách cô lập.',
+      'Đánh giá trực quan tính thẩm mỹ của bố cục giao diện người dùng và phản hồi thao tác trên màn hình thật.',
     ],
     correctIndex: 2,
+    hint: 'Chú ý từ "Unit" (đơn vị): tầng kiểm thử này có cần kết nối nhiều dịch vụ cùng lúc hay tập trung vào phạm vi nhỏ nhất?',
     explanation:
       'Unit Test tập trung cô lập từng đơn vị nhỏ nhất của mã nguồn (như một hàm tính toán, lớp nghiệp vụ hoặc ViewModel) để xác minh mỗi thành phần hoạt động đúng như thiết kế. Kiểm chứng toàn bộ hệ thống thuộc End-to-End Test, phối hợp nhiều thành phần thuộc Integration Test, còn đánh giá giao diện thuộc UI/UX Testing.',
     theory:
@@ -37,14 +38,15 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Ngoài việc phát hiện lỗi sớm, bộ Unit Test tự động đóng góp như thế nào vào công tác tài liệu hóa mã nguồn (code documentation) của dự án?',
     options: [
-      'Đóng vai trò như tài liệu sống mô tả hành vi kỳ vọng và luồng xử lý của mã nguồn, giúp lập trình viên mới nhanh chóng hiểu hệ thống.',
-      'Tự động biên dịch mã nguồn kiểm thử thành tệp sách hướng dẫn sử dụng dạng PDF gửi cho người dùng cuối.',
-      'Không có bất kỳ mối liên hệ nào với tài liệu mã nguồn vì kiểm thử chỉ phục vụ riêng cho đội ngũ QA.',
-      'Chỉ mang giá trị tham khảo đối với các kiến trúc sư hệ thống lâu năm mà không hỗ trợ thành viên mới tiếp cận dự án.',
+      'Đóng vai trò tài liệu sống mô tả hành vi kỳ vọng của mã nguồn, giúp thành viên mới nhanh chóng hiểu hệ thống.',
+      'Tự động sinh ra toàn bộ tài liệu đặc tả API OpenAPI và hướng dẫn sử dụng giao diện cho người dùng cuối.',
+      'Chỉ phục vụ riêng cho đội ngũ QA theo dõi tiến độ kiểm thử nên không phản ánh cách gọi hàm hay quy tắc nghiệp vụ.',
+      'Thay thế hoàn toàn nhu cầu viết tài liệu kiến trúc tổng thể và chỉ hữu ích cho các kiến trúc sư lâu năm đọc hiểu.',
     ],
     correctIndex: 0,
+    hint: 'Khác với tài liệu viết tay dễ bị lỗi thời, một bài test chạy thành công luôn cho thấy chính xác hàm hoặc lớp cần dùng thế nào.',
     explanation:
-      'Các bài Unit Test đặt tên rõ ràng theo ngữ cảnh đầu vào và kết quả mong đợi tạo thành "tài liệu sống" (living documentation): chúng luôn được thực thi cùng mã nguồn nên không bị lỗi thời như tài liệu viết tay tách rời. Chúng giúp thành viên mới đọc hiểu cách sử dụng lớp/hàm thực tế chứ không tự sinh sách hướng dẫn cho người dùng cuối.',
+      'Các bài Unit Test đặt tên rõ ràng theo ngữ cảnh đầu vào và kết quả mong đợi tạo thành "tài liệu sống" (living documentation): chúng luôn được thực thi cùng mã nguồn nên không bị lỗi thời như tài liệu viết tay tách rời. Chúng giúp thành viên mới đọc hiểu cách sử dụng lớp/hàm thực tế chứ không tự sinh tài liệu OpenAPI/hướng dẫn người dùng cuối và không thay thế tài liệu kiến trúc tổng thể.',
     theory:
       'Unit Test là dạng tài liệu kỹ thuật thực thi được (executable specification), phản ánh chính xác hành vi hiện hành của mã nguồn qua mỗi lần thay đổi.',
     examTip:
@@ -65,12 +67,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Loại kiểm thử nào tập trung đánh giá khả năng phối hợp hoạt động của một nhóm hàm hoặc nhiều thành phần phần mềm khi ghép nối với nhau?',
     options: [
-      'Static Analysis — phân tích cú pháp và kiểu dữ liệu ngay lúc soạn mã mà không thực thi chương trình.',
-      'Unit Test — kiểm tra riêng lẻ từng hàm đơn độc đã tách hoàn toàn khỏi các mô-đun xung quanh.',
-      'End-to-End Test — chạy xuyên suốt toàn bộ ứng dụng từ giao diện người dùng đến hạ tầng backend thật.',
-      'Integration Test — kiểm chứng rằng nhiều đơn vị hoặc thành phần giao tiếp và phối hợp ăn khớp với nhau.',
+      'Static Analysis — phân tích cú pháp, quy tắc viết mã và kiểu dữ liệu ngay lúc soạn mã mà không thực thi chương trình.',
+      'Unit Test — kiểm tra riêng lẻ từng hàm đơn độc đã tách hoàn toàn khỏi mọi phụ thuộc và mô-đun xung quanh.',
+      'End-to-End Test — chạy xuyên suốt toàn bộ ứng dụng từ giao diện người dùng đến hệ thống máy chủ backend thật.',
+      'Integration Test — xác minh nhiều đơn vị hoặc thành phần giao tiếp và phối hợp ăn khớp với nhau.',
     ],
     correctIndex: 3,
+    hint: 'Phân loại theo phạm vi ghép nối: nằm giữa mức kiểm thử một đơn vị độc lập và mức chạy toàn trình cả ứng dụng.',
     explanation:
       'Integration Test chuyên kiểm tra ranh giới giao tiếp giữa hai hay nhiều thành phần (ví dụ ViewModel kết hợp Repository, hoặc DAO kết hợp SQLite) để đảm bảo chúng hoạt động đồng bộ. Static Analysis không chạy mã, Unit Test chỉ kiểm tra một đơn vị cô lập, còn End-to-End Test kiểm tra toàn bộ hành trình người dùng.',
     theory:
@@ -93,12 +96,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Loại kiểm thử nào mô phỏng thao tác giống hệt người dùng thật (chạm, nhập liệu, điều hướng) xuyên suốt ứng dụng hoàn chỉnh để xác minh hệ thống hoạt động đúng?',
     options: [
-      'Static Analysis — quét mã nguồn tĩnh nhằm phát hiện lỗi chính tả và sai kiểu dữ liệu sớm.',
-      'End-to-End Test — vận hành toàn bộ ứng dụng kết nối đầy đủ giao diện và máy chủ để kiểm chứng luồng người dùng thực tế.',
-      'Unit Test — kiểm thử một lớp logic thuần độc lập trên máy ảo JVM mà không dựng màn hình.',
-      'White-Box Code Inspection — đọc mã nguồn nội bộ để rà soát độ phức tạp thuật toán của từng vòng lặp.',
+      'Static Analysis — quét mã nguồn tĩnh bằng công cụ linter nhằm phát hiện sớm lỗi cú pháp và kiểu dữ liệu.',
+      'End-to-End Test — vận hành toàn bộ ứng dụng từ giao diện tới máy chủ để kiểm chứng luồng người dùng thực tế.',
+      'Unit Test — kiểm thử một lớp logic thuần độc lập trên máy ảo JVM mà không khởi dựng bất kỳ màn hình nào.',
+      'White-Box Code Inspection — rà soát trực tiếp mã nguồn nội bộ để đánh giá độ phức tạp và nhánh rẽ thuật toán.',
     ],
     correctIndex: 1,
+    hint: 'Loại kiểm thử này nằm trên đỉnh kim tự tháp kiểm thử, kiểm chứng trọn vẹn hành trình từ đầu giao diện đến cuối hệ thống.',
     explanation:
       'End-to-End Test (E2E) tương tác với ứng dụng hoàn chỉnh (gồm cả frontend di động lẫn backend/cơ sở dữ liệu) theo đúng chuỗi hành động của người dùng cuối nhằm xác nhận luồng nghiệp vụ trọn vẹn. Các kỹ thuật phân tích tĩnh, kiểm thử đơn vị cô lập hay rà soát mã nguồn không vận hành toàn trình như người dùng thật.',
     theory:
@@ -121,12 +125,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong Jetpack Compose, bộ công cụ UI Test sử dụng cấu trúc dữ liệu nào để tìm kiếm các phần tử trên màn hình và đọc thuộc tính của chúng?',
     options: [
-      'Semantics tree — cây ngữ nghĩa song song với bố cục giao diện mô tả vai trò, nhãn và trạng thái của các thành phần.',
-      'UI layout tree — cây đo đạc tọa độ pixel vật lý dùng riêng cho bước kết xuất đồ họa lên GPU.',
-      'TalkBack tree — cây âm thanh nội bộ chỉ được hệ điều hành tạo ra khi người dùng bật trình đọc màn hình.',
-      'Descendants tree — cây kế thừa lớp Kotlin do trình biên dịch sinh ra để quản lý đa hình đối tượng.',
+      'Semantics tree — cây ngữ nghĩa song song với bố cục mô tả vai trò, nhãn và trạng thái của thành phần.',
+      'UI layout tree — cây đo đạc tọa độ pixel vật lý dùng riêng cho quá trình kết xuất đồ họa lên màn hình GPU.',
+      'TalkBack tree — cây âm thanh trợ năng nội bộ chỉ được hệ điều hành khởi tạo khi người dùng bật đọc màn hình.',
+      'Descendants tree — cây phân cấp kế thừa lớp Kotlin do trình biên dịch sinh ra để quản lý đa hình đối tượng.',
     ],
     correctIndex: 0,
+    hint: 'Cấu trúc cây này chạy song song với UI tree và phục vụ đồng thời cả công cụ trợ năng (Accessibility) lẫn kiểm thử Compose.',
     explanation:
       'Jetpack Compose duy trì một cấu trúc song song gọi là Semantics tree chứa thông tin ngữ nghĩa (văn bản, nhãn tiếp cận, trạng thái chọn, testTag) để cả dịch vụ trợ năng lẫn khung UI Test truy vấn phần tử và kiểm chứng thuộc tính. UI Test không đọc trực tiếp pixel từ GPU và không phụ thuộc việc bật TalkBack.',
     theory:
@@ -149,12 +154,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Mục đích của kỹ thuật kiểm thử luồng tiêu cực (Negative path testing) khi thiết kế Test Case là gì?',
     options: [
-      'Chỉ kiểm tra nhanh các chức năng cơ bản nhất ở trạng thái dữ liệu lý tưởng để xác nhận bản dựng khởi động được.',
-      'Kiểm tra sự kết nối giữa nhiều mô-đun bên trong nhằm đánh giá thông lượng xử lý khi tải cao.',
-      'Chủ động tạo ra trạng thái lỗi (đầu vào sai, mất kết nối, thiếu quyền) và dùng Assertion xác nhận ứng dụng xử lý lỗi an toàn, không bị sập.',
-      'Chạy lại toàn bộ các bài kiểm thử cũ nhằm xác nhận tính năng mới không làm hỏng chức năng đã phát hành trước đó.',
+      'Chỉ kiểm tra nhanh các chức năng cốt lõi ở điều kiện dữ liệu lý tưởng để xác nhận bản dựng khởi động ổn định.',
+      'Kiểm tra khả năng phối hợp giữa nhiều mô-đun bên trong nhằm đánh giá thông lượng xử lý khi chịu tải đồng thời cao.',
+      'Chủ động tạo trạng thái lỗi (dữ liệu sai, mất mạng, thiếu quyền) và dùng Assertion xác nhận ứng dụng xử lý an toàn.',
+      'Chạy lại toàn bộ các bộ kiểm thử cũ nhằm xác nhận tính năng mới bổ sung không làm hỏng chức năng đã phát hành trước đó.',
     ],
     correctIndex: 2,
+    hint: 'Đối lập với Happy Path (mọi thứ đều thuận lợi), kỹ thuật này cố tình đưa ứng dụng vào các tình huống bất lợi để xem phản ứng ra sao.',
     explanation:
       'Negative path testing cố ý đưa ứng dụng vào các tình huống bất lợi hoặc dữ liệu không hợp lệ rồi dùng Assertion xác minh ứng dụng phản hồi an toàn, có kiểm soát (handled gracefully: hiện thông báo lỗi rõ ràng, giữ trạng thái nhất quán thay vì crash). Các mô tả còn lại tương ứng với Smoke Testing, Integration/Load Testing và Regression Testing.',
     theory:
@@ -176,14 +182,15 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong hệ sinh thái Test Automation, khái niệm test-runner (ví dụ JUnit Runner, AndroidJUnitRunner hoặc Jest) dùng để chỉ thành phần nào?',
     options: [
-      'Ngôn ngữ lập trình chuyên biệt bắt buộc phải học riêng để viết toàn bộ kịch bản kiểm thử thay cho Kotlin hay JavaScript.',
-      'Phần mềm có nhiệm vụ phát hiện, thực thi các bài kiểm thử tự động và báo cáo kết quả đạt hay thất bại cho ứng dụng.',
-      'Công cụ sinh ngẫu nhiên toàn bộ mã nguồn nghiệp vụ của ứng dụng từ danh sách yêu cầu người dùng.',
-      'Thiết bị phần cứng gắn ngoài chuyên đo nhiệt độ CPU của điện thoại trong quá trình kiểm thử giao diện.',
+      'Ngôn ngữ kịch bản chuyên biệt thay thế hoàn toàn Kotlin hoặc JavaScript khi lập trình viên cần viết các bài kiểm thử.',
+      'Phần mềm phát hiện, thực thi các bài kiểm thử tự động và tổng hợp báo cáo kết quả đạt hay thất bại.',
+      'Trình phân tích tĩnh tự động sinh mã nguồn nghiệp vụ hoàn chỉnh dựa trên danh sách các yêu cầu chức năng đầu vào.',
+      'Công cụ đo đạc hiệu năng phần cứng chuyên dụng chỉ thu thập mức tiêu thụ pin và khung hình GPU trên thiết bị thật.',
     ],
     correctIndex: 1,
+    hint: 'Hãy nghĩ đến đúng vai trò của "runner": thành phần nào tìm các hàm `@Test`, điều phối vòng đời thực thi và in kết quả pass/fail?',
     explanation:
-      'Test-runner là phần mềm điều phối việc thực thi các Test Case tự động (tìm các hàm đánh dấu `@Test`, chạy thiết lập `@Before`/`@After`, thu thập lỗi Assertion và xuất báo cáo tổng hợp). Nó không phải ngôn ngữ lập trình, không sinh mã sản phẩm và cũng không phải thiết bị đo phần cứng.',
+      'Test-runner là phần mềm điều phối việc thực thi các Test Case tự động (tìm các hàm đánh dấu `@Test`, chạy thiết lập `@Before`/`@After`, thu thập lỗi Assertion và xuất báo cáo tổng hợp). Nó không phải ngôn ngữ kịch bản riêng, không sinh mã nghiệp vụ và cũng không phải công cụ đo pin hay khung hình phần cứng.',
     theory:
       'Test-runner là động cơ thực thi của Test Automation, giúp tích hợp mượt mà các bộ kiểm thử vào IDE cục bộ lẫn đường ống CI/CD.',
     examTip:
@@ -203,12 +210,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong quy trình phát triển hướng kiểm thử Test-Driven Development (TDD), bước chuẩn tiếp theo ngay sau khi viết xong một Unit Test kèm Assertion bị thất bại (Red) là gì?',
     options: [
-      'Bỏ qua kết quả thất bại của bài kiểm thử đó và tiếp tục xây dựng thêm nhiều màn hình giao diện mới.',
-      'Viết thêm hàng loạt Test Case phức tạp hơn nữa mà chưa triển khai bất kỳ dòng mã nghiệp vụ nào.',
-      'Tạm dừng hoàn toàn kiểm thử đơn vị và chuyển sang kiểm thử thủ công trên điện thoại thật để tiết kiệm thời gian.',
-      'Triển khai lượng mã nguồn tối thiểu cần thiết để bài kiểm thử vượt qua (Green), sau đó tái cấu trúc (Refactor) mã nguồn cho sạch đẹp.',
+      'Tạm vô hiệu hóa bài kiểm thử đang thất bại đó để giữ pipeline xanh rồi tiếp tục xây dựng thêm các màn hình giao diện mới.',
+      'Viết phủ toàn bộ hàng chục Test Case cho mọi kịch bản biên phức tạp trước khi triển khai bất kỳ dòng mã nghiệp vụ nào.',
+      'Hoàn thiện kiến trúc tối ưu hóa hiệu năng cao ngay từ đầu rồi chuyển sang kiểm thử thủ công trên thiết bị thật để đối chiếu.',
+      'Viết lượng mã nguồn tối thiểu giúp bài kiểm thử vượt qua (Green), sau đó tái cấu trúc (Refactor) mã sạch hơn.',
     ],
     correctIndex: 3,
+    hint: 'Nhớ chu trình ba màu kinh điển của TDD: sau trạng thái đỏ (Red), bạn cần chuyển nhanh sang trạng thái nào trước khi tối ưu mã?',
     explanation:
       'TDD vận hành theo chu trình lặp ngắn Red -> Green -> Refactor: trước tiên viết Test Case mô tả đặc tả kỳ vọng và thấy nó fail (Red), kế tiếp viết đoạn mã tối giản nhất để thỏa mãn Assertion (Green), cuối cùng tối ưu cấu trúc mã nguồn (Refactor) trong khi bộ test bảo đảm không làm sai lệch hành vi.',
     theory:
@@ -231,12 +239,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi bổ sung một tính năng mới vào bản dựng của ứng dụng di động, loại kiểm thử nào được thực thi lại nhằm đảm bảo thay đổi mới không vô tình làm hỏng các chức năng hiện có?',
     options: [
-      'Smoke Testing — chỉ kiểm tra sơ bộ xem ứng dụng có mở được màn hình đầu tiên hay không.',
-      'Regression Testing — chạy lại các bộ kiểm thử hiện có để phát hiện lỗi hồi quy phát sinh ngoài ý muốn trên tính năng cũ.',
-      'Exploratory Testing — kiểm thử tự do không kịch bản nhằm khám phá các lỗi chưa từng biết đến ở tính năng mới.',
-      'Compatibility Testing — kiểm tra mức độ tương thích hiển thị trên các kích thước màn hình và phiên bản hệ điều hành mới.',
+      'Smoke Testing — chỉ kiểm tra sơ bộ bản dựng xem ứng dụng có khởi chạy và mở được màn hình chính hay không.',
+      'Regression Testing — chạy lại các bộ test hiện có để phát hiện lỗi hồi quy phát sinh trên tính năng cũ.',
+      'Exploratory Testing — kiểm thử tự do không kịch bản định sẵn nhằm khám phá các lỗi ẩn ở tính năng vừa thêm.',
+      'Compatibility Testing — kiểm tra khả năng hiển thị nhất quán trên nhiều kích thước màn hình và phiên bản hệ điều hành.',
     ],
     correctIndex: 1,
+    hint: 'Nghĩ đến thuật ngữ chỉ hiện tượng "hồi quy" — tức các chức năng trước đây vốn chạy đúng nay bỗng bị hỏng sau khi sửa mã.',
     explanation:
       'Regression Testing (kiểm thử hồi quy) áp dụng lại các bộ Test Case tự động (từ Unit đến Integration Test) ở các giai đoạn phát triển sau nhằm chắc chắn mã mới không phá vỡ hành vi đã kiểm chứng trước đó. Smoke Testing chỉ kiểm tra sơ bộ bản dựng, Exploratory không dựa trên bộ kịch bản lặp lại, còn Compatibility tập trung vào môi trường thiết bị.',
     theory:
@@ -269,12 +278,13 @@ export const SRC_TEST_QUESTIONS: readonly RawQuestion[] = [
     }
 }`,
     options: [
-      '`Dispatchers.setMain(testDispatcher)` để gắn `TestDispatcher` thay cho luồng Main vốn không tồn tại trên JVM cục bộ.',
-      '`runBlocking(testDispatcher)` để tự động khởi tạo Android Looper thật ngay trong môi trường máy chủ CI.',
-      '`Dispatchers.resetMain()` để chuyển mọi tác vụ sang chạy song song trên bộ điều phối IO cục bộ.',
-      '`runTest(testDispatcher)` để thay đổi toàn cục thuộc tính `Dispatchers.Main` cho tất cả các lớp kiểm thử khác.',
+      '`Dispatchers.setMain(testDispatcher)` để gắn `TestDispatcher` thay cho luồng Main vốn không có trên JVM cục bộ.',
+      '`runBlocking(testDispatcher)` để tự động khởi tạo Android Main Looper thật ngay trong môi trường máy chủ CI.',
+      '`Dispatchers.resetMain()` để chuyển toàn bộ coroutine trong ViewModel sang chạy song song trên luồng IO cục bộ.',
+      '`runTest(testDispatcher)` để ghi đè toàn cục `Dispatchers.Main` cho tất cả các lớp kiểm thử khác trong tiến trình.',
     ],
     correctIndex: 0,
+    hint: 'Nhìn vào hàm `finished()` đã gọi `Dispatchers.resetMain()` — vậy trong `starting()` cần lời gọi đối xứng nào để thiết lập trước đó?',
     explanation:
       'Local Unit Test chạy trên JVM không có Android Main Looper nên `viewModelScope` sẽ ném lỗi nếu gọi `Dispatchers.Main` mặc định. Ta cần gọi `Dispatchers.setMain(testDispatcher)` trước khi chạy test (thường đặt trong JUnit Rule) và khôi phục lại bằng `Dispatchers.resetMain()` khi kết thúc để giữ cô lập giữa các bài test.',
     theory:
@@ -304,14 +314,15 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     assertEquals(FakeDataSource.photosList, repository.getMarsPhotos())
 }`,
     options: [
-      'Biên dịch mã nguồn Kotlin thành tệp APK để tự động cài đặt lên Android Emulator trước khi gọi hàm kiểm thử.',
-      'Chuyển đổi hàm `suspend` thành hàm đồng bộ chặn luồng thật và giữ nguyên toàn bộ thời gian chờ `delay()` theo đồng hồ thực.',
-      'Tự động sinh ra lớp giả lập cho mọi interface mạng mà không cần lập trình viên cung cấp `FakeMarsApiService`.',
-      'Tạo môi trường coroutine kiểm thử cho phép gọi trực tiếp hàm `suspend`, tự động bỏ qua độ trễ ảo và đảm bảo các Assertion chạy tất định.',
+      'Chạy hàm `suspend` trực tiếp trên nhóm luồng thật `Dispatchers.IO` để đo độ trễ mạng thực tế từ máy chủ từ xa.',
+      'Chuyển đổi hàm `suspend` thành lời gọi chặn luồng và giữ nguyên toàn bộ thời gian chờ `delay()` theo đồng hồ thực.',
+      'Tự động sinh ra lớp giả lập cho mọi interface mạng nên lập trình viên không cần tạo `FakeMarsApiService`.',
+      'Tạo `TestScope` cho phép gọi trực tiếp hàm `suspend`, bỏ qua độ trễ `delay()` ảo và giữ các Assertion tất định.',
     ],
     correctIndex: 3,
+    hint: 'Hãy so sánh `runTest` với `runBlocking`: một công cụ kiểm thử coroutine tốt cần xử lý lời gọi `suspend` và `delay()` theo đồng hồ thật hay ảo?',
     explanation:
-      'Hàm `suspend` chỉ có thể được gọi từ một coroutine hoặc hàm `suspend` khác. `runTest()` cung cấp `TestScope` để chạy trực tiếp hàm `suspend` trong bài Unit/Repository Test, đồng thời dùng bộ lập lịch thời gian ảo bỏ qua các lệnh `delay()` nhằm tránh chờ thời gian thực như `runBlocking`.',
+      'Hàm `suspend` chỉ có thể được gọi từ một coroutine hoặc hàm `suspend` khác. `runTest()` cung cấp `TestScope` để chạy trực tiếp hàm `suspend` trong bài Unit/Repository Test, đồng thời dùng bộ lập lịch thời gian ảo bỏ qua các lệnh `delay()` nhằm tránh chờ thời gian thực như `runBlocking`. Nó không chạy trên luồng IO thật để đo mạng và không tự sinh lớp giả lập thay cho `FakeMarsApiService`.',
     theory:
       'Hàm `runTest()` là điểm vào tiêu chuẩn của `kotlinx-coroutines-test` để kiểm thử các hàm `suspend` một cách nhanh chóng, cô lập và không phụ thuộc đồng hồ thời gian thực.',
     examTip:
@@ -332,12 +343,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Theo hướng dẫn kiến trúc chính thức của Google Android Developers, tổ hợp lợi ích nào sau đây là ĐÚNG khi áp dụng Dependency Injection (DI) vào ứng dụng?',
     options: [
-      'Giúp ứng dụng thực thi mã máy nhanh gấp nhiều lần và tự động giảm một nửa dung lượng bộ nhớ RAM sử dụng.',
-      'Loại bỏ hoàn toàn nhu cầu tách tầng Data Layer và cho phép truy vấn mạng trực tiếp ngay trong hàm `@Composable`.',
-      'Tăng khả năng tái sử dụng mã nguồn, giúp việc tái cấu trúc (refactor) dễ dàng hơn và hỗ trợ viết Repository Test/Unit Test bằng Fake hoặc Mock.',
-      'Tự động tạo toàn bộ các bài UI Test cho mọi màn hình mà không cần khai báo bất kỳ quy tắc kiểm thử nào.',
+      'Tăng trực tiếp tốc độ thực thi mã máy lúc chạy và tự động cắt giảm một nửa dung lượng bộ nhớ RAM ứng dụng sử dụng.',
+      'Loại bỏ nhu cầu tách tầng Data Layer và cho phép gọi trực tiếp API mạng ngay bên trong các hàm `@Composable`.',
+      'Tăng khả năng tái sử dụng mã, dễ tái cấu trúc (refactor) và dễ viết Repository/Unit Test bằng Fake hoặc Mock.',
+      'Tự động sinh ra toàn bộ kịch bản UI Test cho mọi màn hình mà lập trình viên không cần viết quy tắc kiểm thử.',
     ],
     correctIndex: 2,
+    hint: 'DI là kỹ thuật thiết kế kiến trúc giúp giảm phụ thuộc cứng; nó mang lại lợi ích ở khâu bảo trì và kiểm thử chứ không tự tăng tốc CPU.',
     explanation:
       'Google Android Developers nêu rõ 3 lợi ích cốt lõi của Dependency Injection: tái sử dụng mã (reusability), dễ tái cấu trúc (easier refactoring) và dễ kiểm thử (ease of testing) vì các phụ thuộc như API service hay DAO có thể dễ dàng hoán đổi bằng Fake hoặc Mock. DI là kỹ thuật kiến trúc chứ không trực tiếp làm ứng dụng chạy nhanh hơn hay tự sinh UI Test.',
     theory:
@@ -360,12 +372,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Trong Jetpack Compose UI Test, phát biểu nào mô tả đúng nhất khả năng kiểm thử từng thành phần giao diện (`@Composable`) với `createComposeRule()`?',
     options: [
-      'Có thể kiểm thử một `@Composable` hoàn toàn cô lập bằng cách truyền trực tiếp dữ liệu trạng thái giả định vào `setContent` mà không cần khởi chạy toàn bộ luồng màn hình.',
-      'Bắt buộc phải khởi chạy từ màn hình đăng nhập đầu tiên và đi qua toàn bộ cây điều hướng thì mới kiểm thử được một nút bấm ở màn hình chi tiết.',
-      'Chỉ cho phép kiểm thử các thành phần không có tham số đầu vào và không thể giả lập thao tác nhấn chạm trên Emulator.',
-      'Chỉ chạy được khi kết nối trực tiếp tới máy chủ dữ liệu production vì Compose không hỗ trợ truyền trạng thái tĩnh.',
+      'Có thể kiểm thử một `@Composable` cô lập bằng cách truyền trạng thái giả định vào `setContent` mà không chạy cả app.',
+      'Bắt buộc phải khởi chạy từ màn hình đăng nhập đầu tiên và đi qua toàn bộ đồ thị điều hướng để kiểm thử một nút bấm.',
+      'Chỉ kiểm thử được các thành phần tĩnh không nhận tham số đầu vào và không hỗ trợ giả lập thao tác chạm trên Emulator.',
+      'Chỉ hoạt động khi kết nối trực tiếp tới máy chủ dữ liệu thật vì khung kiểm thử Compose không nhận trạng thái cục bộ.',
     ],
     correctIndex: 0,
+    hint: 'Nhờ nguyên tắc State Hoisting, một hàm `@Composable` nhận dữ liệu qua tham số nên có cần dựng toàn bộ cây điều hướng để test riêng nó không?',
     explanation:
       'Một ưu điểm thiết kế lớn của Jetpack Compose là các hàm `@Composable` mang tính khai báo và nhận trạng thái qua tham số (State Hoisting). Nhờ `createComposeRule()` và `setContent { ... }`, lập trình viên có thể dựng riêng lẻ một thành phần hay một màn hình cụ thể với dữ liệu kiểm thử trên Emulator để kiểm chứng nhanh và chính xác.',
     theory:
@@ -388,12 +401,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Trong quy trình đảm bảo chất lượng phần mềm, mục tiêu chính của kiểm thử nhanh bản dựng (Smoke Testing) là gì?',
     options: [
-      'Tìm ra và loại bỏ 100% mọi lỗi tiềm ẩn ở mọi trường hợp biên trước khi nộp ứng dụng lên cửa hàng.',
-      'Kiểm chứng đầy đủ mọi yêu cầu nghiệp vụ chi tiết và tài liệu đặc tả của khách hàng trên tất cả các màn hình.',
-      'Xác minh nhanh gọn rằng các chức năng cơ bản, cốt lõi nhất của bản dựng hoạt động ổn định trước khi tiến hành các vòng kiểm thử chuyên sâu hơn.',
-      'Đảm bảo ứng dụng tương thích tuyệt đối với mọi dòng thiết bị phần cứng và phiên bản hệ điều hành trên thị trường.',
+      'Tìm ra và loại bỏ triệt để 100% mọi lỗi tiềm ẩn ở mọi trường hợp biên trước khi gửi bản dựng lên cửa hàng.',
+      'Kiểm chứng đầy đủ từng yêu cầu nghiệp vụ chi tiết và mọi kịch bản phụ theo tài liệu đặc tả trên tất cả màn hình.',
+      'Xác minh nhanh các chức năng cốt lõi của bản dựng hoạt động ổn định trước khi chạy các vòng kiểm thử sâu hơn.',
+      'Đảm bảo ứng dụng tương thích tuyệt đối với mọi dòng thiết bị phần cứng và phiên bản hệ điều hành đang có mặt.',
     ],
     correctIndex: 2,
+    hint: 'Hãy nghĩ đến bước sàng lọc "cửa ngõ" chạy ngay sau khi build xong để quyết định bản dựng có đủ khỏe để test sâu tiếp hay không.',
     explanation:
       'Smoke Testing là tập nhỏ các Test Case nhẹ và nhanh chạy ngay sau khi có bản build mới (build verification) để phát hiện sớm những lỗi nghiêm trọng khiến ứng dụng không khởi chạy được hoặc hỏng luồng cốt lõi. Nếu Smoke Test thất bại, bản build bị từ chối ngay để tránh lãng phí thời gian chạy bộ kiểm thử nặng phía sau.',
     theory:
@@ -415,12 +429,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Theo tài liệu chính thức "Fundamentals of testing Android apps" của Google, trong tình huống nào lập trình viên cần đặt bài kiểm thử vào thư mục `src/androidTest` để chạy dưới dạng Instrumented Test trên Android Emulator hoặc thiết bị thật?',
     options: [
-      'Khi kiểm thử các hàm tính toán thuần Kotlin không sử dụng bất kỳ thư viện hay lớp nào của hệ điều hành Android.',
-      'Khi bài kiểm thử cần tương tác thực tế với Android framework, giao diện người dùng (Compose/Espresso), vòng đời Activity hoặc hệ thống lưu trữ trên môi trường Android thật.',
-      'Khi muốn chạy toàn bộ hàng nghìn bài kiểm thử nhỏ chỉ trong vài trăm mili-giây trực tiếp trên máy ảo JVM.',
-      'Khi chỉ cần kiểm tra định dạng cú pháp và quy tắc đặt tên biến mà không biên dịch ứng dụng.',
+      'Khi kiểm thử các hàm tính toán nghiệp vụ thuần Kotlin hoàn toàn không phụ thuộc vào thư viện hệ điều hành Android.',
+      'Khi cần tương tác thật với Android framework, giao diện Compose/Espresso, vòng đời Activity hoặc lưu trữ cục bộ.',
+      'Khi muốn thực thi hàng nghìn bài kiểm thử nhỏ chỉ trong vài trăm mili-giây trực tiếp trên máy ảo JVM cục bộ.',
+      'Khi chỉ cần kiểm tra quy tắc định dạng cú pháp và cảnh báo tĩnh bằng Lint mà không biên dịch gói cài đặt APK.',
     ],
     correctIndex: 1,
+    hint: 'So sánh `src/test` (JVM nhanh, không có OS Android) và `src/androidTest` (chạy trên thiết bị/Emulator có đầy đủ Android runtime).',
     explanation:
       'Android phân tách rõ Local Tests (`src/test`, chạy nhanh trên JVM cho logic thuần và ViewModel cô lập) và Instrumented Tests (`src/androidTest`, chạy trên Emulator hoặc thiết bị vật lý). Những kịch bản cần Android OS thật như UI Test, tương tác vòng đời thành phần, `Parcelable`, hoặc tích hợp SQLite/Room bản thật cần môi trường Instrumented Test để đảm bảo độ chân thực.',
     theory:
@@ -441,12 +456,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Theo hướng dẫn chính thức của Android Developers về Test Doubles, điểm phân biệt cốt lõi giữa `Fake`, `Stub` và `Mock`, cùng khuyến nghị thực hành khi kiểm thử tầng dữ liệu là gì?',
     options: [
-      '`Stub` luôn có cơ sở dữ liệu hoạt động thật trong RAM, còn `Fake` chỉ trả về giá trị rỗng và dùng để kiểm tra số lần gọi hàm.',
-      '`Mock` luôn được Android khuyến nghị dùng thay cho `Fake` ở mọi lớp vì `Mock` giúp bài kiểm thử không bao giờ bị hỏng khi tái cấu trúc mã nội bộ.',
-      '`Fake` và `Mock` là hai tên gọi đồng nghĩa của cùng một kỹ thuật tạo đối tượng bằng reflection trong Mockito và MockK.',
-      '`Fake` là bản triển khai rút gọn nhưng hoạt động thật (thường được Android ưu tiên cho Repository/DataSource); `Stub` chỉ trả về dữ liệu cố định định sẵn; còn `Mock` dùng để kiểm chứng tương tác lời gọi hàm.',
+      '`Stub` luôn chạy một cơ sở dữ liệu hoàn chỉnh trong RAM, còn `Fake` chỉ trả về giá trị mặc định và dùng để đếm số lần gọi hàm.',
+      '`Mock` luôn được Android khuyến nghị dùng thay cho `Fake` ở mọi tầng vì giúp bài test không bị hỏng khi tái cấu trúc mã nội bộ.',
+      '`Fake` và `Mock` là hai tên gọi đồng nghĩa cho cùng kỹ thuật sinh đối tượng động bằng reflection trong thư viện Mockito và MockK.',
+      '`Fake` là bản triển khai rút gọn hoạt động thật (được ưu tiên cho Repository); `Stub` trả dữ liệu định sẵn; `Mock` kiểm chứng tương tác.',
     ],
     correctIndex: 3,
+    hint: 'Hãy đối chiếu ba vai trò: loại nào có logic chạy thật trong bộ nhớ, loại nào chỉ trả giá trị cứng, và loại nào xác minh lời gọi phương thức?',
     explanation:
       'Tài liệu Android Test Doubles phân loại rõ: `Fake` có logic vận hành đơn giản hóa (ví dụ lưu danh sách trong bộ nhớ) giúp kiểm thử trạng thái tự nhiên và tránh phụ thuộc chặt vào chi tiết gọi hàm; `Stub` chỉ trả kết quả lập trình sẵn mà không lưu trạng thái thật; `Mock` theo dõi và xác minh kỳ vọng tương tác. Google khuyến nghị ưu tiên `Fake` khi có thể thay vì lạm dụng thư viện sinh `Mock`.',
     theory:
@@ -467,14 +483,15 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Khi ứng dụng có nhiều loại dữ liệu nghiệp vụ khác nhau (ví dụ hồ sơ người dùng, danh mục sản phẩm và lịch sử thanh toán), vì sao hướng dẫn kiến trúc Android KHÔNG khuyến khích gộp tất cả các nguồn dữ liệu đó vào chung một lớp Repository duy nhất?',
     options: [
-      'Vì mỗi loại dữ liệu nên có Repository riêng biệt để đảm bảo tách biệt trách nhiệm, giúp cô lập ranh giới khi viết Repository Test và tránh làm phình to phụ thuộc trong Integration Test.',
-      'Vì trình biên dịch Kotlin giới hạn mỗi lớp Repository chỉ được phép khai báo tối đa hai hàm `suspend` trong cùng một tệp.',
-      'Vì cơ sở dữ liệu Room không cho phép truy cập từ hai nguồn dữ liệu khác nhau trong cùng một ứng dụng Android.',
-      'Vì kiến trúc Android yêu cầu mỗi màn hình giao diện phải truy vấn thẳng xuống bảng SQLite mà không qua Repository.',
+      'Mỗi miền dữ liệu nên có Repository riêng để tách trách nhiệm, cô lập ranh giới khi viết Repository Test và tránh phình phụ thuộc.',
+      'Các framework Dependency Injection như Hilt không hỗ trợ tiêm đồng thời nhiều hơn hai DataSource vào chung một lớp Repository.',
+      'Cơ sở dữ liệu Room bắt buộc mỗi bảng dữ liệu phải ánh xạ 1-1 với một Activity nên không thể dùng chung một lớp quản lý dữ liệu.',
+      'Gọi nhiều hàm `suspend` khác miền trong cùng một lớp Repository sẽ khiến `CoroutineScope` tự động khóa chéo khi chạy song song.',
     ],
     correctIndex: 0,
+    hint: 'Xét theo nguyên tắc tách biệt trách nhiệm (Separation of Concerns): điều gì xảy ra với danh sách phụ thuộc khi test một "God Repository"?',
     explanation:
-      'Theo khuyến nghị Data Layer của Google Android Developers, ứng dụng nên tạo một lớp Repository riêng cho từng loại dữ liệu nghiệp vụ (như `UserRepository`, `ProductRepository`, `PaymentRepository`). Dồn mọi nguồn dữ liệu vào một "God Repository" sẽ tạo ra điểm nghẽn phụ thuộc chằng chịt, khiến mỗi bài Repository Test phải khởi tạo hàng loạt Test Double không liên quan và khó bảo trì.',
+      'Theo khuyến nghị Data Layer của Google Android Developers, ứng dụng nên tạo một lớp Repository riêng cho từng loại dữ liệu nghiệp vụ (như `UserRepository`, `ProductRepository`, `PaymentRepository`). Dồn mọi nguồn dữ liệu vào một "God Repository" sẽ tạo ra điểm nghẽn phụ thuộc chằng chịt, khiến mỗi bài Repository Test phải khởi tạo hàng loạt Test Double không liên quan và khó bảo trì. Hilt, Room hay Coroutines không có những giới hạn kỹ thuật sai lệch như các phương án nhiễu.',
     theory:
       'Nguyên tắc Separation of Concerns ở Data Layer yêu cầu mỗi Repository chỉ chịu trách nhiệm cho một miền dữ liệu nhất định, tối ưu khả năng kiểm thử đơn vị và kiểm thử tích hợp.',
     examTip:
@@ -495,12 +512,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Kết hợp hai nguyên lý kinh điển của kiểm thử phần mềm là Exhaustive Testing (kiểm thử vét cạn) và Defect Clustering (tụ cụm lỗi), chiến lược nào sau đây phản ánh tư duy kỹ thuật chính xác nhất?',
     options: [
-      'Bắt buộc thực hiện kiểm thử vét cạn 100% mọi tổ hợp đầu vào trên mọi màn hình ở giai đoạn End-to-End Test ngay trước ngày phát hành.',
-      'Giả định lỗi luôn phân bố đều ngẫu nhiên trên tất cả các mô-đun nên chỉ cần chọn ngẫu nhiên một vài Test Case đơn giản để kiểm tra.',
-      'Thừa nhận kiểm thử vét cạn là bất khả thi về thời gian và chi phí, do đó cần ưu tiên thiết kế Test Case kỹ lưỡng dựa trên rủi ro và tập trung sâu hơn vào các mô-đun phức tạp thường phát sinh nhiều lỗi.',
-      'Loại bỏ hoàn toàn bước thiết kế Test Case theo phân vùng tương đương vì chỉ cần chạy kiểm thử tự động liên tục thì mọi tổ hợp đều sẽ được bao phủ.',
+      'Bắt buộc kiểm thử vét cạn 100% mọi tổ hợp đầu vào trên mọi màn hình ở tầng End-to-End Test ngay trước ngày phát hành.',
+      'Giả định lỗi luôn phân bố đều ngẫu nhiên trên mọi mô-đun nên chỉ cần chia đều lượng Test Case cơ bản cho tất cả màn hình.',
+      'Thừa nhận vét cạn là bất khả thi nên ưu tiên thiết kế Test Case theo rủi ro và tập trung sâu vào các mô-đun hay sinh lỗi.',
+      'Bỏ qua kỹ thuật phân vùng tương đương vì chạy kiểm thử tự động liên tục trên CI sẽ tự bao phủ mọi tổ hợp đầu vào.',
     ],
     correctIndex: 2,
+    hint: 'Vì không thể thử hết mọi tổ hợp đầu vào và lỗi thường tập trung ở vài mô-đun phức tạp, bạn nên phân bổ nguồn lực kiểm thử theo tiêu chí nào?',
     explanation:
       'Nguyên lý kiểm thử chỉ ra rằng kiểm thử vét cạn mọi tổ hợp dữ liệu và trạng thái là bất khả thi (trừ bài toán cực kỳ tầm thường), đồng thời theo hiện tượng Defect Clustering, phần lớn khuyết tật thường tập trung trong một số ít mô-đun phức tạp nhất. Vì vậy kỹ sư phải phân bổ Test Case và End-to-End Test theo mức độ rủi ro và mật độ lỗi thực tế.',
     theory:
@@ -523,12 +541,13 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Nhận định nào sau đây là SAI về giá trị và giới hạn thực tế của việc sử dụng kiểm thử phần mềm tự động?',
     options: [
-      'Áp dụng kiểm thử phần mềm bài bản giúp nâng cao mức độ an toàn, bảo mật của sản phẩm trước các lỗi xử lý ngoại lệ.',
-      'Phát hiện và khắc phục lỗi sớm nhờ bộ kiểm thử tự động giúp tiết kiệm đáng kể chi phí sửa lỗi về sau.',
-      'Duy trì chất lượng ổn định thông qua kiểm thử giúp nâng cao mức độ hài lòng và niềm tin của người dùng cuối.',
-      'Chỉ cần ứng dụng vượt qua toàn bộ bộ Test Case và Assertion tự động thì chắc chắn sản phẩm đã đáp ứng đúng mọi nhu cầu thực tế của người dùng.',
+      'Áp dụng kiểm thử phần mềm bài bản giúp nâng cao mức độ an toàn và độ tin cậy của sản phẩm trước các lỗi xử lý ngoại lệ.',
+      'Phát hiện và khắc phục lỗi sớm nhờ bộ kiểm thử tự động giúp giảm đáng kể chi phí sửa lỗi ở các giai đoạn sau.',
+      'Duy trì chất lượng ổn định qua từng bản phát hành nhờ kiểm thử giúp nâng cao sự hài lòng và niềm tin của người dùng cuối.',
+      'Vượt qua toàn bộ bộ Test Case và Assertion tự động đảm bảo sản phẩm đã đáp ứng đúng mọi nhu cầu người dùng.',
     ],
     correctIndex: 3,
+    hint: 'Hãy phân biệt Verification (xây dựng đúng theo đặc tả kỹ thuật) và Validation (sản phẩm có thực sự giải quyết đúng nhu cầu người dùng không).',
     explanation:
       'Kiểm thử tự động giúp cải thiện bảo mật, tiết kiệm chi phí bảo trì và nâng cao chất lượng trải nghiệm. Tuy nhiên, ngay cả một ứng dụng gần như không có lỗi kỹ thuật và pass toàn bộ Assertion vẫn có thể thất bại nếu xây dựng sai yêu cầu người dùng (nhầm lẫn giữa Verification "xây đúng cách" và Validation "xây đúng thứ người dùng cần").',
     theory:
@@ -551,14 +570,15 @@ fun networkRepository_getPhotos_verifyPhotoList() = runTest {
     question:
       'Khi mở rộng hệ thống Test Automation cho ứng dụng Android nhiều màn hình, vì sao Android Developers khuyến nghị kết hợp cấu hình Emulator chuẩn hóa (như Gradle Managed Devices) cho UI Test tự động đồng thời giữ tách biệt với bộ End-to-End Test?',
     options: [
-      'Vì Gradle Managed Devices tự động xóa toàn bộ mã nguồn Unit Test trên JVM để tập trung chạy duy nhất bài kiểm thử giao diện.',
-      'Vì cấu hình Emulator chuẩn hóa theo mã nguồn (device profile, API level, system image) giúp tái lập môi trường nhất quán giữa máy cá nhân và CI, giảm lỗi khác biệt môi trường cho UI Test mà vẫn giữ bộ E2E gọn nhẹ cho các luồng trọng yếu.',
-      'Vì Android Emulator có thể mô phỏng chính xác 100% thời lượng pin thực tế và phần cứng cảm biến độc quyền của mọi hãng điện thoại.',
-      'Vì End-to-End Test không được phép chạy trên bất kỳ loại Emulator nào mà chỉ chạy được bằng cách đọc tệp cấu hình XML tĩnh.',
+      'Vì Gradle Managed Devices cho phép chạy UI Test ngay trên máy ảo JVM mà không cần khởi tạo bất kỳ ảnh hệ thống Android nào.',
+      'Vì khai báo Emulator chuẩn hóa theo mã (profile, API, image) giúp đồng nhất môi trường máy dev và CI, đồng thời giữ bộ E2E gọn cho luồng trọng yếu.',
+      'Vì Android Emulator tái lập chính xác 100% thời lượng pin thực tế và phần cứng cảm biến độc quyền của mọi hãng sản xuất điện thoại.',
+      'Vì khung kiểm thử Android cấm chạy đồng thời UI Test và End-to-End Test trong cùng một kho mã nguồn Gradle đa mô-đun.',
     ],
     correctIndex: 1,
+    hint: 'Nghĩ đến lỗi "xanh trên máy tôi nhưng đỏ trên CI" do lệch cấu hình Emulator và kỷ luật phân tầng tốc độ của Testing Pyramid.',
     explanation:
-      'Khai báo cấu hình Android Emulator trong Gradle (Gradle Managed Devices) cho phép Gradle tự tải đúng system image, khởi chạy, thực thi UI Test cô lập và dọn dẹp đồng nhất trên cả máy lập trình viên lẫn máy chủ CI, giảm hẳn tình trạng "chạy được trên máy tôi nhưng hỏng trên CI". Đồng thời vẫn tách riêng bộ E2E Test ít số lượng để kiểm soát thời gian chạy và chi phí.',
+      'Khai báo cấu hình Android Emulator trong Gradle (Gradle Managed Devices) cho phép Gradle tự tải đúng system image, khởi chạy, thực thi UI Test cô lập và dọn dẹp đồng nhất trên cả máy lập trình viên lẫn máy chủ CI, giảm hẳn tình trạng "chạy được trên máy tôi nhưng hỏng trên CI". Đồng thời vẫn tách riêng bộ E2E Test ít số lượng để kiểm soát thời gian chạy và chi phí. Gradle Managed Devices vẫn chạy trên system image Android thật chứ không phải JVM thuần, và Emulator không thể thay thế 100% đo pin hay phần cứng cảm biến độc quyền.',
     theory:
       'Chuẩn hóa môi trường Emulator trong Test Automation (như Gradle Managed Devices) tăng tính lặp lại và mở rộng của Instrumented UI Test trong khi vẫn giữ kỷ luật phân tầng theo Testing Pyramid.',
     examTip:

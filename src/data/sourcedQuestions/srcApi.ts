@@ -10,13 +10,15 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Trong giao tiếp giữa ứng dụng di động và máy chủ web, thuật ngữ viết tắt HTTP là tên đầy đủ của giao thức nào?',
     options: [
       'HyperText Transmission Protocol',
-      'HyperTest Transfer Product',
+      'HyperText Transport Protocol',
       'HyperText Transfer Protocol',
-      'HyperText Transfer Password',
+      'HyperText Terminal Protocol',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy kiểm tra kỹ chữ cái T thứ hai và chữ P cuối cùng: giao thức dùng để truyền chuyển siêu văn bản trên World Wide Web.',
     explanation:
-      'HTTP là viết tắt của HyperText Transfer Protocol, giao thức tầng ứng dụng nền tảng của World Wide Web và các dịch vụ REST API cho phép client gửi yêu cầu (Request) và máy chủ trả về phản hồi (Response). Các cụm từ "Transmission Protocol", "Transfer Product" hay "Transfer Password" đều là biến thể gây nhiễu không đúng tên chuẩn.',
+      'HTTP là viết tắt của HyperText Transfer Protocol, giao thức tầng ứng dụng nền tảng của World Wide Web và các dịch vụ REST API cho phép client gửi yêu cầu (Request) và máy chủ trả về phản hồi (Response). Các cụm từ "Transmission Protocol", "Transport Protocol" hay "Terminal Protocol" đều là biến thể gây nhiễu không đúng tên chuẩn của đặc tả RFC.',
     theory:
       'HTTP (HyperText Transfer Protocol) là giao thức truyền tải tầng ứng dụng theo mô hình Request–Response, nền tảng cho giao tiếp REST API trên ứng dụng di động.',
     examTip:
@@ -37,13 +39,15 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Trong phát triển ứng dụng Android hiện đại, Retrofit là thư viện bên thứ ba phổ biến giúp ứng dụng gửi các yêu cầu HTTP tới loại dịch vụ web (web service) nào?',
     options: [
       'RESTful',
-      'Socket',
-      'XML',
-      'JSON',
+      'WebSocket',
+      'SOAP/XML',
+      'Raw TCP',
     ],
     correctIndex: 0,
+    hint:
+      'Retrofit ánh xạ các phương thức HTTP (GET, POST, PUT, DELETE) thành interface Kotlin để gọi kiểu dịch vụ web phổ biến nhất hiện nay.',
     explanation:
-      'Theo khóa học Android Basics with Compose của Google Android Developers, Retrofit là một HTTP client library giúp ứng dụng Android khai báo interface và gửi yêu cầu tới các dịch vụ web chuẩn RESTful. XML và JSON là các định dạng tuần tự hóa dữ liệu (data formats), còn raw Socket là cơ chế kết nối tầng thấp khác với REST over HTTP.',
+      'Theo khóa học Android Basics with Compose của Google Android Developers, Retrofit là một HTTP client library giúp ứng dụng Android khai báo interface và gửi yêu cầu tới các dịch vụ web chuẩn RESTful. Ngược lại, WebSocket là giao thức kết nối song công liên tục, SOAP/XML dùng phong bì chuẩn RPC kiểu cũ, còn Raw TCP là tầng giao vận thấp hơn chứ không phải dịch vụ web HTTP.',
     theory:
       'Retrofit chuyển đổi đặc tả REST API thành các phương thức interface Kotlin/Java an toàn kiểu dữ liệu, giúp gửi yêu cầu HTTP và nhận phản hồi từ dịch vụ RESTful ngắn gọn hơn.',
     examTip:
@@ -70,6 +74,8 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'SET',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy đối chiếu danh sách với bộ phương thức CRUD chuẩn của giao thức HTTP: đọc, tạo mới, thay thế/cập nhật và xóa tài nguyên.',
     explanation:
       'Đặc tả HTTP định nghĩa các phương thức chuẩn như `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` để biểu đạt hành động lên tài nguyên. Không có phương thức HTTP nào mang tên `SET`; khi cần ghi đè hoặc cập nhật tài nguyên trên máy chủ, REST API sử dụng `PUT` hoặc `PATCH`.',
     theory:
@@ -94,9 +100,11 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Host',
       'Path',
       'Query',
-      'Parameters',
+      'Scheme',
     ],
     correctIndex: 1,
+    hint:
+      'Hãy tách các phân đoạn chuẩn của URL từ trái sang phải: giao thức, tên miền máy chủ, đường dẫn định vị tài nguyên và chuỗi tham số sau dấu ?.',
     explanation:
       'Một URL chuẩn gồm các thành phần chính: Scheme (`https`), Host (`google.com`), Path (`/search`) và Query (`q=android`). Phân đoạn `/search` ngay sau Host và trước dấu `?` chính là Path giúp máy chủ định tuyến yêu cầu đến đúng tài nguyên hoặc Endpoint cần xử lý.',
     theory:
@@ -124,6 +132,8 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       '201',
     ],
     correctIndex: 0,
+    hint:
+      'Các mã trạng thái phản hồi HTTP chuẩn được chia thành đúng 5 nhóm ngữ nghĩa từ đầu số 1xx đến đầu số nào?',
     explanation:
       'Theo chuẩn RFC và tài liệu MDN Web Docs, tất cả các mã trạng thái phản hồi HTTP hợp lệ đều được chia thành đúng 5 nhóm nằm trong dải 100–599: Thông tin (100–199), Thành công (200–299), Chuyển hướng (300–399), Lỗi Client (400–499) và Lỗi Server (500–599). Do đó `702` không thuộc bất kỳ nhóm HTTP Status Code chuẩn nào, còn `201`, `403`, `504` đều là mã tiêu chuẩn.',
     theory:
@@ -145,14 +155,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong phát triển ứng dụng Android kết nối REST API, quá trình biến đổi một chuỗi phản hồi JSON nhận từ máy chủ thành các đối tượng dữ liệu có thể sử dụng trực tiếp trong mã nguồn (như khi dùng Gson, Moshi hay kotlinx.serialization) được gọi là gì?',
     options: [
-      'JSON Encoding',
-      'JSON Serialization',
+      'JSON Validation (Kiểm tra lược đồ)',
+      'JSON Serialization (Tuần tự hóa)',
       'JSON Parsing (Deserialization)',
-      'JSON Compression',
+      'JSON Compression (Nén dữ liệu)',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy phân biệt chiều chuyển từ đối tượng bộ nhớ thành chuỗi văn bản với chiều phân tích chuỗi nhận về từ máy chủ thành đối tượng trong code.',
     explanation:
-      'Quá trình phân tích chuỗi văn bản JSON nhận về từ web service và chuyển thành các đối tượng cấu trúc (DTO/data class) trong bộ nhớ gọi là JSON Parsing hay Deserialization. Ngược lại, Serialization đi theo chiều từ đối tượng trong bộ nhớ sang chuỗi JSON, còn Encoding và Compression xử lý mã hóa ký tự hoặc giảm dung lượng truyền tải.',
+      'Quá trình phân tích chuỗi văn bản JSON nhận về từ web service và chuyển thành các đối tượng cấu trúc (DTO/data class) trong bộ nhớ gọi là JSON Parsing hay Deserialization. Ngược lại, Serialization đi theo chiều từ đối tượng trong bộ nhớ sang chuỗi JSON, Validation chỉ kiểm tra tính hợp lệ theo lược đồ, còn Compression chỉ giảm dung lượng truyền tải.',
     theory:
       'JSON Parsing (Deserialization) chuyển phản hồi dạng văn bản JSON từ máy chủ thành các đối tượng có kiểu tĩnh trong Kotlin/Swift để ứng dụng xử lý an toàn.',
     examTip:
@@ -179,6 +191,8 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Tệp lớp `ViewModel` thông qua chú thích `@RequiresPermission` trước hàm gọi mạng',
     ],
     correctIndex: 1,
+    hint:
+      'Quyền mức ứng dụng trên Android không khai báo trong mã nguồn Kotlin hay dependency Gradle mà nằm ở tệp cấu hình kê khai của gói ứng dụng.',
     explanation:
       'Trên Android, quyền `android.permission.INTERNET` thuộc nhóm Normal Permission và bắt buộc phải khai báo bằng thẻ `<uses-permission>` bên trong tệp `AndroidManifest.xml`. Nếu quên khai báo trong Manifest, mọi nỗ lực mở socket kết nối mạng đều thất bại ngay lập tức dù đã cài đủ thư viện trong `build.gradle` hay gọi đúng trong `ViewModel`.',
     theory:
@@ -207,6 +221,8 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Tuân theo kiến trúc Client-Server, giao tiếp phi trạng thái (Stateless) và phơi bày tài nguyên qua các định danh URI',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy nhớ các ràng buộc kiến trúc cốt lõi của REST (Roy Fielding) và tránh nhầm giữa định dạng payload phổ biến với yêu cầu kiến trúc bắt buộc.',
     explanation:
       'Ba đặc trưng kiến trúc cốt lõi của dịch vụ RESTful là tách biệt Client-Server, tính phi trạng thái (Stateless — mỗi request tự mang đủ ngữ cảnh) và tài nguyên được định danh thống nhất qua URI (Endpoint). Mặc dù JSON rất phổ biến trong REST API hiện đại, định dạng JSON KHÔNG phải điều kiện bắt buộc duy nhất vì dịch vụ RESTful hoàn toàn có thể trả về XML, văn bản thuần hoặc dữ liệu nhị phân.',
     theory:
@@ -228,14 +244,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi sử dụng thư viện Retrofit trên Android, phát biểu nào sau đây là KHÔNG ĐÚNG về phạm vi trách nhiệm của bản thân thư viện Retrofit?',
     options: [
-      'Retrofit là một thư viện phía client (client library) cho phép ứng dụng giao tiếp qua HTTP',
-      'Bản thân Retrofit tự trực tiếp chuyển đổi (serialize/deserialize) đối tượng Kotlin sang JSON mà không cần thư viện converter nào khác',
-      'Retrofit hỗ trợ ứng dụng tạo và gửi các HTTP Request đến những dịch vụ web chuẩn REST',
-      'Retrofit là thư viện mã nguồn mở bên thứ ba được phát triển tách rời khỏi Android SDK lõi',
+      'Retrofit là một thư viện phía client giúp ứng dụng Android xây dựng và thực thi yêu cầu HTTP theo mô hình interface',
+      'Bản thân lõi Retrofit tự chuyển đổi đối tượng Kotlin sang JSON và ngược lại mà không cần gắn thêm Converter nào',
+      'Retrofit hỗ trợ ứng dụng định nghĩa các endpoint RESTful kèm tham số đường dẫn, truy vấn và tiêu đề HTTP chuẩn',
+      'Retrofit là thư viện mã nguồn mở bên thứ ba hoạt động trên nền OkHttp và tách biệt khỏi Android SDK tiêu chuẩn',
     ],
     correctIndex: 1,
+    hint:
+      'Retrofit theo thiết kế mô-đun: hãy nhớ xem lõi thư viện này phụ trách điều phối HTTP hay trực tiếp phân tích cú pháp JSON.',
     explanation:
-      'Đây là điểm phân biệt kiến trúc quan trọng trong bài kiểm tra của Google Android Developers: Retrofit là thư viện client bên thứ ba giúp xây dựng và thực thi yêu cầu HTTP tới REST API, nhưng bản thân Retrofit KHÔNG tự xử lý Serialization/Deserialization JSON. Công việc chuyển đổi giữa đối tượng Kotlin và chuỗi JSON được ủy quyền cho một Converter Factory cắm thêm như `kotlinx.serialization`, Moshi hoặc Gson.',
+      'Đây là điểm phân biệt kiến trúc quan trọng trong bài kiểm tra của Google Android Developers: Retrofit là thư viện client bên thứ ba (chạy trên nền OkHttp) giúp khai báo endpoint và thực thi yêu cầu HTTP tới REST API, nhưng bản thân lõi Retrofit KHÔNG tự xử lý Serialization/Deserialization JSON. Công việc chuyển đổi giữa đối tượng Kotlin và chuỗi JSON được ủy quyền cho một Converter Factory cắm thêm như `kotlinx.serialization`, Moshi hoặc Gson.',
     theory:
       'Retrofit theo thiết kế mô-đun: lõi Retrofit phụ trách điều phối HTTP Request/Response (trên nền OkHttp), còn việc parse/serialize JSON được tách riêng cho các Converter Factory.',
     examTip:
@@ -255,14 +273,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi tích hợp thư viện Moshi cùng Retrofit để giải mã (Deserialization) dữ liệu JSON sang đối tượng DTO trong Kotlin, phát biểu nào sau đây mô tả ĐÚNG yêu cầu cấu hình?',
     options: [
-      'Cần một Kotlin `data class` (DTO) mô tả cấu trúc JSON, gắn `KotlinJsonAdapterFactory()` vào `Moshi.Builder` và `MoshiConverterFactory` vào `Retrofit.Builder`; chú thích `@Json` chỉ cần khi tên biến khác tên khóa JSON',
-      'Bắt buộc phải gắn chú thích `@Json` lên tất cả mọi thuộc tính trong `data class`, kể cả khi tên biến trùng khớp hoàn toàn với khóa JSON',
-      'Chỉ cần thêm duy nhất thư viện Moshi vào `build.gradle` mà không cần đăng ký Converter Factory với `Retrofit.Builder`',
-      'Không được phép sử dụng Kotlin `data class` làm DTO mà phải tự viết vòng lặp tách từng ký tự từ chuỗi phản hồi JSON thô',
+      'Cần `data class` DTO, `KotlinJsonAdapterFactory()` trên `Moshi.Builder` và `MoshiConverterFactory` trên Retrofit; `@Json` chỉ cần khi lệch tên khóa',
+      'Bắt buộc phải gắn chú thích `@Json` lên toàn bộ thuộc tính của `data class`, kể cả khi tên biến Kotlin trùng khớp hoàn toàn với tên khóa JSON trả về',
+      'Chỉ cần thêm dependency Moshi trong `build.gradle` vì `Retrofit.Builder` sẽ tự động phát hiện và đăng ký Converter tương ứng lúc chạy',
+      'Không thể dùng Kotlin `data class` bất biến làm DTO với Moshi mà phải chuyển sang lớp Java thông thường có đầy đủ getter, setter và constructor rỗng',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy kiểm tra đủ 3 mảnh ghép giữa Kotlin, Moshi và Retrofit, đồng thời xét xem chú thích đổi tên khóa JSON có bắt buộc cho mọi trường hay không.',
     explanation:
-      'Để Retrofit dùng Moshi parse JSON sang Kotlin DTO bằng reflection, lập trình viên cần 3 thành phần: `data class` định nghĩa lược đồ JSON, `KotlinJsonAdapterFactory()` gắn vào `Moshi.Builder` (để hiểu cú pháp Kotlin), và `MoshiConverterFactory` gắn vào `Retrofit.Builder`. Chú thích `@Json(name = ...)` hoàn toàn KHÔNG bắt buộc cho mọi thuộc tính — nó chỉ cần dùng khi tên thuộc tính Kotlin (camelCase) khác với tên khóa trong JSON (ví dụ snake_case).',
+      'Để Retrofit dùng Moshi parse JSON sang Kotlin `data class` DTO bằng reflection, lập trình viên cần 3 thành phần: `data class` định nghĩa lược đồ JSON, `KotlinJsonAdapterFactory()` gắn vào `Moshi.Builder` (để hiểu cú pháp Kotlin mà không cần viết lớp Java), và `MoshiConverterFactory` đăng ký tường minh vào `Retrofit.Builder`. Chú thích `@Json(name = ...)` hoàn toàn KHÔNG bắt buộc cho mọi thuộc tính — nó chỉ cần dùng khi tên thuộc tính Kotlin (camelCase) khác với tên khóa trong JSON (ví dụ snake_case).',
     theory:
       'Moshi kết hợp Retrofit yêu cầu DTO (`data class`), adapter hỗ trợ Kotlin (`KotlinJsonAdapterFactory` hoặc codegen) và `MoshiConverterFactory`; `@Json` chỉ dùng để ánh xạ khi tên trường khác khóa JSON.',
     examTip:
@@ -283,12 +303,14 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi đánh giá các khái niệm nền tảng về Web Services, URI/URL và HTTP trong ứng dụng di động, khẳng định nào sau đây là CHÍNH XÁC?',
     options: [
-      'Mọi URI đều là một URL, nhưng không phải URL nào cũng là một URI hợp lệ',
-      'Các dịch vụ web RESTful luôn bắt buộc trả về phản hồi theo định dạng XML có lược đồ WSDL',
-      'Mọi URL đều là một dạng URI (nhưng không phải mọi URI đều là URL), và GET, POST, DELETE đều là các thao tác chuẩn của giao thức HTTP',
-      'Retrofit là thư viện chuyên biệt chỉ dùng để giải mã chuỗi JSON cục bộ mà không thực hiện gọi HTTP Request',
+      'Mọi URI đều là một dạng URL chỉ rõ địa chỉ mạng, nhưng không phải URL nào cũng được xem là một URI hợp lệ theo chuẩn',
+      'Các dịch vụ web tuân theo kiến trúc RESTful đều bắt buộc trả về phản hồi định dạng XML có lược đồ WSDL đi kèm',
+      'Mọi URL đều là một dạng URI (nhưng không phải mọi URI đều là URL), và GET, POST, DELETE đều là thao tác HTTP chuẩn',
+      'Retrofit là thư viện chuyên dùng để phân tích chuỗi JSON ngoại tuyến cục bộ mà không thực hiện gọi HTTP Request từ xa',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy nhớ mối quan hệ bao hàm giữa định danh tài nguyên (URI) và định vị tài nguyên (URL), cùng tập phương thức tiêu chuẩn của HTTP.',
     explanation:
       'URI (Uniform Resource Identifier) là khái niệm bao trùm dùng để định danh tài nguyên (bao gồm cả URL — chỉ rõ vị trí và cách truy cập, lẫn URN — chỉ nêu tên định danh như ISBN). Vì vậy mọi URL đều là URI, nhưng không phải mọi URI đều là URL. Đồng thời, `GET`, `POST`, `DELETE` là các thao tác HTTP chuẩn, còn dịch vụ RESTful có thể trả về JSON, XML hoặc định dạng khác thay vì luôn bắt buộc XML.',
     theory:
@@ -316,6 +338,8 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
       'Khai báo quyền `android.permission.INTERNET` trong Manifest, thêm dependency Retrofit vào Gradle và cung cấp Base URL cho `Retrofit.Builder`',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy tách biệt ba thành phần nền tảng bắt buộc để Retrofit gọi mạng với các thư viện hỗ trợ tải và hiển thị hình ảnh tùy chọn như Coil.',
     explanation:
       'Theo bài kiểm tra chính thức của Google Android Developers, để gọi mạng với Retrofit ứng dụng cần đúng 3 yếu tố nền tảng: quyền `android.permission.INTERNET` trong `AndroidManifest.xml`, khai báo thư viện Retrofit trong tệp Gradle và truyền `baseUrl(...)` vào `Retrofit.Builder`. Thư viện Coil chỉ phục vụ tải và hiển thị hình ảnh từ URL, hoàn toàn không phải điều kiện bắt buộc để Retrofit gọi API.',
     theory:
@@ -337,14 +361,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Xét cấu trúc cú pháp của một đối tượng JSON (JSON object) đặt trong cặp dấu ngoặc nhọn `{ ... }`. Khẳng định nào mô tả chính xác quy tắc phân tách các phần tử bên trong nó?',
     options: [
-      'Chứa một tập hợp các cặp khóa–giá trị (key–value pairs) được ngăn cách với nhau bằng dấu phẩy (`,`), trong đó mỗi khóa và giá trị ngăn cách bằng dấu hai chấm (`:`)',
-      'Chứa một tập hợp các cặp khóa–giá trị được ngăn cách với nhau bằng dấu chấm phẩy (`;`) tương tự cú pháp lệnh CSS',
-      'Chứa một danh sách các giá trị rời rạc không có tên khóa và được ngăn cách nhau bằng dấu gạch đứng (`|`)',
-      'Chứa các cặp khóa–giá trị ngăn cách với nhau bằng dấu hai chấm (`:`) và ngăn cách khóa với giá trị bằng dấu bằng (`=`)',
+      'Gồm các cặp khóa–giá trị ngăn cách nhau bằng dấu phẩy (`,`), trong đó mỗi khóa và giá trị phân tách bằng dấu hai chấm (`:`)',
+      'Gồm các cặp khóa–giá trị ngăn cách nhau bằng dấu chấm phẩy (`;`), trong đó mỗi khóa và giá trị phân tách bằng dấu hai chấm (`:`)',
+      'Gồm danh sách các giá trị rời rạc không cần tên khóa, được ngăn cách nhau bằng dấu phẩy (`,`) giống một mảng tuần tự chuẩn',
+      'Gồm các cặp khóa–giá trị ngăn cách nhau bằng dấu hai chấm (`:`), trong đó mỗi khóa và giá trị phân tách bằng dấu bằng (`=`)',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy hình dung một JSON object đơn giản như {"id": 1, "name": "App"} rồi quan sát hai dấu câu nằm bên trong và giữa các cặp phần tử.',
     explanation:
-      'Một đối tượng JSON hợp lệ có dạng `{"id": 101, "title": "Android"}`: bên trong mỗi cặp, tên khóa và giá trị phân tách bằng dấu hai chấm (`:`), còn giữa các cặp khóa–giá trị liên tiếp nhau phải phân tách bằng dấu phẩy (`,`). Việc dùng dấu chấm phẩy (`;`) hay dấu bằng (`=`) giữa các phần tử đều vi phạm cú pháp JSON và gây lỗi khi Serialization/Deserialization.',
+      'Một đối tượng JSON hợp lệ có dạng `{"id": 101, "title": "Android"}`: bên trong mỗi cặp, tên khóa và giá trị phân tách bằng dấu hai chấm (`:`), còn giữa các cặp khóa–giá trị liên tiếp nhau phải phân tách bằng dấu phẩy (`,`). Danh sách không có khóa thuộc về JSON array `[...]`, còn việc dùng dấu chấm phẩy (`;`) hay dấu bằng (`=`) đều vi phạm cú pháp JSON và gây lỗi khi Serialization/Deserialization.',
     theory:
       'Trong cú pháp JSON chuẩn, JSON object bọc trong `{}` gồm các cặp `"key": value` phân tách nhau bằng dấu phẩy `,` và không cho phép dấu phẩy thừa ở phần tử cuối.',
     examTip:
@@ -364,14 +390,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo tài liệu đặc tả HTTP Request Methods của MDN Web Docs, phương thức `HEAD` hoạt động khác với phương thức `GET` ở điểm nào và mang lại lợi ích gì cho ứng dụng di động?',
     options: [
-      '`HEAD` dùng để ghi đè phần tiêu đề bảo mật của tài nguyên trên máy chủ và luôn mang theo Request Body dạng JSON',
-      '`HEAD` buộc máy chủ nén toàn bộ Response Body thành tệp ZIP trước khi gửi xuống thiết bị di động',
-      '`HEAD` yêu cầu máy chủ trả về dòng trạng thái và toàn bộ HTTP Headers giống hệt `GET` nhưng KHÔNG kèm Response Body, giúp kiểm tra kích thước tệp (`Content-Length`) hoặc `ETag` mà không tốn băng thông tải dữ liệu',
-      '`HEAD` chỉ lấy về 100 byte đầu tiên của phần Response Body để ứng dụng hiển thị bản xem trước hình ảnh',
+      '`HEAD` dùng để cập nhật một phần HTTP Headers bảo mật của tài nguyên trên máy chủ và luôn bắt buộc kèm Request Body dạng JSON',
+      '`HEAD` yêu cầu máy chủ nén toàn bộ Response Body thành định dạng GZIP trước khi truyền về để giảm dung lượng mạng di động',
+      '`HEAD` trả về Status Line và HTTP Headers giống `GET` nhưng không kèm Response Body, giúp kiểm tra `Content-Length` hoặc `ETag` ít tốn băng thông',
+      '`HEAD` chỉ tải về một đoạn byte đầu tiên của Response Body theo ngưỡng cố định để ứng dụng hiển thị nhanh bản xem trước dữ liệu',
     ],
     correctIndex: 2,
+    hint:
+      'Hãy liên tưởng ngay đến tên gọi của phương thức này: nó chỉ lấy phần "đầu" chứa siêu dữ liệu của phản hồi HTTP thay vì tải cả phần thân.',
     explanation:
-      'Theo đặc tả HTTP trên MDN, `HEAD` là phương thức Safe và Idempotent yêu cầu phản hồi có Status Line và Headers y hệt như khi gọi `GET` nhưng phần Response Body hoàn toàn rỗng. Trên thiết bị di động, `HEAD` rất hữu ích để kiểm tra trước dung lượng tệp (`Content-Length`), loại nội dung (`Content-Type`) hay thời điểm sửa đổi (`Last-Modified`/`ETag`) trước khi quyết định tải xuống tệp lớn qua mạng 4G/5G.',
+      'Theo đặc tả HTTP trên MDN, `HEAD` là phương thức Safe và Idempotent yêu cầu phản hồi có Status Line và Headers y hệt như khi gọi `GET` nhưng phần Response Body hoàn toàn rỗng. Trên thiết bị di động, `HEAD` rất hữu ích để kiểm tra trước dung lượng tệp (`Content-Length`), loại nội dung (`Content-Type`) hay thời điểm sửa đổi (`Last-Modified`/`ETag`) trước khi quyết định tải xuống tệp lớn qua mạng 4G/5G; nó không sửa đổi header trên server, không nén GZIP (đó là `Accept-Encoding`) và không tải một phần thân (đó là `Range`).',
     theory:
       'Phương thức HTTP `HEAD` trả về siêu dữ liệu (Headers và Status Code) giống `GET` nhưng không truyền Response Body, giúp tiết kiệm băng thông khi kiểm tra tài nguyên từ xa.',
     examTip:
@@ -390,14 +418,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo tài liệu MDN Web Docs về HTTP Response Status Codes, sự khác biệt chính xác về nguyên nhân giữa hai mã lỗi quá thời gian chờ `408 Request Timeout` và `504 Gateway Timeout` là gì?',
     options: [
-      '`408` là lỗi máy chủ không kết nối được cơ sở dữ liệu phía sau, còn `504` là lỗi ứng dụng di động gửi thiếu Header `Authorization`',
-      '`408 Request Timeout` cho biết máy chủ chủ động ngắt một kết nối nhàn rỗi hoặc quá hạn chờ client gửi đủ yêu cầu, còn `504 Gateway Timeout` cho biết máy chủ đóng vai trò cổng trung gian/proxy không nhận được phản hồi kịp thời từ máy chủ upstream phía sau',
-      'Cả `408` và `504` đều chỉ do thiết bị di động bị mất sóng Wi-Fi và hoàn toàn không bao giờ được sinh ra bởi máy chủ từ xa',
-      '`408` chỉ xảy ra với phương thức `GET`, còn `504` chỉ xảy ra khi ứng dụng tải tệp ảnh bằng phương thức `POST`',
+      '`408` là lỗi máy chủ không kết nối được cơ sở dữ liệu nội bộ phía sau, còn `504` là lỗi ứng dụng di động gửi thiếu hoặc hết hạn Header `Authorization`',
+      '`408` xảy ra khi máy chủ đóng kết nối nhàn rỗi hoặc quá hạn chờ client gửi yêu cầu; `504` khi gateway/proxy không nhận kịp phản hồi từ upstream phía sau',
+      'Cả `408` và `504` đều là mã ngoại lệ cục bộ do OkHttp tự sinh khi thiết bị mất sóng Wi-Fi chứ không bao giờ được máy chủ từ xa trả về trong Response',
+      '`408` chỉ áp dụng cho các yêu cầu đọc `GET` vượt quá ngưỡng đọc socket ở client, còn `504` chỉ áp dụng khi tải tệp kích thước lớn bằng phương thức `POST`',
     ],
     correctIndex: 1,
+    hint:
+      'Hãy nhìn đầu số lớp mã HTTP: nhóm 4xx chỉ sự cố phát sinh từ phía yêu cầu của Client, còn nhóm 5xx chỉ sự cố ở tầng máy chủ hoặc cổng trung gian.',
     explanation:
-      'Trong hệ thống mã trạng thái HTTP: `408` thuộc nhóm 4xx (phía kết nối client — máy chủ đóng kết nối không dùng hoặc hết hạn chờ client hoàn tất gửi Request), trong khi `504` thuộc nhóm 5xx (phía hạ tầng server — API Gateway, Reverse Proxy hoặc Load Balancer đã chờ quá hạn nhưng không nhận được phản hồi kịp thời từ microservice/upstream phía sau).',
+      'Trong hệ thống mã trạng thái HTTP: `408` thuộc nhóm 4xx (phía kết nối client — máy chủ đóng kết nối không dùng hoặc hết hạn chờ client hoàn tất gửi Request), trong khi `504` thuộc nhóm 5xx (phía hạ tầng server — API Gateway, Reverse Proxy hoặc Load Balancer đã chờ quá hạn nhưng không nhận được phản hồi kịp thời từ microservice/upstream phía sau). Cả hai đều là HTTP Status Code chuẩn do máy chủ trả về và không giới hạn riêng cho `GET` hay `POST`.',
     theory:
       'Phân biệt hai mã Timeout ở tầng HTTP: `408 Request Timeout` phát sinh ở chặng client–server, còn `504 Gateway Timeout` phát sinh ở chặng gateway/proxy–upstream server.',
     examTip:
@@ -416,14 +446,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo khuyến nghị chính thức của khóa học Android Basics with Compose, vì sao cách làm chuẩn để thực hiện một yêu cầu mạng Retrofit là gọi hàm `suspend` trong coroutine khởi chạy từ `viewModelScope` kết hợp khối `try-catch`?',
     options: [
-      'Để giữ tác vụ I/O mạng tách khỏi Main Thread (tránh chặn UI/ANR), tự động hủy request đang chạy khi `ViewModel` bị dọn dẹp và bắt gọn lỗi mạng (`IOException`/`HttpException`) để chuyển thành trạng thái UI an toàn',
-      'Vì `viewModelScope` tự động nâng cấp băng thông 4G của thiết bị và ngăn tuyệt đối mọi ngoại lệ `IOException` xảy ra khi mất mạng',
-      'Vì Retrofit không thể hoạt động với `suspend` function nếu không đặt trực tiếp bên trong phương thức `onDraw()` của giao diện',
-      'Vì mọi coroutine chạy trong `viewModelScope` sẽ tiếp tục chạy vĩnh viễn ngay cả sau khi người dùng gỡ cài đặt ứng dụng',
+      'Giữ tác vụ mạng tách khỏi Main Thread, tự động hủy khi `ViewModel` bị dọn dẹp và bắt gọn lỗi (`IOException`/`HttpException`) thành trạng thái UI',
+      'Vì `viewModelScope` chạy mặc định trên `Dispatchers.IO` và tự động thử lại toàn bộ các yêu cầu thất bại mà lập trình viên không cần xử lý ngoại lệ',
+      'Vì hàm `suspend` của Retrofit chỉ có thể được gọi từ `viewModelScope` và sẽ ném lỗi biên dịch nếu khởi chạy trong bất kỳ `CoroutineScope` nào khác',
+      'Vì coroutine trong `viewModelScope` được hệ điều hành giữ sống ngay cả khi ứng dụng bị thu hồi ở Background để đảm bảo mọi request đều hoàn tất',
     ],
     correctIndex: 0,
+    hint:
+      'Hãy nhớ ba trụ cột của Structured Concurrency với Retrofit: tránh chặn Main Thread, vòng đời tự động hủy theo ViewModel và kiểm soát ngoại lệ mạng.',
     explanation:
-      'Khởi chạy yêu cầu Retrofit trong `viewModelScope.launch` mang lại ba lợi ích kiến trúc then chốt theo Structured Concurrency: không chặn luồng chính (Retrofit tự điều phối I/O nền cho `suspend` function), tự động hủy toàn bộ coroutine con khi `ViewModel.onCleared()` chạy (tránh rò rỉ tài nguyên mạng và cập nhật UI đã hủy), và cho phép bọc `try-catch` bắt `IOException`/`HttpException` để cập nhật `UiState` sang trạng thái `Error` thay vì làm crash ứng dụng.',
+      'Khởi chạy yêu cầu Retrofit trong `viewModelScope.launch` mang lại ba lợi ích kiến trúc then chốt theo Structured Concurrency: không chặn luồng chính (Retrofit tự điều phối I/O nền cho `suspend` function dù `viewModelScope` mặc định chạy trên `Dispatchers.Main.immediate`), tự động hủy toàn bộ coroutine con khi `ViewModel.onCleared()` chạy (tránh rò rỉ tài nguyên mạng), và cho phép bọc `try-catch` bắt `IOException`/`HttpException` để cập nhật `UiState` sang trạng thái `Error` thay vì làm crash ứng dụng.',
     theory:
       'Kết hợp Retrofit `suspend` + `viewModelScope` + `try-catch` đảm bảo gọi mạng bất đồng bộ không chặn Main Thread, tự động hủy theo vòng đời ViewModel và xử lý Network Error có kiểm soát.',
     examTip:
@@ -444,14 +476,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo đặc tả thuộc tính các phương thức HTTP (`Safe`, `Idempotent`) trên MDN Web Docs, vì sao bộ tự động Retry ở tầng HTTP Client của ứng dụng di động phải đối xử thận trọng với `PATCH` khác với `PUT` sau một sự cố rớt mạng?',
     options: [
-      'Vì theo đặc tả HTTP, `PATCH` là phương thức Safe nên mọi lần gửi lại đều bị trình duyệt và proxy tự động chặn lại',
-      'Vì `PUT` không bao giờ mang Request Body, còn `PATCH` luôn yêu cầu mở một kết nối WebSocket riêng biệt',
-      'Vì `PATCH` luôn trả về mã `500 Internal Server Error` nếu được gọi quá một lần trên cùng một thiết bị di động',
-      'Vì `PUT` có tính lũy đẳng (Idempotent) theo đặc tả nên lặp lại cùng yêu cầu giữ nguyên trạng thái đích, còn `PATCH` KHÔNG đảm bảo tính lũy đẳng (ví dụ lệnh cộng dồn điểm hoặc thêm phần tử vào mảng sẽ bị lặp hiệu ứng nếu tự động Retry)',
+      'Vì theo đặc tả HTTP, `PATCH` được xếp vào nhóm phương thức Safe nên các proxy trung gian thường lưu đệm và chặn mọi lần gửi lặp lại',
+      'Vì `PUT` chỉ cập nhật siêu dữ liệu trong HTTP Headers, còn `PATCH` luôn buộc máy chủ tạo mới một bản ghi khác sau mỗi lần gọi thành công',
+      'Vì giao thức HTTP cấm máy chủ hỗ trợ header `Idempotency-Key` hay `If-Match` cho các yêu cầu cập nhật một phần bằng phương thức `PATCH`',
+      'Vì `PUT` có tính lũy đẳng (Idempotent) nên lặp lại giữ nguyên trạng thái đích, còn `PATCH` không đảm bảo lũy đẳng (như cộng dồn giá trị sẽ bị lặp hiệu ứng)',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy so sánh hậu quả khi gửi lặp một thao tác thay thế toàn bộ tài nguyên với một thao tác cập nhật tương đối như cộng thêm điểm hoặc nối mảng.',
     explanation:
-      'Theo tài liệu MDN HTTP Request Methods, `PUT` được định nghĩa là Idempotent (thay thế trọn vẹn tài nguyên bằng cùng giá trị nhiều lần vẫn cho một trạng thái cuối duy nhất), nhưng `PATCH` KHÔNG mặc định có tính Idempotent. Ví dụ một yêu cầu `PATCH` chứa thao tác tương đối như tăng số dư hoặc thêm một mục vào danh sách sẽ tạo ra hiệu ứng nhân đôi nếu client tự động Retry sau khi mất gói phản hồi, trừ khi API được thiết kế đặc biệt với điều kiện kiểm soát (như `If-Match` / `Idempotency-Key`).',
+      'Theo tài liệu MDN HTTP Request Methods, `PUT` được định nghĩa là Idempotent (thay thế trọn vẹn tài nguyên bằng cùng giá trị nhiều lần vẫn cho một trạng thái cuối duy nhất), nhưng `PATCH` KHÔNG mặc định có tính Idempotent (và cũng không phải phương thức Safe). Ví dụ một yêu cầu `PATCH` chứa thao tác tương đối như tăng số dư hoặc thêm một mục vào danh sách sẽ tạo ra hiệu ứng nhân đôi nếu client tự động Retry sau khi mất gói phản hồi, trừ khi API được thiết kế bổ sung cơ chế bảo vệ như `If-Match` hoặc `Idempotency-Key`.',
     theory:
       'Theo đặc tả HTTP (MDN): `GET`/`HEAD`/`OPTIONS` là Safe và Idempotent; `PUT`/`DELETE` là Idempotent; `POST` và `PATCH` không đảm bảo Idempotent nên không được tự động Retry mù quáng.',
     examTip:
@@ -470,14 +504,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi ứng dụng di động nhận phản hồi `503 Service Unavailable` hoặc `429 Too Many Requests` kèm tiêu đề HTTP `Retry-After`, theo đặc tả trên MDN Web Docs, bộ phân tích (parser) của ứng dụng cần hỗ trợ hai định dạng giá trị hợp lệ nào của `Retry-After`?',
     options: [
-      'Một giá trị boolean (`true`/`false`) hoặc một danh sách tên miền dự phòng phân cách bằng dấu phẩy',
-      'Một số nguyên không âm biểu thị số giây cần chờ (ví dụ `120`) hoặc một mốc thời gian định dạng HTTP-date (ví dụ `Wed, 21 Oct 2026 07:28:00 GMT`)',
-      'Một chuỗi mã hóa Base64 chứa Access Token mới hoặc một số thực âm biểu thị độ ưu tiên hàng đợi',
-      'Một mã trạng thái HTTP thay thế (như `200`) hoặc một địa chỉ IPv4 của máy chủ cơ sở dữ liệu',
+      'Một cờ boolean (`true`/`false`) báo có nên thử lại hay không, hoặc danh sách các tên miền dự phòng phân tách bằng dấu phẩy',
+      'Một số nguyên không âm biểu thị số giây cần chờ (ví dụ `120`) hoặc một mốc thời gian định dạng HTTP-date theo chuẩn GMT',
+      'Một chuỗi mã hóa Base64 chứa Access Token cấp mới, hoặc một giá trị mili-giây âm biểu thị mức ưu tiên trong hàng đợi mạng',
+      'Một mã trạng thái HTTP dự phòng (như `200`), hoặc chuỗi thời gian ISO-8601 kèm độ lệch múi giờ cục bộ của thiết bị di động',
     ],
     correctIndex: 1,
+    hint:
+      'Máy chủ có thể chỉ định thời điểm thử lại theo hai cách quen thuộc: khoảng thời gian trì hoãn tính bằng giây hoặc một mốc ngày giờ cụ thể.',
     explanation:
-      'Theo đặc tả HTTP và MDN Web Docs, header `Retry-After` đi kèm các phản hồi `503`, `429` (hoặc `301`/`302`) có đúng hai dạng cú pháp chuẩn: `delay-seconds` (số nguyên không âm chỉ số giây client nên đợi trước khi gửi lại) hoặc `http-date` (thời điểm cụ thể theo múi giờ GMT để thử lại). Một HTTP client di động bền vững nên parse được cả hai định dạng và giới hạn trần thời gian chờ hợp lý để tránh treo phiên người dùng quá lâu.',
+      'Theo đặc tả HTTP và MDN Web Docs, header `Retry-After` đi kèm các phản hồi `503`, `429` (hoặc `301`/`302`) có đúng hai dạng cú pháp chuẩn: `delay-seconds` (số nguyên không âm chỉ số giây client nên đợi trước khi gửi lại) hoặc `http-date` (mốc thời gian cụ thể theo múi giờ GMT, không phải ISO-8601 cục bộ). Một HTTP client di động bền vững nên parse được cả hai định dạng và giới hạn trần thời gian chờ hợp lý để tránh treo phiên người dùng quá lâu.',
     theory:
       'Header `Retry-After` chấp nhận hai định dạng hợp lệ theo chuẩn HTTP: số giây trì hoãn (`delay-seconds`) hoặc mốc thời gian tuyệt đối (`HTTP-date`), hướng dẫn client giãn thời điểm Retry đúng mực.',
     examTip:
@@ -501,14 +537,16 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     val imgSrcUrl: String
 )`,
     options: [
-      'Moshi tự động suy đoán chuyển đổi mọi tên biến `camelCase` sang `snake_case` mà không cần bất kỳ cấu hình hay chú thích nào',
-      'Ứng dụng không thể biên dịch tệp Kotlin vì trình biên dịch bắt buộc tên biến phải chứa ký tự gạch dưới giống JSON',
-      'Chiều Deserialization không tìm thấy khóa `"imgSrcUrl"` nên ném `JsonDataException` cho thuộc tính non-null, còn chiều Serialization sẽ xuất ra khóa `"imgSrcUrl"` sai lệch với hợp đồng `"img_src"` của máy chủ',
-      'Chỉ chiều Deserialization bị ảnh hưởng, còn chiều Serialization vẫn tự động xuất đúng khóa `"img_src"` nhờ Retrofit',
+      'Moshi tự động suy đoán và ánh xạ mọi thuộc tính `camelCase` trong Kotlin sang khóa `snake_case` của JSON mà không cần cấu hình hay chú thích nào',
+      'Trình biên dịch Kotlin sẽ báo lỗi cú pháp ngay lúc build vì quy tắc đặt tên biến trong `data class` bắt buộc phải khớp từng ký tự với lược đồ JSON',
+      'Deserialization ném `JsonDataException` vì thiếu khóa `"imgSrcUrl"` trên trường non-null, còn Serialization xuất `"imgSrcUrl"` lệch với `"img_src"`',
+      'Chỉ chiều Deserialization bị lỗi khi đọc Response, còn chiều Serialization vẫn tự động chuyển sang khóa `"img_src"` nhờ bộ lọc mặc định của Retrofit',
     ],
     correctIndex: 2,
+    hint:
+      'Moshi đối chiếu tên biến Kotlin với khóa JSON theo đúng từng ký tự — hãy xét đồng thời cả lúc đọc JSON vào lẫn lúc xuất JSON gửi đi.',
     explanation:
-      'Moshi mặc định đối chiếu chính xác tên thuộc tính Kotlin với tên khóa JSON theo từng ký tự. Nếu bỏ `@Json(name = "img_src")`: khi giải mã (Deserialization) JSON `{"id": "1", "img_src": "https://..."}`, Moshi tìm khóa `"imgSrcUrl"` nhưng không thấy nên ném `JsonDataException` vì `imgSrcUrl` là non-null không có giá trị mặc định; còn khi mã hóa (Serialization) gửi đi, Moshi phát ra `"imgSrcUrl"` thay vì `"img_src"` khiến máy chủ từ chối hoặc bỏ sót trường.',
+      'Moshi mặc định đối chiếu chính xác tên thuộc tính Kotlin với tên khóa JSON theo từng ký tự (không tự chuyển `camelCase` sang `snake_case` và trình biên dịch Kotlin cũng không biết lược đồ JSON để báo lỗi lúc build). Nếu bỏ `@Json(name = "img_src")`: khi giải mã (Deserialization) JSON `{"id": "1", "img_src": "https://..."}`, Moshi tìm khóa `"imgSrcUrl"` nhưng không thấy nên ném `JsonDataException` vì `imgSrcUrl` là non-null không có giá trị mặc định; còn khi mã hóa (Serialization) gửi đi, Moshi phát ra `"imgSrcUrl"` thay vì `"img_src"` khiến máy chủ từ chối hoặc bỏ sót trường.',
     theory:
       'Chú thích ánh xạ tên trường trên DTO (`@Json` của Moshi, `@SerialName` của kotlinx.serialization) tác động đối xứng lên cả hai chiều Serialization và Deserialization để khớp chính xác hợp đồng JSON.',
     examTip:
@@ -529,12 +567,14 @@ export const SRC_API_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi thiết kế chính sách tự động Retry cho một yêu cầu đọc dữ liệu `GET /api/v1/feed` trên ứng dụng di động, cách phân loại xử lý nào sau đây là ĐÚNG giữa lỗi `SocketTimeoutException` ở client, mã `504 Gateway Timeout` và mã `400 Bad Request` từ máy chủ?',
     options: [
-      'Tự động Retry cả ba trường hợp với số lần không giới hạn cho tới khi nhận được mã `200 OK`',
-      'Chỉ Retry khi gặp `400 Bad Request` vì đây là lỗi nhỏ ở phía client, còn `504` và `SocketTimeoutException` phải đăng xuất người dùng ngay',
-      'Không bao giờ được Retry `GET` khi gặp bất kỳ loại Timeout nào vì phương thức `GET` không có tính lũy đẳng',
-      'Có thể áp dụng Retry có giới hạn kèm backoff cho cả `SocketTimeoutException` và `504 Gateway Timeout` (lỗi quá hạn tạm thời trên yêu cầu `GET` lũy đẳng), nhưng TUYỆT ĐỐI KHÔNG tự động Retry nguyên trạng mã `400 Bad Request` vì yêu cầu bị sai cấu trúc cố định',
+      'Tự động Retry cả ba trường hợp với số lần không giới hạn và khoảng chờ cố định cho tới khi máy chủ trả về phản hồi thành công mang mã `200 OK`',
+      'Chỉ tự động Retry khi gặp `400 Bad Request` vì đây là lỗi nhẹ ở phía client, còn `504` và `SocketTimeoutException` phải buộc người dùng đăng xuất ngay',
+      'Không bao giờ tự động Retry yêu cầu `GET` khi xảy ra bất kỳ loại Timeout nào vì phương thức `GET` không đảm bảo tính lũy đẳng trên kết nối di động',
+      'Retry có giới hạn kèm backoff cho `SocketTimeoutException` và `504` (lỗi tạm thời trên `GET` lũy đẳng), nhưng không tự động Retry nguyên trạng mã `400`',
     ],
     correctIndex: 3,
+    hint:
+      'Hãy phân loại lỗi nào là tạm thời có thể phục hồi trên một yêu cầu GET an toàn, và lỗi nào xuất phát từ cú pháp yêu cầu sai cố định phía client.',
     explanation:
       'Với yêu cầu `GET` có tính Safe và Idempotent, cả `SocketTimeoutException` (hết thời gian chờ ở tầng socket client) và `504 Gateway Timeout` (gateway chờ upstream quá hạn) đều là lỗi mang tính tạm thời (transient failures) nên phù hợp để tự động thử lại có giới hạn (kèm Exponential Backoff + Jitter). Ngược lại, `400 Bad Request` theo MDN cho biết máy chủ không thể xử lý do cú pháp hoặc tham số yêu cầu bị sai từ phía client — gửi lại nguyên trạng bao nhiêu lần vẫn thất bại và chỉ tốn pin cùng băng thông.',
     theory:

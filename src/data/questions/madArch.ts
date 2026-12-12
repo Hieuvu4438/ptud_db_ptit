@@ -10,13 +10,14 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Trong phát triển ứng dụng di động Native (bản địa) hiện đại, bộ ngôn ngữ và bộ công cụ xây dựng giao diện chính thức được Google (Android) và Apple (iOS) khuyến nghị ưu tiên hiện nay là gì?',
     options: [
       'Dart cùng Flutter SDK cho Android và JavaScript cùng React Native cho iOS',
-      'Kotlin cùng Jetpack Compose (hoặc XML Views) cho Android và Swift cùng SwiftUI (hoặc UIKit) cho iOS',
-      'C# cùng .NET MAUI cho Android và Python cùng Kivy cho iOS',
-      'TypeScript cùng Ionic Framework cho Android và Objective-C cùng Cordova cho iOS',
+      'Kotlin cùng Jetpack Compose cho Android và Swift cùng SwiftUI cho iOS',
+      'Java cùng XML Views cho Android và Objective-C cùng Storyboard UIKit cho iOS',
+      'C# cùng .NET MAUI cho Android và TypeScript cùng Capacitor Ionic cho iOS',
     ],
     correctIndex: 1,
+    hint: 'Phân biệt bộ ngôn ngữ và UI khai báo thế hệ mới nhất do Google và Apple định hướng ưu tiên, thay cho stack Native đời cũ hay Cross-platform.',
     explanation:
-      'Phát triển Native sử dụng trực tiếp ngôn ngữ và SDK bản địa do chính hãng phát triển hệ điều hành cung cấp: Google khuyến nghị Kotlin kết hợp Jetpack Compose (song song hỗ trợ XML Views truyền thống) trên Android, còn Apple khuyến nghị Swift kết hợp SwiftUI (song song UIKit) trên iOS. Các bộ công cụ như Flutter, React Native, .NET MAUI hay Ionic đều thuộc nhóm Cross-platform hoặc Hybrid.',
+      'Phát triển Native hiện đại sử dụng ngôn ngữ và bộ UI khai báo chính thức do hãng hệ điều hành khuyến nghị ưu tiên: Kotlin kết hợp Jetpack Compose trên Android, và Swift kết hợp SwiftUI trên iOS. Java/XML Views và Objective-C/Storyboard vẫn là Native nhưng là bộ công cụ thế hệ cũ không còn được ưu tiên cho dự án mới, còn Flutter, React Native, .NET MAUI và Ionic thuộc nhóm Cross-platform/Hybrid.',
     theory:
       'Ứng dụng Native được biên dịch và chạy trực tiếp trên nền tảng đích với Kotlin/Jetpack Compose (Android) và Swift/SwiftUI (iOS), cho phép khai thác tối đa hiệu năng và API hệ điều hành.',
     examTip:
@@ -30,14 +31,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Ưu điểm kinh tế và vận hành nổi bật nhất khi lựa chọn công nghệ Cross-platform (như Flutter hoặc React Native) so với phát triển hai ứng dụng Native độc lập là gì?',
     options: [
-      'Loại bỏ hoàn toàn nhu cầu kiểm thử ứng dụng trên thiết bị thật Android và iOS trước khi phát hành',
-      'Tự động truy cập mọi API phần cứng mới nhất của Apple và Google ngay trong ngày ra mắt mà không cần plugin hay bridge',
-      'Luôn tạo ra tệp cài đặt nhỏ hơn và tiêu thụ bộ nhớ RAM thấp hơn mọi ứng dụng viết thuần Native',
-      'Chia sẻ phần lớn mã nguồn giữa Android và iOS trên cùng một codebase, giúp rút ngắn thời gian ra mắt (time-to-market) và giảm chi phí bảo trì',
+      'Giảm đáng kể công sức kiểm thử vì ứng dụng chỉ cần xác minh ổn định trên một hệ điều hành đại diện trước khi phát hành',
+      'Tự động tiếp cận ngay lập tức toàn bộ API phần cứng mới nhất của Apple và Google ngay trong ngày ra mắt không cần plugin',
+      'Tối ưu kích thước tệp cài đặt và giảm mức tiêu thụ bộ nhớ RAM nhờ loại bỏ hoàn toàn lớp mã trung gian bản địa',
+      'Chia sẻ phần lớn mã nguồn giữa Android và iOS trên một codebase, giúp rút ngắn time-to-market và giảm chi phí bảo trì',
     ],
     correctIndex: 3,
+    hint: 'Hãy nghĩ tới lý do quản trị và kinh doanh khiến nhiều đội ngũ nhỏ chọn một codebase chung cho cả hai kho ứng dụng.',
     explanation:
-      'Thế mạnh cốt lõi của Cross-platform là khả năng dùng chung phần lớn mã nguồn giao diện và nghiệp vụ cho cả Android lẫn iOS, nhờ đó một đội ngũ có thể ra mắt đồng thời hai nền tảng nhanh hơn và đồng bộ tính năng dễ hơn. Tuy nhiên, nhóm vẫn phải kiểm thử trên thiết bị thật cả hai hệ điều hành, kích thước gói cài đặt thường nhỉnh hơn do kèm runtime/engine, và khi OS ra API phần cứng mới thường cần chờ cộng đồng cập nhật plugin hoặc viết cầu nối Native.',
+      'Thế mạnh cốt lõi của Cross-platform là khả năng dùng chung phần lớn mã nguồn giao diện và nghiệp vụ cho cả Android lẫn iOS trên một codebase, nhờ đó một đội ngũ có thể ra mắt đồng thời hai nền tảng nhanh hơn và giảm chi phí bảo trì. Nhóm vẫn phải kiểm thử trên thiết bị thật ở cả hai hệ điều hành, kích thước gói cài đặt thường lớn hơn do kèm runtime/engine, và API phần cứng mới thường cần cập nhật plugin hoặc viết cầu nối Native.',
     theory:
       'Cross-platform đánh đổi một phần quyền kiểm soát sát phần cứng để lấy năng suất phát triển đa nền tảng, giảm chi phí nhân sự và rút ngắn time-to-market.',
     examTip:
@@ -51,14 +53,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Nguyên tắc "Separation of Concerns" (Tách biệt mối quan tâm) trong kiến trúc ứng dụng di động yêu cầu điều nào sau đây?',
     options: [
-      'Phân chia ứng dụng thành các tầng/thành phần có trách nhiệm rõ ràng, không viết trực tiếp logic gọi mạng, truy vấn SQLite và xử lý nghiệp vụ bên trong Activity/Fragment/ViewController',
-      'Gộp toàn bộ mã nguồn giao diện, xử lý nghiệp vụ và truy xuất cơ sở dữ liệu vào một lớp Activity duy nhất để giảm số lượng tệp tin',
-      'Tách mỗi nút bấm và mỗi nhãn văn bản trên màn hình thành một ứng dụng độc lập riêng biệt trên thiết bị',
-      'Cấm các thành phần ở các tầng khác nhau giao tiếp với nhau dưới mọi hình thức để tránh phát sinh phụ thuộc',
+      'Phân tách ứng dụng thành các tầng có trách nhiệm rõ ràng, không đặt trực tiếp logic gọi API hay truy vấn SQLite trong Activity hoặc ViewController',
+      'Gom toàn bộ xử lý giao diện, nghiệp vụ và truy vấn dữ liệu của từng màn hình vào một lớp Activity để giảm số tệp quản lý',
+      'Tách riêng mọi thành phần hiển thị nhỏ như nút bấm hay nhãn chữ thành các tiến trình chạy nền độc lập nhằm tránh tranh chấp bộ nhớ',
+      'Loại bỏ phụ thuộc trực tiếp giữa các tầng bằng cách trao đổi toàn bộ dữ liệu màn hình qua bộ nhớ tệp tin trung gian',
     ],
     correctIndex: 0,
+    hint: 'Nguyên tắc này chống lại kiểu thiết kế "God Activity" ôm đồm mọi việc — hãy tìm phát biểu phân định rạch ròi vai trò từng tầng.',
     explanation:
-      'Separation of Concerns (SoC) là nguyên lý nền tảng giúp mã nguồn di động dễ đọc, dễ bảo trì và dễ viết Unit Test: các lớp UI (Activity, Fragment, Composable, ViewController) chỉ đảm nhận hiển thị và bắt tương tác, trong khi xử lý nghiệp vụ nằm ở Logic Layer và truy xuất dữ liệu nằm ở Data Layer. Dồn hết vào Activity tạo ra "God Class" dễ rò rỉ bộ nhớ và khó kiểm thử; ngược lại, các tầng vẫn cần giao tiếp có kiểm soát qua hợp đồng rõ ràng.',
+      'Separation of Concerns (SoC) yêu cầu mỗi tầng đảm nhận một trách nhiệm đơn nhất: lớp UI (Activity, Fragment, Composable, ViewController) chỉ hiển thị và bắt sự kiện, Logic Layer xử lý nghiệp vụ và Data Layer quản lý gọi API/SQLite. Dồn hết vào Activity tạo ra "God Class" khó bảo trì và khó viết Unit Test; tách thành tiến trình chạy nền cho từng widget hay trao đổi qua tệp trung gian đều sai lệch về hiệu năng và kiến trúc.',
     theory:
       'Separation of Concerns quy định mỗi tầng kiến trúc đảm nhiệm một trách nhiệm đơn nhất (UI hiển thị, Logic xử lý nghiệp vụ, Data quản lý dữ liệu), tránh hình thành God Activity/ViewController.',
     examTip:
@@ -72,14 +75,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong kiến trúc ứng dụng di động phân lớp hiện đại, trách nhiệm chính của tầng giao diện (UI Layer) là gì?',
     options: [
-      'Quản lý trực tiếp kết nối cơ sở dữ liệu SQLite, thực thi câu lệnh SQL và đồng bộ bộ nhớ đệm ngoại tuyến',
-      'Thực hiện phân tích cú pháp JSON thô từ máy chủ REST API và cấu hình cơ chế thử lại khi mạng chập chờn',
-      'Hiển thị trạng thái dữ liệu (UI State) lên màn hình cho người dùng và chuyển tiếp các sự kiện tương tác của người dùng tới lớp quản lý trạng thái/logic',
-      'Lưu trữ vĩnh viễn khóa bí mật mã hóa và thực thi các tác vụ tính toán nghiệp vụ cốt lõi dùng chung cho toàn ứng dụng',
+      'Quản lý kết nối cơ sở dữ liệu SQLite cục bộ, thực thi truy vấn và điều phối đồng bộ bộ nhớ đệm ngoại tuyến',
+      'Thực hiện gọi REST API, giải mã chuỗi JSON phản hồi từ máy chủ và áp dụng cơ chế thử lại tự động khi mạng chập chờn',
+      'Hiển thị trạng thái dữ liệu (UI State) lên màn hình và chuyển tiếp sự kiện tương tác của người dùng tới lớp xử lý',
+      'Đóng gói toàn bộ quy tắc nghiệp vụ cốt lõi dùng chung cho nhiều màn hình và quản lý trạng thái phiên làm việc toàn cục',
     ],
     correctIndex: 2,
+    hint: 'Hãy thu gọn vai trò của UI Layer về đúng hai chiều tương tác trực tiếp với người dùng: đưa thông tin ra màn hình và nhận thao tác vào.',
     explanation:
-      'Tầng UI (gồm các thành phần hiển thị như Composable/XML/SwiftUI View và bộ giữ trạng thái màn hình) có hai nhiệm vụ cốt lõi: biến đổi dữ liệu trạng thái thành giao diện trực quan và thu nhận thao tác người dùng (chạm nút, nhập chữ) để đẩy xuống xử lý. Quản lý SQLite/Cache và phân tích JSON API thuộc trách nhiệm của Data Layer, còn nghiệp vụ dùng chung thuộc Logic Layer.',
+      'Tầng UI (gồm thành phần hiển thị như Composable/XML/SwiftUI View và bộ giữ trạng thái màn hình) có hai nhiệm vụ cốt lõi: biến đổi UI State thành giao diện trực quan và thu nhận thao tác người dùng để chuyển tiếp xuống xử lý. Quản lý SQLite/cache và gọi REST API/giải mã JSON thuộc Data Layer, còn các quy tắc nghiệp vụ dùng chung nhiều màn hình thuộc Logic/Domain Layer.',
     theory:
       'UI Layer giữ vai trò "bộ phản chiếu trạng thái" (Render UI State) và "cổng tiếp nhận tương tác" (Forward User Events), không chứa logic truy xuất dữ liệu cấp thấp.',
     examTip:
@@ -93,14 +97,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Vai trò cốt lõi của tầng dữ liệu (Data Layer) trong kiến trúc ứng dụng di động phân tầng là gì?',
     options: [
-      'Vẽ các thành phần giao diện thích ứng theo kích thước màn hình và xử lý hiệu ứng chuyển cảnh giữa các màn hình',
-      'Chỉ chịu trách nhiệm định dạng màu sắc chủ đề Sáng/Tối và ngôn ngữ hiển thị trên màn hình cài đặt',
-      'Điều khiển trực tiếp vòng đời của Activity và hủy bỏ các màn hình không còn hiển thị trên Back Stack',
-      'Quản lý dữ liệu ứng dụng thông qua các Repository và Data Source (như Remote API, Local Database, Preferences) để cung cấp dữ liệu nhất quán cho các tầng trên',
+      'Điều phối việc dựng bố cục giao diện thích ứng theo mật độ màn hình và xử lý các hiệu ứng chuyển cảnh giữa các màn hình',
+      'Kiểm soát trực tiếp ngăn xếp điều hướng Back Stack, khôi phục trạng thái vòng đời Activity và xử lý thao tác chạm màn hình',
+      'Chịu trách nhiệm định dạng văn bản hiển thị, chuyển đổi bảng màu Sáng/Tối và chọn chuỗi bản địa hóa theo ngôn ngữ thiết bị',
+      'Quản lý dữ liệu qua Repository và các Data Source (API, Local DB, Preferences) để cung cấp dữ liệu nhất quán',
     ],
     correctIndex: 3,
+    hint: 'Tầng này đứng ở lớp ngoài cùng tiếp xúc với mạng và bộ nhớ máy; hãy tìm lựa chọn gom đúng các thành phần lưu trữ và nguồn dữ liệu.',
     explanation:
-      'Data Layer là nơi chứa dữ liệu ứng dụng và các quy tắc truy xuất/đồng bộ dữ liệu thông qua mô hình Repository kết hợp các nguồn dữ liệu cụ thể (Remote Data Source gọi REST API, Local Data Source đọc/ghi Room SQLite hoặc DataStore/Preferences). Việc vẽ giao diện, xử lý theme hay điều khiển Back Stack đều thuộc tầng UI/Navigation chứ không thuộc Data Layer.',
+      'Data Layer là nơi chứa dữ liệu ứng dụng và quy tắc truy xuất/đồng bộ dữ liệu thông qua mô hình Repository kết hợp các nguồn dữ liệu cụ thể (Remote Data Source gọi REST API, Local Data Source đọc/ghi Room SQLite hoặc DataStore/Preferences). Dựng bố cục thích ứng, quản lý Back Stack/vòng đời Activity hay định dạng theme và bản địa hóa văn bản đều thuộc trách nhiệm của UI Layer.',
     theory:
       'Data Layer đóng gói toàn bộ chi tiết lưu trữ và giao tiếp mạng (API, SQLite, Cache), cung cấp dữ liệu sạch và bất biến lên Logic Layer và UI Layer thông qua Repository.',
     examTip:
@@ -114,14 +119,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong mẫu kiến trúc MVVM (Model – View – ViewModel) trên thiết bị di động, vai trò đặc trưng của ViewModel là gì?',
     options: [
-      'Trực tiếp khởi tạo và điều khiển từng đối tượng nút bấm, ô nhập liệu trên màn hình thông qua tham chiếu View cụ thể',
-      'Lưu giữ trạng thái hiển thị của màn hình, xử lý sự kiện từ View, giao tiếp với Logic/Data Layer và phát dữ liệu quan sát được (observable state) mà không phụ thuộc trực tiếp vào View',
-      'Thay thế hoàn toàn cơ sở dữ liệu cục bộ bằng cách lưu toàn bộ dữ liệu lịch sử ứng dụng vĩnh viễn trên bộ nhớ RAM',
-      'Chỉ làm nhiệm vụ chuyển đổi tệp ảnh sang định dạng nén để tối ưu dung lượng khi đóng gói ứng dụng',
+      'Giữ tham chiếu trực tiếp đến một View interface cố định để chủ động gọi các hàm cập nhật từng nút bấm và nhãn hiển thị',
+      'Giữ trạng thái màn hình, xử lý sự kiện từ View, gọi Logic/Data Layer và phát dữ liệu quan sát được mà không tham chiếu View',
+      'Đóng vai trò lớp trung gian lưu trữ bền vững toàn bộ dữ liệu lịch sử ứng dụng trong bộ nhớ đệm để thay thế hoàn toàn SQLite cục bộ',
+      'Thực thi trực tiếp câu lệnh truy vấn SQL và cấu hình kết nối mạng HTTP để giảm số lớp chuyển tiếp trung gian xuống tầng dữ liệu',
     ],
     correctIndex: 1,
+    hint: 'Phân biệt ViewModel trong MVVM với Presenter trong MVP: liệu ViewModel có nắm giữ tham chiếu trực tiếp tới View hay không?',
     explanation:
-      'Trong MVVM, ViewModel đóng vai trò cầu nối giữa View và Model/Repository: nó giữ UI State (trên Android còn sống sót qua Configuration Change như xoay màn hình), tiếp nhận hành động từ View, gọi UseCase/Repository để lấy hoặc cập nhật dữ liệu, rồi cập nhật luồng trạng thái (StateFlow/LiveData/@Published) để View tự động quan sát và vẽ lại. ViewModel hoàn toàn không biết và không giữ tham chiếu đến View cụ thể.',
+      'Trong MVVM, ViewModel đóng vai trò cầu nối giữa View và Logic/Data Layer: nó giữ UI State (trên Android còn sống sót qua Configuration Change như xoay màn hình), xử lý sự kiện từ View, gọi UseCase/Repository và phát luồng trạng thái quan sát được (`StateFlow`/`LiveData`/`@Published`) mà không giữ tham chiếu tới View. Giữ tham chiếu View interface là đặc trưng của MVP Presenter, còn lưu trữ bền vững và gọi SQL/HTTP thuộc Data Layer.',
     theory:
       'MVVM tách biệt View khỏi logic chuẩn bị dữ liệu bằng ViewModel: View quan sát (observe) ViewModel, còn ViewModel không bao giờ tham chiếu ngược tới View.',
     examTip:
@@ -135,14 +141,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Mẫu thiết kế Repository Pattern được sử dụng trong tầng dữ liệu của ứng dụng di động nhằm giải quyết bài toán chính nào?',
     options: [
-      'Cung cấp một giao diện trừu tượng thống nhất để truy xuất dữ liệu, ẩn đi sự phức tạp của việc kết hợp nhiều nguồn dữ liệu như Remote API và Local Database',
-      'Tự động dịch toàn bộ mã nguồn ứng dụng từ ngôn ngữ Kotlin sang Swift để chạy được trên cả hai hệ điều hành',
-      'Thay thế hệ thống điều hướng màn hình nhằm quản lý ngăn xếp quay lại (Back Stack) của ứng dụng',
-      'Đảm bảo mọi yêu cầu mạng đều được thực thi đồng bộ ngay trên Main Thread để giao diện hiển thị tức thì',
+      'Cung cấp giao diện trừu tượng thống nhất để truy xuất dữ liệu, ẩn đi chi tiết kết hợp nhiều nguồn như Remote API và Local Database',
+      'Đóng gói toàn bộ logic định dạng hiển thị và ánh xạ màu sắc giao diện để nhiều màn hình tái sử dụng đồng nhất',
+      'Quản lý tập trung vòng đời của các màn hình và điều phối ngăn xếp quay lại (Back Stack) khi người dùng chuyển trang',
+      'Điều phối toàn bộ yêu cầu HTTP chạy tuần tự trên Main Thread nhằm tránh xung đột ghi đồng thời vào bộ nhớ giao diện',
     ],
     correctIndex: 0,
+    hint: 'Khi dữ liệu có thể đến từ cả mạng từ xa lẫn cơ sở dữ liệu cục bộ, tầng trên cần một điểm truy cập như thế nào để không bị rối?',
     explanation:
-      'Repository đóng vai trò lớp trung gian trừu tượng hóa các nguồn dữ liệu (Data Sources): ViewModel hay UseCase chỉ cần gọi `userRepository.getProfile()` mà không cần quan tâm dữ liệu đến từ cache bộ nhớ, Room Database cục bộ hay lời gọi Retrofit tới máy chủ từ xa. Điều này giúp dễ thay đổi chiến lược lưu đệm, dễ bảo trì và dễ viết Unit Test bằng Fake/Mock Repository.',
+      'Repository đóng vai trò lớp trung gian trừu tượng hóa các nguồn dữ liệu (Data Sources): ViewModel hay UseCase chỉ gọi `userRepository.getProfile()` mà không cần biết dữ liệu đến từ cache bộ nhớ, Room Database cục bộ hay lời gọi Retrofit tới máy chủ. Điều này giúp dễ đổi chiến lược lưu đệm và viết Unit Test bằng Fake/Mock. Định dạng hiển thị và Back Stack thuộc UI Layer, còn gọi HTTP trên Main Thread sẽ làm treo ứng dụng (ANR).',
     theory:
       'Repository Pattern là điểm truy cập thống nhất vào dữ liệu của một thực thể nghiệp vụ, điều phối giữa Remote Data Source và Local Data Source mà không để lộ chi tiết lưu trữ ra tầng trên.',
     examTip:
@@ -156,14 +163,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Luồng dữ liệu một chiều (Unidirectional Data Flow — UDF) trong các kiến trúc giao diện di động hiện đại (Jetpack Compose, SwiftUI, Flutter) tuân theo quy tắc nào sau đây?',
     options: [
-      'Dữ liệu trạng thái chảy từ UI lên ViewModel, còn sự kiện tương tác chảy ngược từ Database xuống UI',
-      'Mọi màn hình tự do sửa đổi trực tiếp biến toàn cục dùng chung để bất kỳ thành phần nào cũng có thể ghi đè trạng thái',
-      'Trạng thái (State) chỉ chảy một chiều từ lớp quản lý trạng thái xuống UI để hiển thị, còn sự kiện người dùng (Events) chảy ngược lên để kích hoạt cập nhật trạng thái mới',
-      'Ứng dụng chỉ cho phép gửi yêu cầu HTTP một chiều lên máy chủ và không bao giờ nhận phản hồi trả về giao diện',
+      'Trạng thái (State) chảy từ tầng UI lên ViewModel, còn sự kiện người dùng chảy từ Database xuống để cập nhật màn hình',
+      'Tầng UI và ViewModel liên kết dữ liệu hai chiều trực tiếp (two-way binding) để cả hai bên tự do ghi đè cùng một biến trạng thái',
+      'Trạng thái (State) chảy một chiều xuống UI để hiển thị, còn sự kiện (Events) chảy ngược lên để kích hoạt cập nhật mới',
+      'Dữ liệu chỉ được đọc một chiều từ Remote API lên màn hình mà không cho phép ghi ngược xuống bộ nhớ đệm hay Local Database',
     ],
     correctIndex: 2,
+    hint: 'Hãy nhớ chiều đi của hai thành phần cốt lõi trong vòng khép kín UDF: cái gì đi xuống để vẽ màn hình, cái gì đi lên khi người dùng chạm?',
     explanation:
-      'Nguyên tắc vàng của Unidirectional Data Flow (UDF) là "State flows down, Events flow up": UI chỉ đọc trạng thái bất biến từ ViewModel/State Holder để render; khi người dùng tương tác (nhấn nút, gõ chữ), UI gửi Event ngược lên ViewModel; ViewModel xử lý và phát ra một bản State mới chảy ngược xuống UI. Cơ chế khép kín theo một vòng một chiều này loại bỏ tình trạng trạng thái không đồng bộ và giúp dễ gỡ lỗi.',
+      'Nguyên tắc cốt lõi của Unidirectional Data Flow (UDF) là "State flows down, Events flow up": UI chỉ đọc trạng thái bất biến từ ViewModel/State Holder để render; khi người dùng tương tác, UI gửi Event ngược lên ViewModel để xử lý và phát bản State mới chảy xuống UI. Cách làm này đối lập với two-way data binding tự do sửa trực tiếp trạng thái, không đảo ngược chiều State–Event và không hề cấm ghi dữ liệu xuống Local Database.',
     theory:
       'Unidirectional Data Flow (UDF): State đi xuống (State down), Event đi lên (Events up), đảm bảo duy nhất một nơi có quyền biến đổi trạng thái (Single Source of Truth cho UI State).',
     examTip:
@@ -177,14 +185,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi lập kế hoạch phát triển và kiểm thử ứng dụng cho cả hai hệ điều hành Android và iOS, nhận định nào phản ánh đúng đặc thù hệ sinh thái của hai nền tảng này?',
     options: [
-      'Cả ứng dụng Android lẫn iOS đều có thể biên dịch và ký phát hành lên App Store hoàn toàn trên máy tính chạy Windows bằng Android Studio',
-      'Hệ sinh thái Android có độ phân mảnh phần cứng/màn hình cao và dùng Android Studio/Gradle, trong khi hệ sinh thái iOS đồng nhất về phần cứng Apple nhưng yêu cầu Xcode trên macOS để biên dịch và phát hành lên App Store',
-      'Hệ sinh thái iOS có hàng trăm hãng sản xuất phần cứng khác nhau chạy nhiều phiên bản tùy biến sâu của hệ điều hành hơn Android',
-      'Android không hỗ trợ cài đặt ứng dụng ngoài Google Play, còn iOS cho phép cài đặt tệp thực thi tự do không cần ký chứng chỉ',
+      'Cả ứng dụng Android lẫn iOS đều có thể biên dịch tệp phát hành và ký chứng chỉ nộp lên App Store trực tiếp từ Windows bằng Android Studio',
+      'Android phân mảnh phần cứng cao và build đa OS bằng Gradle; iOS đồng nhất phần cứng nhưng cần Xcode trên macOS để phát hành',
+      'Hệ sinh thái iOS có độ phân mảnh phần cứng và số lượng biến thể hệ điều hành từ bên thứ ba cao hơn nhiều so với hệ sinh thái mở của Android',
+      'Android yêu cầu máy tính macOS để biên dịch mã Kotlin bản địa, trong khi iOS cho phép đóng gói tệp IPA trực tiếp trên môi trường Linux thuần',
     ],
     correctIndex: 1,
+    hint: 'Đối chiếu sự đa dạng nhà sản xuất thiết bị và yêu cầu hệ điều hành máy tính biên dịch (Windows/Linux hay macOS) của hai nền tảng.',
     explanation:
-      'Android là hệ sinh thái mở với rất nhiều nhà sản xuất (Samsung, Xiaomi, Oppo, Pixel...) tạo nên sự đa dạng lớn về kích thước màn hình, cấu hình và lớp tùy biến OS, được xây dựng chủ yếu bằng Android Studio/Gradle trên Windows, macOS hoặc Linux. Ngược lại, Apple kiểm soát chặt phần cứng lẫn phần mềm iOS giúp tỷ lệ cập nhật OS cao và ít phân mảnh thiết bị hơn, nhưng bắt buộc sử dụng công cụ Xcode trên môi trường macOS để build và ký phát hành lên App Store.',
+      'Android là hệ sinh thái mở với nhiều nhà sản xuất (Samsung, Xiaomi, Oppo, Pixel...) tạo nên mức phân mảnh cao về màn hình, phần cứng và bản tùy biến OS, nhưng có thể build linh hoạt trên Windows, macOS hoặc Linux bằng Android Studio/Gradle. Ngược lại, iOS do Apple kiểm soát đồng nhất phần cứng lẫn phần mềm nên ít phân mảnh hơn, song bắt buộc phải có macOS và Xcode để biên dịch, ký chứng chỉ và nộp lên App Store.',
     theory:
       'Lập kế hoạch đa nền tảng phải tính đến đặc thù: Android đối mặt phân mảnh thiết bị rộng (cần test nhiều cấu hình), còn iOS yêu cầu hạ tầng build macOS/Xcode và quy trình duyệt App Store nghiêm ngặt.',
     examTip:
@@ -198,14 +207,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong kiến trúc phân 3 tầng (UI Layer – Logic/Domain Layer – Data Layer), tầng Logic (Domain Layer) thường đóng gói loại mã nguồn nào?',
     options: [
-      'Các tệp tài nguyên XML bố cục giao diện, biểu tượng vector và bảng màu giao diện người dùng',
-      'Các lớp cấu hình Retrofit, bộ giải mã JSON và câu lệnh định nghĩa bảng SQLite của Room',
-      'Các hàm xử lý vòng đời Activity và đăng ký lắng nghe sự kiện chạm màn hình cảm ứng',
-      'Các quy tắc nghiệp vụ phức tạp hoặc UseCase/Interactor kết hợp dữ liệu từ một hay nhiều Repository để tái sử dụng cho nhiều màn hình',
+      'Các thành phần hiển thị màn hình, tệp tài nguyên giao diện, bộ định nghĩa chủ đề màu sắc và quản lý tương tác chạm',
+      'Các lớp cấu hình Retrofit, bộ ánh xạ JSON DTO, chiến lược lưu bộ nhớ đệm và định nghĩa bảng truy vấn DAO của cơ sở dữ liệu Room',
+      'Các đối tượng giữ trạng thái màn hình cụ thể như ViewModel, xử lý xoay màn hình và điều phối chuyển tiếp giữa các Fragment',
+      'Các quy tắc nghiệp vụ phức tạp hoặc UseCase/Interactor kết hợp dữ liệu từ các Repository để tái sử dụng cho nhiều màn hình',
     ],
     correctIndex: 3,
+    hint: 'Tầng này nằm giữa UI và Data, độc lập với chi tiết màn hình lẫn thư viện mạng/DB — hãy tìm thành phần đại diện cho nghiệp vụ thuần túy.',
     explanation:
-      'Tầng Logic (Domain Layer) là nơi tập trung các quy tắc nghiệp vụ cốt lõi của bài toán (ví dụ: `CalculateCartDiscountUseCase`, `ValidateTransferLimitUseCase`), thường tổng hợp dữ liệu từ nhiều Repository khác nhau và độc lập với nền tảng hiển thị. Nhờ đặt ở tầng riêng, cùng một quy tắc nghiệp vụ có thể tái sử dụng ở nhiều ViewModel và dễ dàng viết Unit Test thuần túy.',
+      'Tầng Logic (Domain Layer) tập trung các quy tắc nghiệp vụ cốt lõi (như `CalculateCartDiscountUseCase`, `ValidateTransferLimitUseCase`), tổng hợp dữ liệu từ một hoặc nhiều Repository và độc lập với nền tảng hiển thị để tái sử dụng ở nhiều màn hình. Thành phần hiển thị/theme và ViewModel quản lý trạng thái màn hình thuộc UI Layer, còn Retrofit, DTO và Room DAO thuộc Data Layer.',
     theory:
       'Logic/Domain Layer đóng gói nghiệp vụ ứng dụng thông qua các UseCase/Interactor, giúp giảm phình to ViewModel và cho phép tái sử dụng quy tắc nghiệp vụ nhất quán trên nhiều màn hình.',
     examTip:
@@ -219,14 +229,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Điểm khác biệt cốt lõi về cơ chế hiển thị giao diện (UI Rendering) giữa hai framework Cross-platform phổ biến là Flutter và React Native là gì?',
     options: [
-      'Flutter sử dụng engine đồ họa riêng (Skia/Impeller) tự vẽ từng pixel giao diện lên canvas, còn React Native ánh xạ các thành phần giao diện sang Native UI Widget thật của Android/iOS thông qua lớp cầu nối (Bridge/JSI)',
-      'Flutter chạy ứng dụng bên trong trình duyệt WebView bằng HTML/CSS, còn React Native tự biên dịch giao diện bằng OpenGL hoàn toàn không dùng widget hệ điều hành',
-      'Cả Flutter và React Native đều dịch mã nguồn trực tiếp sang XML Layout của Android và Storyboard của iOS ngay tại thời điểm biên dịch',
-      'React Native sử dụng ngôn ngữ Dart để vẽ trực tiếp lên GPU, còn Flutter sử dụng JavaScript chạy trên trình thông dịch của hệ điều hành',
+      'Flutter dùng engine đồ họa riêng (Skia/Impeller) tự vẽ toàn bộ giao diện lên canvas, còn React Native ánh xạ sang Native UI Widget thật qua cầu nối JSI/Bridge',
+      'Flutter hiển thị giao diện bên trong trình duyệt nhúng WebView bằng HTML/CSS, còn React Native tự vẽ từng điểm ảnh trực tiếp lên GPU bằng OpenGL',
+      'Cả Flutter và React Native đều dịch mã nguồn giao diện sang tệp XML Layout của Android và Storyboard của iOS ngay tại thời điểm biên dịch ứng dụng',
+      'React Native dùng ngôn ngữ Dart biên dịch AOT để vẽ trực tiếp lên canvas, còn Flutter chạy JavaScript ánh xạ sang các thành phần UI bản địa của OS',
     ],
     correctIndex: 0,
+    hint: 'Hãy đối chiếu ngôn ngữ và cách vẽ màn hình của từng framework: bên nào mang theo engine đồ họa tự vẽ, bên nào gọi widget bản địa của OS?',
     explanation:
-      'Flutter biên dịch mã Dart (AOT khi release) và dùng engine đồ họa riêng (Skia/Impeller) tự vẽ toàn bộ Widget lên màn hình, mang lại giao diện đồng nhất tuyệt đối và hiệu năng hoạt ảnh mượt mà trên cả Android lẫn iOS. Trong khi đó, React Native thực thi logic JavaScript/TypeScript và tạo ra các thành phần UI bản địa thật (như `TextView` trên Android, `UILabel` trên iOS) thông qua kiến trúc JSI/Fabric (thay thế dần Bridge cũ). WebView là cơ chế của Ionic/Cordova, không phải Flutter.',
+      'Flutter biên dịch mã Dart (AOT khi release) và dùng engine đồ họa riêng (Skia/Impeller) tự vẽ toàn bộ Widget lên canvas, giúp giao diện đồng nhất từng pixel giữa Android và iOS. Ngược lại, React Native chạy JavaScript/TypeScript và ánh xạ sang thành phần UI bản địa thật (`TextView`, `UILabel`) thông qua kiến trúc JSI/Fabric (thay dần Bridge cũ). WebView là cơ chế của Ionic/Cordova, và cả hai không dịch trực tiếp sang XML Layout hay Storyboard.',
     theory:
       'Hiểu cơ chế render giúp đánh giá Tech Stack chính xác: Flutter = custom rendering engine (Skia/Impeller, UI đồng nhất pixel-perfect); React Native = native UI components (tận dụng cảm giác bản địa và hệ sinh thái JS/TS).',
     examTip:
@@ -240,14 +251,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong các dự án ứng dụng di động dưới đây, kịch bản nào có lý do kỹ thuật thuyết phục nhất để lựa chọn phát triển thuần Native (Kotlin cho Android và Swift cho iOS) thay vì Cross-platform?',
     options: [
-      'Ứng dụng đọc tin tức nội bộ doanh nghiệp cần ra mắt đồng thời cả hai nền tảng trong 5 tuần với đội ngũ gồm 2 lập trình viên Web React',
-      'Ứng dụng khảo sát sự kiện tạm thời dùng trong 3 ngày hội thảo với 4 màn hình biểu mẫu đơn giản',
-      'Ứng dụng chỉnh sửa video thời gian thực độ phân giải 4K kết hợp thực tế tăng cường (ARKit/ARCore) và xử lý luồng âm thanh độ trễ siêu thấp',
-      'Ứng dụng tra cứu thực đơn nhà hàng hiển thị danh sách món ăn tĩnh lấy từ REST API cơ bản',
+      'Ứng dụng đọc tin tức nội bộ doanh nghiệp cần ra mắt đồng thời cả hai nền tảng trong 5 tuần với đội ngũ 2 kỹ sư React',
+      'Ứng dụng khảo sát sự kiện dùng trong 3 ngày hội thảo với 4 màn hình biểu mẫu đơn giản gửi dữ liệu về máy chủ',
+      'Ứng dụng dựng video 4K thời gian thực kết hợp ARKit/ARCore và xử lý luồng âm thanh độ trễ siêu thấp',
+      'Ứng dụng tra cứu thực đơn nhà hàng hiển thị danh sách món ăn và giá bán lấy từ REST API cơ bản',
     ],
     correctIndex: 2,
+    hint: 'So sánh mức độ phụ thuộc vào phần cứng chuyên sâu, GPU và độ trễ thời gian thực giữa bốn bài toán.',
     explanation:
-      'Các bài toán đòi hỏi hiệu năng xử lý đồ họa/multimedia nặng (dựng video 4K real-time, ARKit/ARCore, Metal/Vulkan, xử lý âm thanh độ trễ thấp) và truy cập sâu API phần cứng mới nhất là thế mạnh tuyệt đối của Native, vì tránh được chi phí giao tiếp qua lớp trừu tượng trung gian và nhận hỗ trợ trực tiếp từ SDK của Apple/Google. Ba kịch bản còn lại (app tin tức, form khảo sát, menu REST cơ bản) lại là ví dụ điển hình nơi Cross-platform tối ưu chi phí và tốc độ vượt trội.',
+      'Các bài toán đòi hỏi hiệu năng xử lý đồ họa/multimedia nặng (dựng video 4K real-time, ARKit/ARCore, Metal/Vulkan, xử lý âm thanh độ trễ thấp) và truy cập trực tiếp SDK phần cứng mới nhất là thế mạnh rõ rệt của Native, vì loại bỏ chi phí qua lớp cầu nối trung gian. Ba kịch bản còn lại (app tin tức nội bộ 5 tuần, form khảo sát sự kiện, thực đơn nhà hàng từ REST API) lại phù hợp hơn nhiều với Cross-platform nhờ tối ưu thời gian và chi phí.',
     theory:
       'Chọn Native khi bài toán nhạy cảm về hiệu năng GPU/CPU, độ trễ phần cứng, AR/VR, Bluetooth/Camera chuyên sâu hoặc cần tận dụng tính năng OS mới ngay ngày đầu; chọn Cross-platform cho ứng dụng nghiệp vụ/nội dung ưu tiên tốc độ ra mắt và chia sẻ codebase.',
     examTip:
@@ -270,14 +282,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     }
 }`,
     options: [
-      'Đặt tên hàm `loadUser()` không tuân theo quy ước đặt tên bắt buộc của thư viện Retrofit',
-      'ViewModel giữ tham chiếu trực tiếp đến `MainActivity` và `TextView`, gây rò rỉ bộ nhớ (Memory Leak) khi xoay màn hình và phá vỡ khả năng kiểm thử đơn vị độc lập',
-      'Lớp `ProfileViewModel` kế thừa từ `ViewModel()` thay vì kế thừa trực tiếp từ `AppCompatActivity`',
-      'Sử dụng biến `private val` khiến các màn hình khác không thể truy cập trực tiếp đối tượng `TextView`',
+      'Hàm `loadUser()` không được đánh dấu `suspend` nên chắc chắn gây lỗi biên dịch khi gọi trong phạm vi Coroutine trên Android',
+      'ViewModel giữ tham chiếu `MainActivity` và `TextView`, gây rò rỉ bộ nhớ khi xoay màn hình và khó viết Unit Test',
+      'Lớp `ProfileViewModel` nên kế thừa từ `AndroidViewModel` thay vì `ViewModel()` để giữ an toàn trực tiếp tham chiếu `MainActivity`',
+      'Khai báo hai tham số `activity` và `statusTextView` là `private val` khiến View không thể quan sát được trạng thái trả về từ hàm',
     ],
     correctIndex: 1,
+    hint: 'So sánh vòng đời sống sót qua xoay màn hình của `ViewModel` với vòng đời bị hủy và tạo lại của `Activity` và `View`.',
     explanation:
-      'Trong Android MVVM, `ViewModel` có vòng đời dài hơn `Activity` (sống sót qua Configuration Change như xoay màn hình). Nếu `ViewModel` giữ tham chiếu tới `Activity` hay `TextView` (vốn giữ tham chiếu ngầm tới `Activity` Context), trình thu gom rác (GC) không thể giải phóng `Activity` cũ đã bị hủy, dẫn đến Memory Leak nghiêm trọng. Ngoài ra, việc phụ thuộc vào lớp Android UI khiến `ProfileViewModel` không thể chạy Unit Test nhanh trên JVM thuần.',
+      'Trên Android, `ViewModel` sống lâu hơn `Activity` (sống sót qua Configuration Change như xoay màn hình). Khi `ViewModel` giữ tham chiếu tới `MainActivity` hay `TextView` (vốn giữ `Activity` Context), trình thu gom rác không thể giải phóng `Activity` cũ đã hủy, gây Memory Leak và khiến lớp này không thể chạy Unit Test thuần trên JVM. Ngay cả `AndroidViewModel` cũng chỉ giữ `Application` Context chứ tuyệt đối không giữ `Activity`, còn hàm thường vẫn gọi được trong Coroutine.',
     theory:
       'Quy tắc bất di bất dịch trong MVVM: ViewModel tuyệt đối không giữ tham chiếu tới View, Activity, Fragment hoặc Activity Context; hãy phát trạng thái (UI State) để View tự cập nhật giao diện.',
     examTip:
@@ -291,14 +304,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'So sánh sự khác biệt căn bản trong cách tương tác giữa tầng trình bày và giao diện ở hai mẫu kiến trúc MVP (Model – View – Presenter) và MVVM (Model – View – ViewModel)?',
     options: [
-      'Trong MVP, View trực tiếp truy vấn cơ sở dữ liệu SQLite; còn trong MVVM, Model trực tiếp vẽ giao diện lên màn hình',
-      'MVP chỉ áp dụng được cho ngôn ngữ Java, còn MVVM chỉ áp dụng được cho ngôn ngữ Swift trên iOS',
-      'Trong MVVM, ViewModel phải giữ tham chiếu trực tiếp đến từng màn hình View để gọi hàm vẽ lại; còn trong MVP thì Presenter không cần biết về View',
-      'Trong MVP, Presenter giữ tham chiếu 1-1 tới một View interface để ra lệnh cập nhật trực tiếp; còn trong MVVM, ViewModel phát trạng thái quan sát được (observable) để View tự đăng ký lắng nghe mà ViewModel không cần tham chiếu tới View',
+      'Trong MVP, View truy vấn trực tiếp Model và cập nhật ngược cho Presenter; trong MVVM, Model chủ động gọi trực tiếp các hàm vẽ lại trên View',
+      'Trong MVP, một Presenter thường phục vụ đồng thời nhiều màn hình qua luồng sự kiện; trong MVVM, mỗi ViewModel bị khóa chặt vào đúng một Activity',
+      'Trong MVVM, ViewModel phải giữ tham chiếu trực tiếp tới View để gọi hàm vẽ lại; trong MVP, Presenter không cần biết về View',
+      'Trong MVP, Presenter giữ View interface 1-1 để ra lệnh trực tiếp; trong MVVM, ViewModel phát trạng thái quan sát được mà không biết View',
     ],
     correctIndex: 3,
+    hint: 'Hãy đối chiếu cơ chế liên kết: mẫu nào dùng hợp đồng interface để chủ động gọi hàm trên View, mẫu nào dùng cơ chế quan sát (observable)?',
     explanation:
-      'Ở MVP, mối quan hệ View – Presenter thường là 1-1: Presenter nắm giữ một interface `Contract.View` và chủ động gọi các phương thức như `view.showLoading()`, `view.displayUsers(list)`. Ở MVVM, sự liên kết được giảm lỏng hơn nữa theo hướng phản ứng (reactive): ViewModel chỉ phơi bày các luồng dữ liệu/trạng thái (`StateFlow`, `LiveData`, `@Published`) mà không giữ bất kỳ tham chiếu nào đến View, cho phép một ViewModel phục vụ linh hoạt nhiều thành phần UI và giảm mã boilerplate interface.',
+      'Ở MVP, quan hệ View – Presenter thường là 1-1: Presenter nắm giữ một interface `Contract.View` và chủ động ra lệnh (`view.showLoading()`, `view.displayUsers(list)`). Ở MVVM, liên kết lỏng hơn theo hướng phản ứng (reactive): ViewModel chỉ phơi bày trạng thái quan sát được (`StateFlow`, `LiveData`, `@Published`) mà không tham chiếu tới View, giúp giảm mã boilerplate interface và dễ phục vụ nhiều thành phần UI. Các nhận định còn lại đảo ngược cơ chế liên kết giữa hai mẫu.',
     theory:
       'MVP dùng liên kết chủ động qua View interface (Presenter gọi View), còn MVVM dùng cơ chế quan sát trạng thái (View lắng nghe ViewModel), giúp giảm phụ thuộc và hòa hợp với UI khai báo (Compose/SwiftUI).',
     examTip:
@@ -322,14 +336,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     }
 }`,
     options: [
-      'Để đảm bảo chỉ có ViewModel mới có quyền thay đổi trạng thái (Single Source of Truth), ngăn chặn tầng UI tự ý sửa đổi trực tiếp `_uiState` làm phá vỡ luồng dữ liệu một chiều',
-      'Vì trình biên dịch Kotlin không cho phép khai báo biến `MutableStateFlow` với phạm vi truy cập `public` trong bất kỳ lớp nào',
-      'Để buộc ứng dụng tự động lưu toàn bộ dữ liệu giỏ hàng xuống cơ sở dữ liệu SQLite mỗi khi người dùng nhấn nút',
-      'Để tăng gấp đôi tốc độ kết nối mạng khi ViewModel gọi API tới máy chủ từ xa',
+      'Đảm bảo chỉ ViewModel mới có quyền thay đổi trạng thái (Single Source of Truth), ngăn UI sửa trực tiếp `_uiState` phá vỡ luồng dữ liệu một chiều',
+      'Vì Kotlin yêu cầu mọi thuộc tính `MutableStateFlow` bên trong lớp kế thừa `ViewModel` phải đặt `private` để tránh lỗi biên dịch đa luồng',
+      'Để kích hoạt cơ chế tự động lưu bản sao trạng thái `CartUiState` xuống bộ nhớ cục bộ mỗi khi danh sách sản phẩm trong giỏ hàng thay đổi',
+      'Để tối ưu bộ nhớ bằng cách chuyển từ luồng nóng (hot stream) sang luồng lạnh (cold stream) nhằm chỉ phát dữ liệu khi có người dùng chạm nút',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ về quyền đóng gói (encapsulation) trong UDF: ai được phép ghi thay đổi trạng thái và ai chỉ nên có quyền đọc để hiển thị?',
     explanation:
-      'Kỹ thuật Backing Property (`private val _uiState: MutableStateFlow` kết hợp `val uiState: StateFlow = _uiState.asStateFlow()`) là chuẩn mực đóng gói trạng thái trong UDF: UI Layer chỉ có quyền đọc/thu thập (`collect`) trạng thái để hiển thị, không thể gọi `_uiState.value = ...` từ bên ngoài. Mọi biến đổi trạng thái bắt buộc đi qua các hàm xử lý sự kiện của ViewModel (như `onRemoveItem`), giúp trạng thái luôn nhất quán và dễ truy vết.',
+      'Kỹ thuật Backing Property (`private val _uiState: MutableStateFlow` kết hợp `val uiState: StateFlow = _uiState.asStateFlow()`) thực thi kỷ luật UDF ở mức kiểu dữ liệu: UI Layer chỉ có thể đọc/collect `uiState` mà không thể tự gán `_uiState.value = ...` từ bên ngoài; mọi cập nhật phải đi qua hàm sự kiện của ViewModel. Kotlin không cấm `public MutableStateFlow`, `.asStateFlow()` không tự lưu xuống bộ nhớ cục bộ, và cả `StateFlow` lẫn `MutableStateFlow` đều là hot stream.',
     theory:
       'Đóng gói trạng thái có thể ghi (`MutableStateFlow`) bên trong ViewModel và chỉ phơi bày phiên bản chỉ đọc (`StateFlow`) ra UI Layer là cách thực thi kỷ luật UDF ở mức kiểu dữ liệu biên dịch.',
     examTip:
@@ -354,14 +369,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     }
 }`,
     options: [
-      'Hàm `refreshNews()` trả thẳng danh sách từ mạng về Activity và bỏ qua hoàn toàn dữ liệu trong `localDao`',
-      'UI phải tự gọi đồng thời cả `remoteApi` và `localDao` rồi tự so sánh thủ công để ghép hai danh sách lại với nhau',
-      'UI chỉ quan sát duy nhất nguồn chân lý `articlesStream` từ Local Database (`localDao`); khi `refreshNews()` ghi dữ liệu mới từ API vào DB, Room tự động phát danh sách mới lên UI',
-      'Dữ liệu từ `remoteApi` chỉ được ghi vào `localDao` khi thiết bị mất hoàn toàn kết nối Internet',
+      'Hàm `refreshNews()` trả thẳng danh sách bài viết từ `remoteApi` lên UI và chỉ dùng `localDao` làm bản sao lưu dự phòng khi mất mạng',
+      'ViewModel phải lắng nghe song song cả `remoteApi` và `localDao` rồi tự đối chiếu mã bài viết để hợp nhất danh sách trước khi hiển thị',
+      'UI chỉ quan sát `articlesStream` từ Local DB; khi `refreshNews()` ghi dữ liệu API vào DB, Room tự động phát bản mới lên UI',
+      'Dữ liệu từ `remoteApi` chỉ được đồng bộ vào `localDao` khi người dùng chủ động tắt kết nối Internet trên thiết bị',
     ],
     correctIndex: 2,
+    hint: 'Quan sát kiểu trả về của `refreshNews()` (không trả về danh sách!) và xem `articlesStream` đang lắng nghe trực tiếp nguồn nào.',
     explanation:
-      'Trong mẫu Repository áp dụng Single Source of Truth (SSOT) với Room + Flow, cơ sở dữ liệu cục bộ (`localDao`) đóng vai trò là nguồn chân lý duy nhất mà các tầng trên quan sát (`observeAllArticles()`). Khi đồng bộ từ mạng (`refreshNews()`), dữ liệu mới được ghi vào DB (`upsertAll`), và DB sẽ tự động phát (emit) bản cập nhật mới nhất qua `Flow` lên ViewModel/UI. Cách này giúp hỗ trợ chế độ offline tự nhiên và tránh lệch dữ liệu giữa các màn hình.',
+      'Trong mẫu Repository áp dụng Single Source of Truth (SSOT) với Room + Flow, cơ sở dữ liệu cục bộ (`localDao`) đóng vai trò nguồn chân lý duy nhất mà tầng trên quan sát qua `articlesStream`. Chú ý `refreshNews()` không trả về danh sách cho UI mà chỉ lấy dữ liệu mạng rồi `upsertAll` vào `localDao`; Room sẽ tự động phát (emit) bản cập nhật mới nhất lên ViewModel/UI, vừa đảm bảo đồng bộ nhất quán vừa hỗ trợ chế độ offline tự nhiên.',
     theory:
       'Single Source of Truth (SSOT) trong Data Layer quy định mọi thay đổi từ API đều ghi vào nguồn chuẩn duy nhất (thường là Local DB), còn UI chỉ đọc một chiều từ nguồn đó để đảm bảo tính nhất quán.',
     examTip:
@@ -375,14 +391,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Điểm khác biệt kiến trúc nổi bật nhất của Kotlin Multiplatform (KMP) so với Flutter và React Native truyền thống khi phát triển ứng dụng cho cả Android và iOS là gì?',
     options: [
-      'KMP chỉ hỗ trợ chạy trên hệ điều hành Android và không thể biên dịch thành thư viện chạy trên iOS',
-      'KMP bắt buộc lập trình viên phải viết toàn bộ giao diện ứng dụng bằng HTML5 và CSS chạy trong trình duyệt nhúng',
-      'KMP loại bỏ hoàn toàn khả năng sử dụng SwiftUI trên iOS và Jetpack Compose trên Android',
-      'KMP tập trung chia sẻ mã nguồn tầng Logic và Data (mạng, lưu trữ, nghiệp vụ) viết bằng Kotlin cho cả hai nền tảng, trong khi vẫn cho phép xây dựng UI Layer thuần Native (Jetpack Compose / SwiftUI) hoặc tùy chọn chia sẻ UI',
+      'Bắt buộc dùng chung một bộ engine đồ họa tự vẽ toàn bộ giao diện trên cả hai hệ điều hành nên không thể dùng SwiftUI của Apple',
+      'Chỉ chia sẻ các thành phần giao diện UI viết bằng XML và Storyboard, còn toàn bộ tầng mạng và cơ sở dữ liệu vẫn phải viết riêng',
+      'Biên dịch mã nguồn Kotlin sang mã JavaScript trung gian để chạy trên cùng một máy ảo chung cho cả ứng dụng Android và ứng dụng iOS',
+      'Tập trung chia sẻ mã Logic và Data viết bằng Kotlin, đồng thời cho phép giữ UI Layer thuần Native (Compose/SwiftUI)',
     ],
     correctIndex: 3,
+    hint: 'Khác với các framework ưu tiên chia sẻ lớp hiển thị ngay từ đầu, KMP lựa chọn chia sẻ tầng nào trước để vẫn giữ cảm giác bản địa tuyệt đối?',
     explanation:
-      'Khác với Flutter hay React Native vốn ưu tiên chia sẻ toàn bộ cả lớp UI ngay từ đầu, triết lý cốt lõi của Kotlin Multiplatform (KMP) là chia sẻ linh hoạt phần nghiệp vụ và dữ liệu (Logic Layer, Data Layer như Ktor, SQLDelight, ViewModel/Repository) bằng ngôn ngữ Kotlin biên dịch bản địa cho iOS (Kotlin/Native) và JVM cho Android, đồng thời giữ nguyên UI Layer thuần bản địa bằng Jetpack Compose và SwiftUI nếu dự án cần trải nghiệm chuẩn hệ điều hành tuyệt đối (bên cạnh tùy chọn Compose Multiplatform).',
+      'Triết lý cốt lõi của Kotlin Multiplatform (KMP) là chia sẻ tầng nghiệp vụ và dữ liệu (Logic Layer, Data Layer như Ktor, SQLDelight, Repository) bằng Kotlin biên dịch bản địa cho iOS (Kotlin/Native) và JVM cho Android, đồng thời vẫn cho phép xây dựng UI Layer thuần Native bằng Jetpack Compose và SwiftUI (hoặc tùy chọn Compose Multiplatform). Nó không bắt buộc engine tự vẽ thay SwiftUI, không chia sẻ XML/Storyboard và không biên dịch sang máy ảo JavaScript trên iOS.',
     theory:
       'Kotlin Multiplatform (KMP) theo mô hình "chia sẻ Logic & Data, linh hoạt UI Native", là cầu nối trung hòa ưu điểm hiệu năng/trải nghiệm Native với lợi ích tái sử dụng mã nguồn đa nền tảng.',
     examTip:
@@ -396,14 +413,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo quy tắc phụ thuộc (Dependency Rule) trong Clean Architecture áp dụng cho ứng dụng di động, chiều phụ thuộc giữa các tầng kiến trúc phải tuân thủ nguyên tắc nào?',
     options: [
-      'Tầng Logic (Domain) phải phụ thuộc trực tiếp vào thư viện Retrofit, Room và Android SDK để thao tác nhanh hơn',
-      'Các tầng bên ngoài (UI Layer và Data Layer) phụ thuộc vào tầng lõi bên trong (Logic/Domain Layer), còn tầng Domain không phụ thuộc ngược vào chi tiết framework hay thư viện bên ngoài',
-      'Tầng Data Layer phải gọi trực tiếp các hàm cập nhật giao diện trong UI Layer mỗi khi nhận được phản hồi JSON',
-      'Ba tầng UI, Logic và Data phải phụ thuộc vòng tròn lẫn nhau để dễ dàng chia sẻ trực tiếp các đối tượng dữ liệu',
+      'Tầng lõi Domain phụ thuộc trực tiếp vào tầng Data và các thư viện như Retrofit, Room để thực thi nhanh các quy tắc nghiệp vụ',
+      'Các tầng ngoài (UI và Data) phụ thuộc vào tầng lõi Domain, còn Domain không phụ thuộc ngược vào framework hay thư viện ngoài',
+      'Tầng UI phụ thuộc trực tiếp vào Data Layer để đọc dữ liệu, còn tầng Data gọi ngược lên UI Layer mỗi khi có phản hồi mới từ mạng',
+      'Ba tầng UI, Domain và Data đều phụ thuộc ngang hàng lẫn nhau thông qua các lớp singleton dùng chung toàn hệ thống',
     ],
     correctIndex: 1,
+    hint: 'Hãy hình dung các vòng tròn đồng tâm của Clean Architecture: mũi tên phụ thuộc mã nguồn chỉ được hướng vào tâm hay hướng ra ngoài?',
     explanation:
-      'Dependency Rule trong Clean Architecture yêu cầu mũi tên phụ thuộc mã nguồn chỉ được trỏ vào trong hướng về lõi nghiệp vụ (Domain/Logic Layer). Nhờ đó, tầng Domain chỉ chứa mã Kotlin/Swift thuần túy (Entity, UseCase, Repository interface) mà không biết tới Jetpack Compose, SwiftUI, Retrofit hay Room. Điều này bảo vệ quy tắc nghiệp vụ khỏi biến động của thư viện và cho phép kiểm thử tầng Logic cực nhanh không cần thiết bị hay emulator.',
+      'Dependency Rule trong Clean Architecture quy định mọi mũi tên phụ thuộc mã nguồn chỉ được trỏ vào trong hướng về lõi nghiệp vụ (Domain/Logic Layer). Nhờ vậy, tầng Domain chỉ chứa mã Kotlin/Swift thuần (Entity, UseCase, Repository interface) mà không biết tới Jetpack Compose, SwiftUI, Retrofit hay Room, giúp bảo vệ nghiệp vụ khỏi thay đổi thư viện và chạy Unit Test cực nhanh. Nếu Domain phụ thuộc Retrofit/Room hoặc các tầng phụ thuộc vòng tròn sẽ phá vỡ tính độc lập này.',
     theory:
       'Dependency Rule: phụ thuộc luôn hướng vào tầng lõi nghiệp vụ (UI -> Domain <- Data); tầng Domain độc lập với UI Framework, Database và Network SDK.',
     examTip:
@@ -417,14 +435,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Một công ty thương mại điện tử tầm trung có sẵn đội ngũ 5 kỹ sư TypeScript/React Web giàu kinh nghiệm và cần xây dựng ứng dụng mua sắm Android + iOS trong 3 tháng với yêu cầu hiển thị danh mục, giỏ hàng, thanh toán và thông báo đẩy. Phương án đánh giá chọn Tech Stack nào hợp lý nhất?',
     options: [
-      'Cân nhắc cao React Native (hoặc Flutter nếu sẵn sàng đào tạo) dựa trên sự kết hợp giữa năng lực sẵn có của đội ngũ (TypeScript/React), phạm vi tính năng chuẩn thương mại điện tử và ràng buộc thời gian 3 tháng',
-      'Bắt buộc tuyển mới ngay hai đội ngũ Native Android và iOS riêng biệt dù vượt ngân sách vì chỉ Native mới gọi được REST API thanh toán',
-      'Chọn công nghệ mới nhất vừa ra bản thử nghiệm alpha tuần trước bất chấp hệ sinh thái thư viện chưa ổn định và chưa có tài liệu',
-      'Chọn Tech Stack hoàn toàn dựa vào bảng xếp hạng số sao GitHub mà bỏ qua kỹ năng thực tế của đội ngũ phát triển hiện tại',
+      'Ưu tiên cân nhắc React Native (hoặc Flutter nếu sẵn sàng đào tạo) dựa trên kỹ năng TypeScript/React sẵn có, phạm vi tính năng chuẩn và mốc 3 tháng',
+      'Tuyển mới hai đội Native Android và iOS dù vượt ngân sách vì chỉ Native mới xử lý ổn định giỏ hàng và API thanh toán',
+      'Chọn framework đa nền tảng mới ra bản thử nghiệm alpha để tận dụng tính năng mới nhất dù hệ sinh thái thư viện chưa ổn định cho sản xuất',
+      'Quyết định hoàn toàn theo bảng xếp hạng mức độ phổ biến toàn cầu trên GitHub mà không cần xét kỹ năng thực tế của đội ngũ kỹ sư hiện tại',
     ],
     correctIndex: 0,
+    hint: 'Chọn Tech Stack là bài toán đánh đổi thực tế: hãy kết hợp cả năng lực sẵn có của đội ngũ, đặc trưng tính năng app và ràng buộc thời gian.',
     explanation:
-      'Việc chọn Tech Stack thực tế không có "công nghệ tốt nhất cho mọi bài toán" mà dựa trên đánh giá tổng hòa các tiêu chí: kỹ năng đội ngũ hiện hữu, yêu cầu kỹ thuật của sản phẩm (app thương mại điện tử không đòi hỏi xử lý GPU 3D đặc thù), ngân sách, time-to-market (3 tháng) và độ trưởng thành của hệ sinh thái thư viện. Với đội ngũ đã thành thạo TypeScript/React, React Native giúp giảm mạnh đường cong học tập và đạt tiến độ nhanh. Các lựa chọn cực đoan hay chạy theo trào lưu đều rủi ro cao.',
+      'Việc chọn Tech Stack thực tế dựa trên đánh giá tổng hòa: năng lực đội ngũ hiện tại (5 kỹ sư thành thạo TypeScript/React), yêu cầu kỹ thuật của ứng dụng thương mại điện tử chuẩn (không cần đồ họa 3D/AR đặc thù), mốc thời gian 3 tháng và độ trưởng thành hệ sinh thái. React Native (hoặc Flutter nếu đầu tư đào tạo) giúp tận dụng kỹ năng sẵn có và đạt tiến độ. Tuyển mới hai đội Native vượt ngân sách, chọn bản alpha chưa ổn định hay chỉ nhìn số sao GitHub đều mang rủi ro cao.',
     theory:
       'Lựa chọn Tech Stack di động là bài toán đánh đổi đa tiêu chí: Năng lực đội ngũ (Team Skill), Yêu cầu hiệu năng/phần cứng, Thời gian ra mắt (Time-to-market), Chi phí bảo trì và Độ trưởng thành hệ sinh thái.',
     examTip:
@@ -438,14 +457,15 @@ export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi thiết kế UI Layer cho ứng dụng hoạt động trên cả Android và iOS, sự khác biệt nào về quy chuẩn thiết kế (Material Design vs Human Interface Guidelines) cần được đặc biệt lưu ý để người dùng cảm thấy tự nhiên trên từng nền tảng?',
     options: [
-      'Android không hỗ trợ thanh điều hướng đáy (Bottom Navigation), còn iOS không hỗ trợ danh sách cuộn dọc',
-      'Trên iOS mọi nút hành động chính đều phải dùng nút nổi góc dưới phải (Floating Action Button), còn Android cấm dùng thanh Tab Bar',
-      'Android có cơ chế nút/cử chỉ Back mức hệ thống và hay dùng thành phần Material (như FAB, Top App Bar căn trái), trong khi iOS ưu tiên cử chỉ vuốt cạnh trái để quay lại, tiêu đề căn giữa và thành phần Cupertino (Tab Bar, Navigation Bar)',
-      'Người dùng Android và iOS có thói quen thao tác giống hệt nhau nên giao diện chỉ cần sao chép nguyên bản 100% bố cục của một hệ điều hành sang hệ điều hành kia',
+      'Android không hỗ trợ thanh điều hướng đáy (Bottom Navigation) theo chuẩn Material, còn iOS hạn chế dùng danh sách cuộn dọc trên màn hình chính',
+      'iOS khuyến nghị đặt nút nổi hành động chính (Floating Action Button) ở góc dưới phải trên mọi màn hình, còn Android hạn chế dùng thanh điều hướng đáy',
+      'Android có nút/cử chỉ Back hệ thống và thành phần Material (FAB, tiêu đề căn trái); iOS ưu tiên vuốt mép trái quay lại, tiêu đề giữa và Cupertino',
+      'Người dùng cả hai hệ điều hành đã quen giao diện giống nhau nên chỉ cần sao chép nguyên bản 100% bố cục điều hướng của một nền tảng sang nền tảng còn lại',
     ],
     correctIndex: 2,
+    hint: 'Hãy nghĩ về thói quen quay lại màn hình trước (Back) và vị trí nút hành động chính khác biệt rõ rệt nhất giữa Android và iOS.',
     explanation:
-      'Mỗi nền tảng có ngôn ngữ thiết kế và thói quen điều hướng riêng: Android tuân theo Material Design (có nút/cử chỉ Back toàn hệ thống, FAB cho hành động chính, tiêu đề thường căn trái), trong khi iOS tuân theo Apple Human Interface Guidelines (không có nút Back vật lý/hệ thống nên màn hình cần nút Back trên thanh điều hướng + cử chỉ vuốt mép trái, ưu tiên Tab Bar ở đáy, hộp thoại và bộ chọn kiểu Cupertino). Bỏ qua các quy chuẩn này dễ làm người dùng bối rối hoặc bị từ chối khi duyệt ứng dụng.',
+      'Mỗi hệ điều hành có ngôn ngữ thiết kế và thói quen điều hướng đặc thù: Android theo Material Design (có nút/cử chỉ Back mức hệ thống, dùng FAB cho hành động chính, tiêu đề Top App Bar thường căn trái, hỗ trợ Bottom Navigation), còn iOS theo Apple Human Interface Guidelines (không có nút Back hệ thống nên dựa vào nút Back trên Navigation Bar + vuốt cạnh trái, tiêu đề căn giữa, dùng Tab Bar và các thành phần Cupertino). Sao chép máy móc 100% dễ gây gượng gạo khi thao tác.',
     theory:
       'Tôn trọng quy chuẩn nền tảng — Material Design trên Android và Human Interface Guidelines (HIG) trên iOS — giúp UI Layer tối ưu khả năng học nhanh và trải nghiệm quen thuộc của người dùng.',
     examTip:
@@ -468,14 +488,15 @@ class OrderViewModel(
     private val repo: OrderRepository
 ) : ViewModel()`,
     options: [
-      'Cách 2 tự động mã hóa toàn bộ gói tin mạng HTTPS mà không cần cấu hình chứng chỉ bảo mật',
-      'Cách 2 giúp giảm dung lượng tệp APK xuống một nửa bằng cách xóa bỏ toàn bộ tầng Repository khi biên dịch',
-      'Cách 2 cho phép `OrderViewModel` gọi trực tiếp câu lệnh SQL xuống cơ sở dữ liệu mà không qua `OrderRepository`',
-      'Cách 2 giảm sự gắn kết chặt (loose coupling), giúp dễ dàng thay thế triển khai thật bằng Fake/Mock `OrderRepository` khi viết Unit Test và tái sử dụng các dependency qua DI container (như Hilt/Koin)',
+      'Tự động kích hoạt cơ chế lưu bộ nhớ đệm và mã hóa dữ liệu truyền qua mạng HTTPS mà không cần cấu hình thêm tại `RetrofitClient`',
+      'Loại bỏ nhu cầu tạo giao diện `OrderRepository` trung gian vì DI container sẽ tiêm trực tiếp `AppDb.dao` vào trong lớp giao diện',
+      'Cho phép `OrderViewModel` tự quản lý toàn bộ vòng đời khởi tạo và hủy bỏ kết nối cơ sở dữ liệu Room ngay bên trong hàm dựng',
+      'Giảm gắn kết chặt (loose coupling), dễ thay thế bằng Fake/Mock `OrderRepository` khi viết Unit Test và tái sử dụng qua DI',
     ],
     correctIndex: 3,
+    hint: 'Hãy thử hình dung cách viết một Unit Test cho `OrderViewModel` mà không cần mạng thật hay Room thật ở Cách 1 và Cách 2.',
     explanation:
-      'Ở Cách 1, `OrderViewModel` bị khóa chặt (tightly coupled) vào `OrderRepositoryImpl`, `RetrofitClient` và `AppDb`, khiến việc kiểm thử đơn vị không thể thực hiện độc lập nếu không có mạng hoặc cơ sở dữ liệu thật. Ở Cách 2, bằng cách tiêm giao diện `OrderRepository` qua constructor (Dependency Injection), `OrderViewModel` không cần biết cách khởi tạo các phụ thuộc cấp dưới; khi test ta dễ dàng truyền `FakeOrderRepository` chạy trong bộ nhớ, còn khi chạy thật Hilt/Koin sẽ cung cấp bản triển khai chuẩn.',
+      'Ở Cách 1, `OrderViewModel` gắn kết chặt (tightly coupled) vào `OrderRepositoryImpl`, `RetrofitClient` và `AppDb`, khiến việc kiểm thử đơn vị độc lập không thể thực hiện nếu không có mạng hay DB thật. Ở Cách 2, việc tiêm interface `OrderRepository` qua constructor giúp giảm coupling, dễ dàng truyền `FakeOrderRepository` khi viết Unit Test và quản lý tái sử dụng qua DI container (Hilt/Koin). DI không tự mã hóa HTTPS, không bỏ qua Repository và không bắt ViewModel tự quản lý vòng đời Room.',
     theory:
       'Dependency Injection (DI) tách rời việc sử dụng một đối tượng khỏi việc khởi tạo nó, là nền tảng để đạt Loose Coupling, tăng khả năng bảo trì và viết Unit Test nhanh chóng.',
     examTip:
@@ -489,14 +510,15 @@ class OrderViewModel(
     question:
       'Trong kiến trúc ứng dụng di động có quy mô vừa và lớn, tại sao nên tách riêng lớp mô hình dữ liệu mạng (DTO — Data Transfer Object) với Domain Model thay vì dùng chung một lớp dữ liệu duy nhất xuyên suốt từ API đến tận màn hình giao diện?',
     options: [
-      'Vì ngôn ngữ Kotlin và Swift không cho phép truyền một đối tượng dữ liệu đi qua quá hai lớp hàm liên tiếp',
-      'Để cô lập các thay đổi từ cấu trúc JSON của máy chủ backend (như đổi tên trường, lồng đối tượng, trường có thể null) nằm gọn trong Data Layer, không làm vỡ tầng Logic và UI Layer',
-      'Để buộc ứng dụng phải thực hiện thêm nhiều vòng lặp ánh xạ nhằm tiêu thụ nhiều CPU hơn khi kiểm thử hiệu năng',
-      'Vì các thư viện giao diện như Jetpack Compose và SwiftUI từ chối hiển thị dữ liệu nếu tên lớp có chứa hậu tố DTO',
+      'Đáp ứng giới hạn kỹ thuật của trình biên dịch Kotlin và Swift khi truyền đối tượng tuần tự hóa JSON qua nhiều tầng kiến trúc khác nhau',
+      'Cô lập các thay đổi cấu trúc JSON từ backend (tên trường, lồng đối tượng, giá trị null) trong Data Layer, tránh làm vỡ Logic và UI',
+      'Giảm bộ nhớ RAM sử dụng tại thời điểm chạy vì mỗi lớp DTO chỉ được phép giữ tối đa một số lượng trường cố định theo chuẩn REST',
+      'Giúp giao diện Jetpack Compose và SwiftUI tự động lưu trữ trực tiếp mô hình vào cơ sở dữ liệu SQLite mà không cần viết lớp DAO',
     ],
     correctIndex: 1,
+    hint: 'Điều gì sẽ xảy ra với hàng chục màn hình UI và UseCase nếu backend đột ngột đổi tên một trường JSON hoặc đổi kiểu dữ liệu trả về?',
     explanation:
-      'Dữ liệu từ REST API (DTO) thường phản ánh cấu trúc của backend (tên trường snake_case, nhiều trường thừa, giá trị có thể null hoặc chuỗi ngày ISO chưa chuẩn hóa) và có thể thay đổi theo phiên bản API. Khi ánh xạ DTO sang Domain Model sạch ngay tại Data Layer, mọi thay đổi từ backend chỉ cần cập nhật duy nhất ở hàm mapper mà không làm lan truyền lỗi biên dịch hay lỗi runtime sang Logic Layer và hàng chục màn hình UI.',
+      'Dữ liệu từ REST API (DTO) gắn chặt với hợp đồng backend (tên trường snake_case, trường thừa, giá trị có thể null) và dễ biến động theo phiên bản API. Khi ánh xạ DTO sang Domain Model sạch ngay tại Data Layer, mọi thay đổi từ backend được cô lập hoàn toàn trong hàm mapper mà không làm lan truyền lỗi lên tầng Logic và hàng chục màn hình UI. Kotlin/Swift không giới hạn truyền đối tượng qua tầng, chuẩn REST không giới hạn số trường DTO, và Compose/SwiftUI không tự ghi xuống SQLite.',
     theory:
       'Tách DTO (gắn với hợp đồng mạng/DB) khỏi Domain Model (gắn với nghiệp vụ chuẩn) giúp tạo lớp đệm chống chịu thay đổi (Anti-Corruption Layer) giữa hệ thống ngoài và lõi ứng dụng.',
     examTip:
@@ -510,14 +532,15 @@ class OrderViewModel(
     question:
       'Theo hướng dẫn kiến trúc chính thức của Android (Guide to App Architecture), tầng Domain (chứa các lớp UseCase) được xếp vào loại "tùy chọn" (optional). Khi nào nhóm phát triển nên thêm tầng Domain và khi nào có thể bỏ qua để tránh Over-engineering?',
     options: [
-      'Nên thêm tầng Domain khi ứng dụng có logic nghiệp vụ phức tạp hoặc cần tái sử dụng giữa nhiều ViewModel; có thể để ViewModel gọi thẳng Repository với các tính năng CRUD đơn giản để tránh tạo quá nhiều lớp bọc thừa thãi',
-      'Bắt buộc tạo ít nhất 5 lớp UseCase cho mọi nút bấm dù ứng dụng chỉ có một màn hình hiển thị văn bản tĩnh',
-      'Chỉ được phép thêm tầng Domain nếu ứng dụng viết bằng Flutter, còn ứng dụng Native Android và iOS bị cấm sử dụng UseCase',
-      'Luôn bỏ qua tầng Domain trong mọi dự án ngân hàng và thương mại điện tử lớn để tập trung toàn bộ quy tắc tính toán vào trong tệp giao diện',
+      'Thêm tầng Domain khi có nghiệp vụ phức tạp hoặc cần tái sử dụng giữa nhiều ViewModel; bỏ qua ở tính năng CRUD đơn giản để tránh thừa lớp bọc',
+      'Bắt buộc tạo ít nhất một lớp UseCase riêng biệt cho mọi thao tác đọc/ghi dù ứng dụng chỉ có một màn hình hiển thị danh sách tĩnh',
+      'Chỉ nên bổ sung tầng Domain cho các ứng dụng đa nền tảng như Flutter hoặc KMP, còn ứng dụng Native nên gộp toàn bộ nghiệp vụ vào Activity',
+      'Luôn bỏ qua tầng Domain trong các dự án lớn nhằm giảm số lượng tệp tin và để các ViewModel chia sẻ trực tiếp hàm nghiệp vụ của nhau',
     ],
     correctIndex: 0,
+    hint: 'Kiến trúc thực dụng luôn cân bằng giữa hai thái cực: tránh boilerplate thừa cho màn hình đơn giản nhưng vẫn tách sạch nghiệp vụ phức tạp.',
     explanation:
-      'Kiến trúc tốt phải phục vụ quy mô bài toán thực tế chứ không phải áp dụng máy móc. Trong hướng dẫn của Google, UI Layer và Data Layer là hai tầng nền tảng bắt buộc, còn Domain Layer (UseCase) là tùy chọn: nó tỏa sáng khi cần đóng gói nghiệp vụ phức tạp, phối hợp dữ liệu từ nhiều Repository hoặc dùng lại ở nhiều ViewModel. Ngược lại, với ứng dụng nhỏ chỉ đọc/ghi đơn giản, tạo hàng loạt UseCase chỉ chuyển tiếp 1 dòng sang Repository sẽ gây mã nguồn rườm rà (boilerplate/over-engineering).',
+      'Trong hướng dẫn chính thức của Google, UI Layer và Data Layer là hai tầng nền tảng, còn Domain Layer (UseCase) là tùy chọn: nên thêm khi cần đóng gói quy tắc nghiệp vụ phức tạp, phối hợp dữ liệu từ nhiều Repository hoặc tái sử dụng giữa nhiều ViewModel. Với các tính năng CRUD đơn giản, cho ViewModel gọi thẳng Repository giúp tránh tạo hàng loạt UseCase chuyển tiếp 1 dòng gây rườm rà (Over-engineering). Hai thái cực ép tạo mọi nơi hoặc bỏ hẳn ở dự án lớn đều không hợp lý.',
     theory:
       'Kiến trúc thực dụng (Pragmatic Architecture): UI Layer và Data Layer là cốt lõi; bổ sung Domain Layer (UseCase) khi độ phức tạp nghiệp vụ hoặc nhu cầu tái sử dụng vượt ngưỡng đơn giản.',
     examTip:
@@ -540,14 +563,15 @@ fun onQueryChanged(newQuery: String) {
     _uiState.update { it.copy(query = newQuery, isLoading = true) }
 }`,
     options: [
-      'Vì toán tử `.copy()` trong Kotlin tự động gửi dữ liệu trạng thái mới lên máy chủ cloud để đồng bộ đa thiết bị',
-      'Vì ngôn ngữ Kotlin không hỗ trợ khai báo từ khóa `var` bên trong bất kỳ lớp `data class` nào',
-      'Vì đối tượng trạng thái bất biến đảm bảo an toàn đa luồng (thread-safe), giúp `StateFlow` và cơ chế Recomposition phát hiện chính xác sự thay đổi qua so sánh giá trị (`equals`) thay vì bỏ sót cập nhật khi cùng tham chiếu đối tượng bị biến đổi ngầm',
-      'Vì việc tạo bản sao mới bằng `.copy()` sẽ xóa sạch toàn bộ dữ liệu cũ trong cơ sở dữ liệu cục bộ Room',
+      'Hỗ trợ trình biên dịch Kotlin tự động đồng bộ trạng thái `SearchUiState` xuống `SavedStateHandle` và cơ sở dữ liệu cục bộ mỗi khi `.copy()` chạy',
+      'Bắt buộc theo cú pháp ngôn ngữ vì `data class` trong Kotlin không cho phép khai báo thuộc tính `var` hay danh sách có thể thay đổi',
+      'Đảm bảo an toàn đa luồng, giúp `StateFlow` và Recomposition phát hiện đúng thay đổi qua `equals` thay vì bỏ sót khi sửa ngầm',
+      'Giúp giảm hoàn toàn chi phí cấp phát bộ nhớ trên Heap vì `.copy()` tái sử dụng lại đúng vùng nhớ của đối tượng cũ',
     ],
     correctIndex: 2,
+    hint: 'Nghĩ xem `StateFlow` dựa vào cơ chế so sánh nào (`equals`) để quyết định có phát trạng thái mới hay bỏ qua nếu bạn sửa trực tiếp trên cùng một instance.',
     explanation:
-      '`StateFlow` áp dụng cơ chế chống phát trùng (conflation dựa trên `equals`): nếu bạn giữ nguyên cùng một instance đối tượng rồi sửa trực tiếp trường `var` bên trong và gán lại, `oldState == newState` có thể trả về `true` (vì cùng trỏ một vùng nhớ đã bị thay đổi) khiến UI không hề vẽ lại! Ngoài ra, dữ liệu bất biến (immutable `val` + `List` chỉ đọc + `.copy()`) loại bỏ lỗi tranh chấp dữ liệu giữa các luồng (race condition) khi UI đang đọc và coroutine đang cập nhật, đồng thời hỗ trợ tối ưu bỏ qua Recomposition trong Compose.',
+      '`StateFlow` áp dụng cơ chế chống phát trùng dựa trên `equals`: nếu giữ nguyên cùng một instance rồi sửa trực tiếp thuộc tính `var` và gán lại, `oldState == newState` sẽ trả về `true` (cùng tham chiếu đã bị biến đổi) khiến UI không vẽ lại. Ngoài ra, đối tượng bất biến (`val` + `.copy()`) tạo bản sao mới (không dùng chung vùng nhớ cũ) giúp tránh race condition đa luồng và tối ưu Recomposition. Kotlin vẫn cho phép `var` trong `data class`, và `.copy()` không tự lưu xuống `SavedStateHandle`.',
     theory:
       'Immutability (tính bất biến) của UI State là điều kiện then chốt trong UDF: mỗi thay đổi tạo ra một snapshot mới, đảm bảo an toàn đa luồng và kích hoạt cập nhật giao diện nhất quán.',
     examTip:
@@ -574,14 +598,15 @@ class AuthRepositoryImpl(private val api: AuthApi) : AuthRepository {
     override suspend fun login(email: String, password: String): Result<User> { ... }
 }`,
     options: [
-      'Cho tầng Domain import trực tiếp lớp `AuthApi` của Retrofit để bỏ qua bước khai báo interface',
-      'Áp dụng nguyên lý Đảo ngược phụ thuộc (Dependency Inversion Principle — DIP): đặt interface `AuthRepository` ở Domain Layer, còn Data Layer chứa lớp triển khai `AuthRepositoryImpl` phụ thuộc vào interface đó',
-      'Sử dụng biến toàn cục tĩnh (Global Static Singleton) để tầng Data gọi ngược trực tiếp vào hàm `invoke` của `LoginUseCase`',
-      'Gộp chung toàn bộ lớp `AuthApi`, `AuthRepositoryImpl` và `LoginUseCase` vào cùng một tệp Activity ở tầng UI',
+      'Cho phép tầng Domain import trực tiếp lớp `AuthApi` của Retrofit ở mức nội bộ để rút ngắn số lớp trung gian khi gọi mạng',
+      'Dependency Inversion Principle (DIP): đặt interface `AuthRepository` ở Domain để `AuthRepositoryImpl` ở Data cài đặt',
+      'Áp dụng mẫu Singleton toàn cục trên lớp `AuthRepositoryImpl` để tầng Domain gọi trực tiếp mà không cần khai báo tham số ở hàm dựng',
+      'Di chuyển toàn bộ `LoginUseCase` sang cùng package với `AuthRepositoryImpl` ở Data Layer nhằm tránh phụ thuộc chéo giữa hai module',
     ],
     correctIndex: 1,
+    hint: 'Quan sát vị trí khai báo của `interface AuthRepository` và lớp `AuthRepositoryImpl : AuthRepository` — đây là nguyên lý chữ D trong SOLID.',
     explanation:
-      'Theo nguyên lý Dependency Inversion Principle (chữ D trong SOLID), mô-đun cấp cao (`LoginUseCase` ở Domain) không phụ thuộc vào mô-đun cấp thấp (`AuthRepositoryImpl`/Retrofit ở Data) mà cả hai cùng phụ thuộc vào một trừu tượng (`interface AuthRepository`) được đặt ngay tại Domain Layer. Nhờ đó, chiều phụ thuộc mã nguồn đi từ Data Layer vào Domain Layer (tuân thủ tuyệt đối Dependency Rule), còn lúc chạy thực tế DI container sẽ gắn `AuthRepositoryImpl` vào cho `LoginUseCase`.',
+      'Theo nguyên lý Dependency Inversion Principle (DIP — chữ D trong SOLID), mô-đun cấp cao (`LoginUseCase` ở Domain) không phụ thuộc trực tiếp vào chi tiết cấp thấp (`AuthRepositoryImpl`/Retrofit ở Data) mà cả hai cùng phụ thuộc vào trừu tượng (`interface AuthRepository`) đặt tại Domain Layer. Nhờ đó, mũi tên phụ thuộc mã nguồn đi từ Data vào Domain (đúng Dependency Rule), còn lúc chạy DI container sẽ cung cấp `AuthRepositoryImpl`. Import trực tiếp `AuthApi`, dùng Singleton hay dời UseCase sang Data đều phá vỡ tách biệt tầng.',
     theory:
       'Dependency Inversion Principle (DIP) cho phép Logic Layer định nghĩa hợp đồng (Repository interface) và để Data Layer cài đặt chi tiết, đảo ngược chiều phụ thuộc nhằm giữ tầng lõi sạch hoàn toàn khỏi thư viện ngoài.',
     examTip:
@@ -595,14 +620,15 @@ class AuthRepositoryImpl(private val api: AuthApi) : AuthRepository {
     question:
       'Một nhóm xây dựng ứng dụng ví điện tử bằng Flutter (hoặc React Native) nhưng đối tác ngân hàng chỉ cung cấp bộ SDK đọc thẻ chip NFC căn cước công dân viết riêng bằng Kotlin (Android) và Swift (iOS). Giải pháp kiến trúc chuẩn để tích hợp SDK này vào ứng dụng Cross-platform là gì?',
     options: [
-      'Bắt buộc phải xóa bỏ toàn bộ ứng dụng Cross-platform hiện tại và viết lại từ đầu hai ứng dụng Native hoàn chỉnh',
-      'Dịch ngược tệp nhị phân SDK của đối tác sang mã JavaScript hoặc Dart thủ công để chạy trực tiếp trong ứng dụng',
-      'Yêu cầu người dùng cài thêm một ứng dụng thứ hai chỉ để đọc thẻ rồi tự sao chép mã số thủ công dán ngược lại',
-      'Sử dụng cơ chế cầu nối nền tảng bản địa — Platform Channels (trong Flutter) hoặc Native Modules / TurboModules (trong React Native) — để gọi hàm SDK Kotlin/Swift bất đồng bộ và trả kết quả về tầng Dart/JS',
+      'Từ bỏ codebase Cross-platform hiện tại và viết lại toàn bộ ứng dụng thành hai dự án Native riêng lẻ vì Cross-platform không gọi được SDK bản địa',
+      'Biên dịch chéo tệp thư viện nhị phân Kotlin/Swift sang WebAssembly để chạy trực tiếp bên trong máy ảo Dart hoặc JavaScript mà không cần cầu nối',
+      'Triển khai dịch vụ đọc thẻ NFC trên máy chủ backend từ xa rồi gửi hình ảnh chụp thẻ từ ứng dụng lên xử lý thay vì giao tiếp phần cứng',
+      'Dùng cầu nối nền tảng bản địa — Platform Channels (Flutter) hoặc Native Modules / TurboModules (React Native) — để gọi SDK bất đồng bộ',
     ],
     correctIndex: 3,
+    hint: 'Cả Flutter và React Native đều thiết kế sẵn một cơ chế giao tiếp hai chiều xuống tầng Kotlin/Swift cho phần cứng hoặc SDK độc quyền.',
     explanation:
-      'Các framework Cross-platform hiện đại đều cung cấp cơ chế mở rộng xuống tầng Native khi cần tích hợp SDK độc quyền hoặc phần cứng đặc thù: Flutter dùng Platform Channels (`MethodChannel`/`EventChannel`) để truyền thông điệp bất đồng bộ giữa Dart và Kotlin/Swift; React Native dùng Native Modules / TurboModules (qua JSI). Cách này cho phép tận dụng sức mạnh SDK bản địa mà vẫn giữ nguyên codebase chia sẻ cho phần lớn ứng dụng.',
+      'Các framework Cross-platform hiện đại đều hỗ trợ mở rộng xuống mã bản địa khi cần dùng SDK độc quyền hoặc phần cứng đặc thù: Flutter cung cấp Platform Channels (`MethodChannel`/`EventChannel`) để truyền thông điệp bất đồng bộ giữa Dart và Kotlin/Swift; React Native cung cấp Native Modules / TurboModules (qua JSI). Nhờ đó nhóm vẫn giữ nguyên codebase chia sẻ mà không phải viết lại toàn bộ app sang Native; biên dịch SDK phần cứng sang WebAssembly hay đọc chip NFC bằng ảnh chụp trên backend đều không khả thi.',
     theory:
       'Cross-platform không đồng nghĩa với việc bị tách rời khỏi Native: Platform Channels (Flutter) và Native Modules/TurboModules (React Native) là cầu nối kiến trúc chuẩn để tích hợp SDK/phần cứng bản địa.',
     examTip:
@@ -616,14 +642,15 @@ class AuthRepositoryImpl(private val api: AuthApi) : AuthRepository {
     question:
       'Trong kiến trúc Android MVVM + UDF, một lập trình viên lưu thông báo lỗi một lần (ví dụ: hiển thị Snackbar "Thanh toán thất bại") vào một trường `errorMessage: String?` trong `StateFlow<UiState>`, nhưng quên đặt lại về `null` sau khi UI đã hiển thị xong. Lỗi hành vi nào sẽ xảy ra và cách khắc phục chuẩn theo khuyến nghị kiến trúc Google là gì?',
     options: [
-      'Khi người dùng xoay màn hình (Configuration Change), UI tái đăng ký thu thập `StateFlow` và hiển thị lặp lại Snackbar lỗi cũ; cần cung cấp hàm callback như `onErrorMessageShown()` trên ViewModel để UI báo đã tiêu thụ và xóa trạng thái lỗi về `null`',
-      'Thông báo lỗi sẽ tự động biến mất ngay lập tức trước khi người dùng kịp nhìn thấy vì `StateFlow` không giữ lại giá trị gần nhất',
-      'Ứng dụng sẽ gặp lỗi biên dịch ngay khi nhấn nút thanh toán vì `StateFlow` không hỗ trợ kiểu dữ liệu `String?`',
-      'Cần chuyển toàn bộ logic hiển thị Snackbar vào trong tầng Repository để tránh phụ thuộc vào vòng đời màn hình',
+      'Khi xoay màn hình, UI tái thu thập `StateFlow` và hiện lặp lại Snackbar cũ; cần gọi callback như `onErrorMessageShown()` để ViewModel đặt lại `null`',
+      'Thông báo lỗi sẽ bị bỏ lỡ ngay trước khi màn hình kịp vẽ vì `StateFlow` không lưu giữ lại giá trị phát gần nhất cho collector mới',
+      'Nên chuyển việc gọi hiển thị Snackbar vào trực tiếp trong tầng Repository hoặc UseCase để tách hoàn toàn khỏi vòng đời cấu hình màn hình',
+      'Ứng dụng bị lỗi tràn bộ nhớ do `StateFlow` tích lũy toàn bộ lịch sử mọi chuỗi lỗi trước đó mà không tự ghi đè giá trị cũ',
     ],
     correctIndex: 0,
+    hint: 'Hãy nhớ thuộc tính cốt lõi của `StateFlow` (replay = 1): điều gì xảy ra khi màn hình bị tái tạo và đăng ký collect lại giá trị hiện tại?',
     explanation:
-      'Bản chất của `StateFlow` là luôn lưu giữ và phát lại giá trị trạng thái mới nhất (replay = 1) cho mọi collector mới đăng ký. Vì vậy, khi màn hình bị tái tạo (như xoay thiết bị) mà `errorMessage` vẫn khác `null`, Snackbar sẽ hiện lại một cách sai lệch. Hướng giải quyết chuẩn theo Google Android Architecture Guide là xem sự kiện UI một lần như một phần của trạng thái (`errorMessage: String?` hoặc `userMessage: UserMessage?`) và ngay khi UI hiển thị xong sẽ gửi sự kiện ngược lên ViewModel (`onErrorMessageShown()`) để đặt lại về `null`, giữ trọn tính nhất quán của UDF.',
+      'Bản chất của `StateFlow` là luôn lưu giữ duy nhất giá trị mới nhất (replay = 1, tự ghi đè giá trị cũ nên không tràn lịch sử) và phát lại ngay cho mọi collector mới đăng ký. Vì vậy khi xoay màn hình (Configuration Change) mà `errorMessage` chưa reset, UI sẽ hiển thị lặp lại Snackbar lỗi cũ. Theo khuyến nghị Google Android Architecture Guide, UI sau khi hiển thị xong phải gửi sự kiện xác nhận tiêu thụ (`onErrorMessageShown()`) lên ViewModel để đặt `errorMessage` về `null`; tuyệt đối không đưa logic UI như Snackbar vào Repository.',
     theory:
       'Trong UDF với `StateFlow`, sự kiện hiển thị một lần (One-time UI Event như Snackbar/Navigation) cần được mô hình hóa trong UI State đi kèm cơ chế xác nhận tiêu thụ (consume callback) để không bị lặp lại sau Configuration Change.',
     examTip:
@@ -648,14 +675,15 @@ class ProductDetailViewModel(private val api: CartApiService) : ViewModel() {
     fun addToCart(id: String) { /* gọi api rồi tự tăng cartCount.value++ */ }
 }`,
     options: [
-      'Ứng dụng không thể cài đặt được trên các thiết bị iOS vì hai ViewModel dùng chung tên hàm `addToCart`',
-      'Mất tính Single Source of Truth: số lượng giỏ hàng giữa các màn hình bị lệch nhau khi quay lại, nhân bản logic gọi API/xử lý lỗi ở nhiều nơi và khó bổ sung bộ nhớ đệm hoặc chế độ offline tập trung',
-      'Tốc độ khung hình của màn hình sẽ giảm xuống còn 0 FPS ngay khi người dùng mở ứng dụng lần đầu',
-      'Hệ điều hành sẽ tự động chặn mọi yêu cầu mạng từ `ProductDetailViewModel` vì vi phạm giới hạn số lượng ViewModel',
+      'Xung đột biên dịch trên cả Android và iOS vì hai lớp ViewModel trong cùng một module không được phép khai báo trùng tên hàm `addToCart`',
+      'Mất tính Single Source of Truth: số lượng giỏ hàng giữa các màn hình bị lệch nhau, lặp lại logic gọi API và khó quản lý cache tập trung',
+      'Gây rò rỉ bộ nhớ ngay lập tức do hai đối tượng `MutableStateFlow` cùng giữ tham chiếu đến cùng một thực thể `CartApiService` chia sẻ',
+      'Hệ điều hành tự động giới hạn và hủy các yêu cầu HTTP đồng thời xuất phát từ hai ViewModel khác nhau gọi vào cùng một dịch vụ API',
     ],
     correctIndex: 1,
+    hint: 'Hãy thử mô phỏng tình huống người dùng thêm 1 món ở màn hình Chi tiết rồi bấm quay lại màn hình Danh sách: giá trị `cartCount` ở hai nơi sẽ ra sao?',
     explanation:
-      'Khi hai ViewModel tự duy trì hai bản sao trạng thái `cartCount` độc lập và gọi thẳng `CartApiService`, việc thêm hàng ở màn hình Chi tiết sẽ không tự cập nhật số lượng trên màn hình Danh sách (mất đồng bộ dữ liệu — vi phạm Single Source of Truth). Đồng thời, logic gọi API, ánh xạ lỗi và cập nhật cache bị lặp lại ở nhiều ViewModel. Cách thiết kế đúng là gom về một `CartRepository` dùng chung (scoped singleton) làm nguồn chân lý duy nhất phát `Flow<Cart>` cho mọi ViewModel cùng quan sát.',
+      'Khi hai ViewModel giữ hai bản sao `cartCount` độc lập và gọi thẳng `CartApiService`, việc thêm hàng ở màn hình Chi tiết sẽ không tự đồng bộ số lượng trên màn hình Danh sách (vi phạm Single Source of Truth), đồng thời nhân bản logic gọi API/xử lý lỗi và khó triển khai cache tập trung. Cách chuẩn là đưa về một `CartRepository` dùng chung phát `Flow<Cart>` cho mọi ViewModel quan sát. Hai lớp khác nhau hoàn toàn được phép đặt trùng tên hàm, chia sẻ `CartApiService` không gây rò rỉ bộ nhớ và hệ điều hành không chặn lời gọi HTTP từ hai ViewModel.',
     theory:
       'Trạng thái dữ liệu dùng chung giữa nhiều màn hình phải được quản lý tập trung tại Repository trong Data Layer (SSOT), thay vì phân mảnh và sao chép trong từng ViewModel riêng lẻ.',
     examTip:
@@ -669,14 +697,15 @@ class ProductDetailViewModel(private val api: CartApiService) : ViewModel() {
     question:
       'Khi một ứng dụng di động lớn (Super App hoặc ứng dụng ngân hàng) có 4 đội phát triển tính năng song song (Thanh toán, Tài khoản, Khuyến mãi, Hỗ trợ), chiến lược tổ chức mã nguồn "Modularization by Feature" (chia nhiều module độc lập theo tính năng như `:feature:payment`, `:feature:account`, `:core:network`) mang lại ưu thế vượt trội nào so với đặt toàn bộ mã nguồn trong một module nguyên khối (monolithic)?',
     options: [
-      'Cho phép loại bỏ hoàn toàn hệ thống quản lý phiên bản Git vì các nhóm không còn cần ghép mã nguồn lại với nhau',
-      'Biến mọi tính năng thành các ứng dụng riêng lẻ bắt buộc người dùng phải tải 4 ứng dụng khác nhau trên kho ứng dụng',
-      'Loại bỏ nhu cầu thiết kế kiến trúc phân lớp UI – Logic – Data bên trong từng tính năng',
-      'Tăng tốc độ biên dịch tăng dần (incremental/parallel build), cô lập rõ ranh giới sở hữu và tầm nhìn mã nguồn giữa các đội, giảm xung đột merge và tái sử dụng sạch các module lõi (`:core`)',
+      'Cho phép mỗi đội tính năng phát hành bản cập nhật độc lập lên Google Play và App Store dưới dạng các ứng dụng riêng lẻ mà không cần ghép nối',
+      'Loại bỏ hoàn toàn nhu cầu phân tách kiến trúc UI – Logic – Data bên trong từng tính năng vì mỗi module đã đóng vai trò là một tầng riêng',
+      'Giảm ngay kích thước tệp cài đặt xuống mức tối thiểu nhờ loại bỏ toàn bộ mã khởi tạo Dependency Injection giữa các thành phần dùng chung',
+      'Tăng tốc biên dịch tăng dần/song song, cô lập ranh giới sở hữu giữa các đội, giảm xung đột merge và tái sử dụng `:core`',
     ],
     correctIndex: 3,
+    hint: 'Hãy nghĩ đến các vấn đề lớn nhất khi 4 đội cùng code trong một module khổng lồ: thời gian build, phụ thuộc chéo và xung đột mã nguồn.',
     explanation:
-      'Khi dự án di động phình to, một module nguyên khối khiến mỗi lần sửa nhỏ phải biên dịch lại rất nhiều tệp, các lớp dễ vô tình phụ thuộc chéo nhau (spaghetti code) và các nhóm hay xung đột khi merge. Modularization by Feature (kết hợp các module `:core` dùng chung) giúp trình build (Gradle/Xcode SPM) tận dụng cache biên dịch song song, thực thi ranh giới đóng gói nghiêm ngặt (module `:feature:payment` không thể truy cập trực tiếp mã `internal` của `:feature:account`) và phân rõ quyền sở hữu giữa các team.',
+      'Khi dự án di động mở rộng với nhiều đội, một module nguyên khối khiến mỗi thay đổi nhỏ phải biên dịch lại diện rộng, dễ sinh phụ thuộc chéo và xung đột merge. Modularization by Feature kết hợp module `:core` giúp Gradle/Xcode SPM tận dụng build cache tăng dần và biên dịch song song, khóa chặt tầm nhìn (`internal`) theo ranh giới tính năng và phân rõ quyền sở hữu giữa các đội. Các module vẫn ghép vào chung một ứng dụng khi phát hành, vẫn cần phân lớp nội bộ và vẫn sử dụng Dependency Injection để liên kết.',
     theory:
       'Modularization by Feature kết hợp với các module Core dùng chung là kiến trúc mở rộng chuẩn cho ứng dụng di động quy mô lớn, giúp tối ưu thời gian build, độ đóng gói và khả năng làm việc song song.',
     examTip:
@@ -690,14 +719,15 @@ class ProductDetailViewModel(private val api: CartApiService) : ViewModel() {
     question:
       'Trong một ứng dụng ngân hàng di động áp dụng đầy đủ Clean Architecture kết hợp MVVM + UDF, khi người dùng nhấn nút "Xác nhận chuyển khoản", chuỗi luồng xử lý và dòng dữ liệu chuẩn xác nhất đi qua các tầng theo thứ tự nào?',
     options: [
-      'UI Layer gọi trực tiếp SQLite lưu giao dịch -> Database gọi HTTP API lên máy chủ -> API tự vẽ lại màn hình biên lai trên Activity',
-      'Data Layer phát sự kiện nhấn nút lên Logic Layer -> Logic Layer sửa trực tiếp văn bản trên `TextView` -> UI Layer gọi `Repository` để kiểm tra số dư',
-      'UI Layer gửi sự kiện `onConfirmTransfer` lên ViewModel -> ViewModel gọi `TransferMoneyUseCase` (Logic Layer) kiểm tra quy tắc nghiệp vụ -> UseCase gọi `TransactionRepository` (Data Layer) thực thi API & cập nhật Local DB -> Kết quả trả về để ViewModel cập nhật `UiState` chảy xuống UI Layer hiển thị',
-      'ViewModel truy cập trực tiếp tệp bố cục giao diện để lấy số tiền -> gửi trực tiếp gói tin TCP thô ra mạng -> bỏ qua Repository để giảm số lớp gọi hàm',
+      'UI ghi trực tiếp giao dịch vào SQLite -> Local DB gọi `TransactionRepository` đẩy lên máy chủ -> API phản hồi trực tiếp để vẽ lại màn hình biên lai',
+      'ViewModel đọc trực tiếp giá trị từ `EditText` -> gọi thẳng `Retrofit` gửi yêu cầu mạng -> `TransactionRepository` cập nhật lại giao diện biên lai',
+      'UI gửi `onConfirmTransfer` lên ViewModel -> gọi `TransferMoneyUseCase` (Logic) -> gọi `TransactionRepository` (Data) -> cập nhật `UiState` chảy xuống UI',
+      'UI gọi trực tiếp `TransferMoneyUseCase` -> UseCase tự lưu trạng thái hiển thị -> `TransactionRepository` phát sự kiện ngược về ViewModel để gọi API',
     ],
     correctIndex: 2,
+    hint: 'Lần theo trục xương sống phân tầng từ thao tác chạm nút ở UI đi xuống tầng dữ liệu rồi quay ngược lên dưới dạng trạng thái hiển thị.',
     explanation:
-      'Luồng chuẩn trong Clean Architecture + MVVM + UDF tuân thủ chặt chẽ sự phân tách trách nhiệm và hướng chảy một chiều: (1) UI Layer phát sự kiện tương tác lên ViewModel; (2) ViewModel điều phối bằng cách gọi UseCase ở Logic Layer để kiểm tra quy tắc nghiệp vụ (hạn mức, định dạng, tính hợp lệ); (3) UseCase ủy quyền thao tác dữ liệu qua interface Repository ở Data Layer để gọi Remote API và cập nhật Local DB; (4) Kết quả thành công/lỗi quay về giúp ViewModel cập nhật `UiState` bất biến chảy xuống UI Layer hiển thị biên lai hoặc thông báo lỗi.',
+      'Luồng chuẩn trong Clean Architecture + MVVM + UDF tuân thủ chặt chẽ sự phân tách trách nhiệm và hướng chảy một chiều: (1) UI Layer gửi sự kiện `onConfirmTransfer` lên ViewModel; (2) ViewModel gọi `TransferMoneyUseCase` ở Logic Layer để kiểm tra quy tắc nghiệp vụ; (3) UseCase ủy quyền qua `TransactionRepository` ở Data Layer để gọi API và cập nhật Local DB; (4) kết quả quay lại để ViewModel cập nhật `UiState` bất biến chảy xuống UI render. Các chuỗi còn lại đều vi phạm phân tầng (UI ghi SQLite, ViewModel đọc `EditText`, Repository vẽ giao diện hay UseCase giữ UI state).',
     theory:
       'Chu trình khép kín chuẩn của kiến trúc phân tầng hiện đại: UI (Event) -> ViewModel -> UseCase (Logic Layer) -> Repository & Data Sources (Data Layer) -> ViewModel (cập nhật UiState) -> UI (Render).',
     examTip:

@@ -9,14 +9,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Sự khác biệt cơ bản nhất giữa Debug Build và Release Build trong quy trình phát triển ứng dụng di động là gì?',
     options: [
-      'Debug Build chỉ chạy được trên thiết bị iOS còn Release Build chỉ dùng để biên dịch ứng dụng Android.',
-      'Debug Build bật cờ gỡ lỗi (debuggable), giữ đầy đủ ký hiệu/log và ký bằng debug key tự sinh để phát triển nhanh; còn Release Build tắt gỡ lỗi, bật tối ưu/làm rối mã nguồn (R8) và ký bằng khóa phát hành để đưa tới người dùng.',
-      'Debug Build tự động tải lên Google Play Production còn Release Build chỉ dùng để chạy Unit Test trên máy phát triển.',
-      'Release Build luôn có dung lượng lớn hơn gấp đôi Debug Build vì phải nhúng thêm công cụ Profiler và toàn bộ mã nguồn gốc.',
+      'Debug Build tự động bật R8 rút gọn mã để chạy nhanh trên Emulator, còn Release Build giữ nguyên tên lớp gốc để dễ theo dõi Crashlytics.',
+      'Debug Build bật gỡ lỗi, giữ đầy đủ ký hiệu và ký bằng debug key tự sinh; còn Release Build tắt gỡ lỗi, tối ưu mã bằng R8 và ký khóa phát hành.',
+      'Debug Build chỉ đóng gói thư viện ABI x86 cho máy ảo nên không cài được máy thật, còn Release Build đóng gói đủ mọi ABI nhưng không cần ký số.',
+      'Debug Build và Release Build dùng chung một bộ cấu hình biên dịch, chỉ khác nhau ở biến môi trường trỏ tới máy chủ staging hay production.',
     ],
     correctIndex: 1,
+    hint: 'So sánh mục tiêu của hai biến thể bản dựng: một bên ưu tiên tốc độ phát triển và gỡ lỗi, bên còn lại ưu tiên bảo mật, tối ưu và phát hành.',
     explanation:
-      'Debug Build tối ưu cho tốc độ biên dịch và khả năng gỡ lỗi (gắn debugger, xem log chi tiết, dùng debug keystore mặc định), do đó tuyệt đối không được phát hành ra thị trường. Ngược lại, Release Build tắt `debuggable`, loại bỏ mã/tài nguyên thừa, làm rối tên lớp/hàm bằng R8 và ký bằng Release Keystore hợp lệ.',
+      'Debug Build bật `isDebuggable = true`, giữ nguyên ký hiệu/log và ký tự động bằng debug keystore để tăng tốc vòng lặp phát triển. Ngược lại, Release Build tắt gỡ lỗi, bật tối ưu/làm rối mã nguồn (R8) và ký bằng khóa phát hành hợp lệ. Release Build vẫn đọc được Crashlytics nhờ tệp mapping chứ không tắt R8, và Debug Build hoàn toàn cài được trên thiết bị thật qua USB.',
     theory:
       'Build Variants tách biệt rõ mục tiêu kỹ thuật: Debug Build ưu tiên vòng lặp phát triển và chẩn đoán lỗi, còn Release Build ưu tiên hiệu năng, dung lượng nhỏ và bảo mật trên thiết bị người dùng cuối.',
     examTip:
@@ -30,14 +31,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Định dạng APK (Android Package) có đặc điểm và hạn chế chính nào khi phân phối một ứng dụng đa ngôn ngữ và hỗ trợ nhiều kiến trúc CPU (ARM64, ARMv7, x86)?',
     options: [
-      'APK không thể cài đặt trực tiếp lên thiết bị Android vật lý nếu chưa chuyển đổi sang định dạng IPA.',
-      'APK chỉ chứa mã nguồn Kotlin chưa biên dịch nên điện thoại người dùng phải tự biên dịch lại mỗi lần mở ứng dụng.',
-      'APK tự động xóa toàn bộ ảnh độ phân giải cao khỏi máy chủ Google Play ngay sau khi tải lên.',
-      'APK có thể cài trực tiếp lên thiết bị Android, nhưng một tệp Universal APK phải đóng gói toàn bộ tài nguyên và thư viện ABI cho mọi cấu hình nên làm tăng dung lượng tải xuống.',
+      'APK không thể ký bằng khóa phát hành chuẩn của Google Play mà chỉ được phép dùng cho kênh kiểm thử nội bộ bằng debug keystore.',
+      'APK chỉ đóng gói được một kiến trúc CPU duy nhất cho mỗi tệp nên buộc thiết bị Android phải dịch lại mã native lúc cài đặt lần đầu.',
+      'APK không hỗ trợ cơ chế nén tài nguyên hoặc làm rối mã bằng R8 nên dung lượng thực tế luôn giữ nguyên kích thước của mã nguồn gốc.',
+      'APK cài trực tiếp được lên Android, nhưng Universal APK phải gộp đủ mọi ABI và tài nguyên nên làm tăng dung lượng tải.',
     ],
     correctIndex: 3,
+    hint: 'Một tệp Universal APK duy nhất muốn chạy được trên mọi máy Android sẽ phải mang theo toàn bộ thư viện CPU và ngôn ngữ nào?',
     explanation:
-      'APK là tệp đóng gói cài đặt chuẩn mà hệ điều hành Android có thể cài trực tiếp (sideload hoặc phân phối ngoài store). Tuy nhiên, một tệp Universal/Fat APK gộp tất cả các thư viện native (arm64-v8a, armeabi-v7a, x86_64), mọi mật độ màn hình và mọi gói ngôn ngữ, khiến người dùng phải tải cả những thành phần thiết bị của họ không bao giờ dùng.',
+      'APK là tệp đóng gói chuẩn có thể cài trực tiếp lên thiết bị Android (sideload hoặc phát hành ngoài store). Hạn chế lớn nhất của Universal/Fat APK là phải chứa trọn bộ thư viện native cho mọi ABI (arm64-v8a, armeabi-v7a, x86_64), mọi mật độ màn hình và mọi gói ngôn ngữ, khiến người dùng tải thừa nhiều thành phần không dùng tới. APK vẫn hỗ trợ đầy đủ ký số release và tối ưu R8.',
     theory:
       'APK (Android Package) là gói thực thi cài trực tiếp trên Android, thuận tiện cho kiểm thử nội bộ hoặc sideload nhưng kém tối ưu dung lượng so với phân phối tách mảnh (Split APKs/AAB).',
     examTip:
@@ -51,14 +53,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Vì sao Google Play yêu cầu các ứng dụng Android mới nộp lên cửa hàng phải sử dụng định dạng AAB (Android App Bundle) thay vì APK truyền thống?',
     options: [
-      'Vì AAB là định dạng xuất bản giúp Google Play sử dụng cơ chế Dynamic Delivery để sinh các Split APK tối ưu đúng với kiến trúc CPU, mật độ màn hình và ngôn ngữ của từng thiết bị, giúp giảm đáng kể dung lượng tải.',
-      'Vì AAB là định dạng đa nền tảng có thể cài đặt trực tiếp lên cả iPhone (iOS) và điện thoại Android mà không cần chỉnh sửa.',
-      'Vì AAB bỏ qua hoàn toàn bước ký số ứng dụng (App Signing), giúp lập trình viên không cần quan tâm đến bảo mật phát hành.',
-      'Vì tệp AAB có thể cài đặt trực tiếp bằng cách chạm vào tệp trên trình quản lý tệp Android nhanh hơn APK.',
+      'AAB là định dạng xuất bản giúp Google Play sinh Split APK tối ưu đúng ABI, mật độ màn hình và ngôn ngữ của từng thiết bị, giảm dung lượng tải.',
+      'AAB cho phép người dùng cài trực tiếp bằng cách mở tệp trên trình quản lý tệp Android nhanh hơn và ít tốn bộ nhớ tạm hơn tệp APK truyền thống.',
+      'AAB tự động biên dịch mã nguồn sang tệp thực thi đa nền tảng để chia sẻ cùng một gói phát hành giữa Google Play và Apple App Store.',
+      'AAB loại bỏ hoàn toàn bước ký số Release Keystore ở phía lập trình viên vì Google Play chỉ kiểm tra định danh gói qua tệp cấu hình manifest.',
     ],
     correctIndex: 0,
+    hint: 'Khi nộp AAB lên Google Play, ai sẽ chịu trách nhiệm tách nhỏ gói ứng dụng sao cho khớp chính xác với từng dòng điện thoại tải về?',
     explanation:
-      'AAB (Android App Bundle) không phải là tệp cài đặt trực tiếp lên điện thoại mà là định dạng xuất bản (publishing format) nộp cho Google Play. Nhờ Play App Signing và Dynamic Delivery, Google Play tự động ghép và gửi cho mỗi thiết bị đúng phần mã ABI, ảnh density và ngôn ngữ cần thiết, thường giảm 15%–35% kích thước tải về so với Universal APK.',
+      'AAB (Android App Bundle) là định dạng xuất bản (publishing format), không cài trực tiếp lên điện thoại như APK. Nhờ Dynamic Delivery và Play App Signing, Google Play tự động sinh Split APKs chỉ chứa mã ABI, ảnh density và ngôn ngữ phù hợp từng thiết bị, thường giảm 15%–35% dung lượng tải. AAB chỉ dành cho Android và vẫn bắt buộc ký bằng Upload Key trước khi tải lên.',
     theory:
       'Android App Bundle (AAB) chuyển trách nhiệm tạo gói tối ưu theo cấu hình thiết bị từ lập trình viên sang Google Play (Dynamic Delivery), giúp giảm dung lượng tải và tăng tỷ lệ cài đặt.',
     examTip:
@@ -72,14 +75,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong hệ sinh thái iOS, tệp có phần mở rộng `.ipa` (iOS App Store Package) là gì?',
     options: [
-      'Tệp cấu hình văn bản thuần dùng để khai báo danh sách quyền truy cập camera và vị trí trên hệ điều hành Android.',
-      'Tệp nhật ký lỗi văn bản được Firebase Crashlytics xuất ra sau mỗi lần ứng dụng iOS bị thoát đột ngột.',
-      'Gói lưu trữ ứng dụng iOS đã được biên dịch và ký số (thực chất là tệp nén chứa bundle `.app`, tài nguyên và chữ ký) dùng để phân phối lên App Store, TestFlight hoặc Ad-Hoc.',
-      'Tệp cơ sở dữ liệu nhị phân chứa các bảng SQLite cục bộ được đồng bộ tự động từ iCloud.',
+      'Tệp hồ sơ cấu hình nhị phân chứa danh sách UDID thiết bị kiểm thử và các quyền năng (entitlements) cấp phép bởi Apple Developer Portal.',
+      'Tệp lưu trữ bảng ánh xạ ký hiệu gỡ lỗi (debug symbols) dùng để giải mã stack trace khi ứng dụng iOS gặp crash trên môi trường sản xuất.',
+      'Gói ứng dụng iOS đã biên dịch và ký số (chứa bundle `.app`, tài nguyên và chữ ký) để phân phối qua App Store, TestFlight hoặc Ad-Hoc.',
+      'Gói xuất bản trung gian chưa được ký số dùng để Xcode tải mã nguồn Swift lên App Store Connect cho máy chủ Apple tự biên dịch lại.',
     ],
     correctIndex: 2,
+    hint: 'Đối chiếu `.ipa` trên iOS với gói đóng gói sau bước Archive & Export trong Xcode: nó chứa bản thực thi đã ký hay chỉ là tệp cấu hình/symbol?',
     explanation:
-      'IPA (iOS App Store Package) là định dạng gói đóng gói ứng dụng iOS hoàn chỉnh sau bước Archive & Export trên Xcode, bao gồm tệp thực thi nhị phân, tài nguyên (assets), `Info.plist`, chữ ký số và Provisioning Profile tương ứng với kênh phân phối (App Store, TestFlight, Ad-Hoc hoặc Enterprise).',
+      'IPA (iOS App Store Package) là gói lưu trữ ứng dụng iOS hoàn chỉnh sau bước Archive & Export trong Xcode, thực chất là tệp nén chứa thư mục `Payload/*.app`, tài nguyên, `Info.plist`, chữ ký số và Provisioning Profile để phân phối lên App Store, TestFlight hoặc Ad-Hoc. Tệp danh sách UDID/entitlements là `.mobileprovision`, còn tệp giải mã stack trace là `dSYM`.',
     theory:
       'Mỗi nền tảng di động có định dạng gói phát hành riêng: Android sử dụng APK (cài đặt trực tiếp) và AAB (xuất bản Google Play), còn iOS sử dụng IPA để phân phối qua App Store/TestFlight.',
     examTip:
@@ -93,14 +97,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong quản lý phiên bản (Versioning) của ứng dụng Android, điểm khác nhau giữa `versionCode` và `versionName` là gì?',
     options: [
-      '`versionCode` là chuỗi hiển thị cho người dùng trên Google Play, còn `versionName` là số nguyên bí mật dùng để mã hóa cơ sở dữ liệu.',
-      'Cả `versionCode` và `versionName` đều bắt buộc phải giữ nguyên không thay đổi trong suốt vòng đời ứng dụng trên Google Play.',
-      '`versionName` bắt buộc phải tăng thêm đúng 1 đơn vị mỗi lần build Debug, còn `versionCode` có thể giảm xuống bất cứ lúc nào để hạ cấp ứng dụng.',
-      '`versionCode` là số nguyên dương phải tăng dần qua mỗi lần phát hành để hệ điều hành và Google Play xác định bản mới hơn; còn `versionName` là chuỗi ký tự (thường theo SemVer) hiển thị cho người dùng.',
+      '`versionCode` là chuỗi phiên bản hiển thị cho người dùng trên Google Play, còn `versionName` là số nguyên tăng dần để hệ điều hành kiểm tra nâng cấp.',
+      '`versionCode` chỉ cần thay đổi khi nâng cấp phiên bản lớn (MAJOR), còn `versionName` phải tăng sau mọi lần biên dịch bản dựng thử nghiệm nội bộ.',
+      'Cả `versionCode` và `versionName` đều có thể giữ nguyên khi phát hành bản vá lỗi nhỏ miễn là tệp AAB đã được ký bằng Upload Key hợp lệ.',
+      '`versionCode` là số nguyên dương tăng nghiêm ngặt để OS và Google Play nhận diện bản mới hơn; còn `versionName` là chuỗi hiển thị cho người dùng.',
     ],
     correctIndex: 3,
+    hint: 'Một trường phục vụ hệ điều hành/Google Play so sánh bản mới hay cũ (bắt buộc tăng), còn trường kia là nhãn đọc được cho người dùng.',
     explanation:
-      'Hệ điều hành Android và Google Play chỉ dựa vào `versionCode` (số nguyên dương tăng nghiêm ngặt) để quyết định xem bản cài mới có nâng cấp được bản cũ hay không và ngăn chặn downgrade. Trong khi đó, `versionName` (ví dụ `"2.4.1"`) là nhãn đọc được cho người dùng và nhóm phát triển theo chuẩn Semantic Versioning.',
+      'Hệ điều hành Android và Google Play chỉ dựa vào `versionCode` (số nguyên dương tăng nghiêm ngặt qua mỗi lần phát hành) để xác định bản cập nhật mới hơn và chặn downgrade. Trong khi đó, `versionName` (như `"2.4.1"`) là chuỗi văn bản theo Semantic Versioning hiển thị cho người dùng. Tráo đổi hai vai trò này hoặc giữ nguyên `versionCode` khi nộp bản mới đều sẽ bị Google Play từ chối.',
     theory:
       'Versioning tách biệt hai vai trò: định danh máy đọc tăng đơn điệu (`versionCode`) phục vụ cơ chế nâng cấp an toàn của store/OS, và nhãn người đọc (`versionName`) truyền đạt mức độ thay đổi.',
     examTip:
@@ -114,14 +119,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Mục đích bảo mật cốt lõi của việc ký số ứng dụng (App Signing) trước khi phát hành lên kho ứng dụng là gì?',
     options: [
-      'Mã hóa toàn bộ lưu lượng mạng HTTPS giữa ứng dụng di động và máy chủ REST API mà không cần chứng chỉ TLS.',
-      'Xác thực danh tính nhà phát triển, đảm bảo tính toàn vẹn của gói cài đặt không bị chỉnh sửa trái phép và xác minh tính liên tục giữa các bản cập nhật.',
-      'Giảm dung lượng tệp cài đặt APK xuống còn một nửa bằng thuật toán nén không mất dữ liệu.',
-      'Tự động cấp toàn bộ quyền truy cập phần cứng nhạy cảm (Camera, GPS) mà không cần hiển thị hộp thoại xin quyền.',
+      'Mã hóa đường truyền mạng TLS giữa ứng dụng di động với máy chủ REST API để ngăn chặn tấn công nghe lén dữ liệu trên đường truyền.',
+      'Xác thực danh tính tác giả, bảo đảm tính toàn vẹn gói cài đặt và xác minh tính liên tục giữa các bản cập nhật.',
+      'Che giấu tên lớp, phương thức và chuỗi hằng trong tệp DEX nhằm ngăn kẻ xấu dịch ngược mã nguồn ứng dụng sau khi giải nén APK.',
+      'Mã hóa toàn bộ cơ sở dữ liệu SQLite cục bộ và SharedPreferences trên thiết bị người dùng bằng khóa bất đối xứng của nhà phát triển.',
     ],
     correctIndex: 1,
+    hint: 'Chữ ký số trong mật mã học giải quyết bài toán xác thực nguồn gốc và chống chỉnh sửa gói tin, khác với mã hóa dữ liệu hay làm rối mã.',
     explanation:
-      'Hệ điều hành Android và iOS sử dụng chữ ký số (mã hóa bất đối xứng với khóa riêng trong Keystore/Certificate) để đảm bảo gói cài đặt không bị kẻ xấu sửa đổi sau khi đóng gói và đảm bảo bản cập nhật mới thực sự đến từ cùng một tác giả với bản đang cài trên máy người dùng.',
+      'App Signing dùng mật mã bất đối xứng để thiết lập chuỗi tin cậy: xác thực danh tính nhà phát triển, bảo đảm gói cài đặt không bị can thiệp sau khi đóng gói và kiểm tra bản cập nhật mới đến từ đúng tác giả bản cũ. Bảo vệ đường truyền là vai trò của HTTPS/TLS, làm rối mã nguồn là vai trò của R8 obfuscation, còn mã hóa dữ liệu cục bộ dùng Android Keystore/SQLCipher.',
     theory:
       'App Signing thiết lập chuỗi tin cậy (chain of trust) giữa nhà phát triển, kho ứng dụng và hệ điều hành di động về cả danh tính tác giả lẫn tính toàn vẹn của gói phần mềm.',
     examTip:
@@ -135,14 +141,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Tại sao tệp Release Keystore (`.jks`/`.keystore`) và mật khẩu ký ứng dụng tuyệt đối KHÔNG được commit vào kho mã nguồn Git của dự án?',
     options: [
-      'Vì nếu kho mã nguồn bị lộ hoặc nhân sự cũ còn giữ lịch sử Git, kẻ tấn công có thể ký các bản ứng dụng giả mạo chứa mã độc mang đúng danh tính ứng dụng hợp pháp.',
-      'Vì Git không hỗ trợ lưu trữ tệp nhị phân có dung lượng nhỏ hơn 100 KB trong nhánh chính.',
-      'Vì trình biên dịch Gradle sẽ từ chối chạy nếu phát hiện tệp `.jks` nằm cùng thư mục với tệp `build.gradle.kts`.',
-      'Vì tệp Keystore chỉ có tác dụng trong đúng 24 giờ nên lưu vào Git sẽ làm ứng dụng ngừng hoạt động vào ngày hôm sau.',
+      'Nếu kho mã bị lộ hoặc nhân sự rời đi còn lịch sử Git, kẻ tấn công có thể ký bản giả mạo mang đúng danh tính ứng dụng hợp pháp.',
+      'Git sẽ tự động nén và chuyển đổi mã hóa dòng cuối của tệp nhị phân `.jks` khiến chữ ký số sinh ra luôn không khớp với Google Play.',
+      'Trình biên dịch Gradle cấm đặt tệp cấu hình ký nằm trong thư mục dự án và chỉ cho phép đọc khóa từ máy chủ CI từ xa.',
+      'Chỉ nên tránh commit vào kho mã công khai; còn trong kho Git nội bộ riêng tư thì lưu Keystore giúp đồng bộ nhanh cho toàn nhóm.',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ đến lịch sử Git bất biến và số lượng máy tính sao chép kho mã (kể cả repo nội bộ): điều gì xảy ra nếu private key rơi vào tay kẻ xấu?',
     explanation:
-      'Release Keystore chứa khóa riêng tư (private key) đại diện cho danh tính ứng dụng. Khi commit vào Git, tệp và mật khẩu sẽ tồn tại vĩnh viễn trong lịch sử commit và bị sao chép về máy mọi thành viên/CI runner, tạo rủi ro lộ khóa nghiêm trọng. Khóa phải được lưu trong Secret Manager / Vault riêng và tiêm an toàn khi build release.',
+      'Release Keystore chứa khóa riêng tư đại diện cho danh tính ứng dụng. Ngay cả với kho Git riêng tư (private repo), khi đã commit thì tệp và mật khẩu tồn tại lâu dài trong lịch sử Git và nằm trên máy mọi lập trình viên/CI runner; nếu bị rò rỉ hoặc nhân sự nghỉ việc, kẻ xấu có thể ký bản cập nhật giả mạo. Khóa phải lưu trong Secret Manager/Vault riêng và đưa vào `.gitignore`.',
     theory:
       'Quản lý bí mật (Secret Management) yêu cầu tách hoàn toàn Release Keystore và mật khẩu khỏi mã nguồn Git; luôn liệt kê `*.jks`, `*.keystore`, `keystore.properties` trong `.gitignore`.',
     examTip:
@@ -156,14 +163,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Công cụ Firebase Crashlytics giúp ích gì nhiều nhất cho đội ngũ phát triển sau khi ứng dụng di động đã được phát hành tới người dùng cuối?',
     options: [
-      'Tự động sửa mã nguồn Kotlin và đẩy bản vá lên Google Play mà không cần lập trình viên can thiệp.',
-      'Thay thế hoàn toàn bộ Unit Test và UI Test để đội ngũ không cần kiểm thử trước khi phát hành.',
-      'Tự động thu thập Crash Report theo thời gian thực, gom nhóm lỗi theo nguyên nhân gốc (stack trace), thống kê số lượng người dùng bị ảnh hưởng và thông tin thiết bị/OS để ưu tiên sửa lỗi.',
-      'Tối ưu hóa bố cục giao diện XML và tự động dịch chuỗi văn bản sang các ngôn ngữ quốc tế.',
+      'Tự động chạy lại các bài kiểm thử giao diện trên máy người dùng cuối và chặn cài đặt bản cập nhật nếu phát hiện ngoại lệ nghiêm trọng.',
+      'Đo chi tiết thời gian khởi động lạnh (cold start), độ trễ từng truy vấn mạng REST và tỷ lệ khung hình bị giật trên từng dòng thiết bị.',
+      'Thu thập Crash Report thời gian thực, gom nhóm lỗi theo stack trace, thống kê số người dùng ảnh hưởng và thông tin máy/OS để ưu tiên sửa.',
+      'Cung cấp kênh phát hành bản vá khẩn cấp qua mạng (over-the-air) để cập nhật trực tiếp mã nhị phân Kotlin/Swift mà không cần qua cửa hàng.',
     ],
     correctIndex: 2,
+    hint: 'Tập trung vào vai trò đặc trưng của Crashlytics sau khi phát hành: nó xử lý sự cố văng ứng dụng và phân loại mức độ ưu tiên ra sao?',
     explanation:
-      'Khi ứng dụng gặp ngoại lệ không được bắt (uncaught exception) hoặc crash ở mã native trên máy người dùng, Crashlytics thu thập stack trace, phiên bản app, dòng máy, phiên bản OS và gom các sự cố giống nhau thành một nhóm (issue) kèm tỷ lệ ảnh hưởng, giúp nhóm kỹ thuật ưu tiên xử lý các lỗi nghiêm trọng nhất trước.',
+      'Firebase Crashlytics tự động thu thập báo cáo crash (và non-fatal) theo thời gian thực kèm stack trace, phiên bản ứng dụng, dòng máy và hệ điều hành, sau đó gom nhóm theo nguyên nhân gốc cùng số người dùng/phiên ảnh hưởng để đội ngũ ưu tiên sửa lỗi. Đo startup/network/frozen frames là vai trò của Firebase Performance Monitoring, còn Crashlytics không tự chặn cài đặt hay đẩy bản vá nhị phân OTA.',
     theory:
       'Crashlytics là công cụ báo cáo và phân loại sự cố (crash reporting & triage) theo thời gian thực, thu hẹp khoảng cách quan sát trên hàng nghìn cấu hình thiết bị thực tế.',
     examTip:
@@ -183,6 +191,7 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
       'Internal Testing -> Closed Testing -> Open Testing -> Production.',
     ],
     correctIndex: 3,
+    hint: 'Bắt đầu từ nhóm kiểm thử nội bộ nhỏ nhất, mở rộng dần sang danh sách mời kín, bản beta công khai và cuối cùng mới tới toàn bộ người dùng.',
     explanation:
       'Google Play cung cấp 4 kênh theo mức độ mở rộng rủi ro tăng dần: Internal Testing (tối đa 100 tester nội bộ, phát hành gần như tức thì để QA xác minh build) -> Closed Testing (nhóm người dùng mời riêng theo danh sách email/Google Group) -> Open Testing (beta công khai cho bất kỳ ai muốn thử) -> Production (phát hành chính thức toàn cầu).',
     theory:
@@ -198,14 +207,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong quy trình phát hành ứng dụng iOS lên App Store, vai trò của TestFlight là gì?',
     options: [
-      'Là trình biên dịch mã nguồn Swift thay thế Xcode để xuất ra tệp APK chạy trên Android.',
-      'Là nền tảng phân phối bản beta chính thức của Apple giúp mời người kiểm thử nội bộ và bên ngoài cài đặt, trải nghiệm bản build `.ipa` và gửi phản hồi/báo cáo lỗi trước khi nộp duyệt App Store.',
-      'Là hệ thống tự động miễn quy trình kiểm duyệt App Store Review Guidelines cho mọi ứng dụng trả phí.',
-      'Là cơ sở dữ liệu đám mây dùng để lưu trữ ảnh và video của người dùng cuối trong sản phẩm chính thức.',
+      'Là dịch vụ đám mây tự động chạy bộ kiểm thử XCUITest trên hàng trăm mẫu iPhone vật lý để thay thế hoàn toàn bước kiểm thử thủ công.',
+      'Là nền tảng beta chính thức của Apple để mời tester nội bộ và bên ngoài thử bản `.ipa` và gửi phản hồi trước khi lên App Store.',
+      'Là kênh phân phối ứng dụng thương mại trực tiếp ngoài App Store cho phép người dùng cuối cài đặt lâu dài mà không cần qua App Review.',
+      'Là công cụ tạo và gia hạn tự động Distribution Certificate cùng Provisioning Profile trên máy tính phát triển thay cho Xcode Signing.',
     ],
     correctIndex: 1,
+    hint: 'TestFlight trên hệ sinh thái Apple tương đương với các kênh Internal/Closed/Open Testing trên Google Play — nó phục vụ giai đoạn nào trước khi ra mắt?',
     explanation:
-      'TestFlight tích hợp chặt với App Store Connect, cho phép nhóm phát triển phân phối bản build `.ipa` cho Internal Testers (thành viên đội ngũ, không cần chờ duyệt beta) và External Testers (tối đa 10.000 người, qua duyệt Beta App Review nhẹ) để phát hiện lỗi sớm trước khi gửi App Review chính thức lên App Store.',
+      'TestFlight tích hợp trong App Store Connect để phân phối bản beta `.ipa` cho Internal Testers (thành viên nhóm, không cần chờ duyệt beta) và External Testers (tối đa 10.000 người, qua Beta App Review) nhằm phát hiện lỗi và nhận phản hồi trước khi nộp App Store chính thức. Bản dựng trên TestFlight chỉ có hạn dùng 90 ngày chứ không thay thế App Store, và TestFlight không phải Device Farm chạy XCUITest tự động hay công cụ quản lý Certificate.',
     theory:
       'TestFlight là kênh kiểm thử tiền phát hành chuẩn của hệ sinh thái Apple, tương đương với Internal/Closed/Open Testing trên Google Play.',
     examTip:
@@ -232,14 +242,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     }
 }`,
     options: [
-      'Kích hoạt R8 để loại bỏ mã nguồn/lớp không sử dụng, tối ưu và làm rối (obfuscate) tên ký hiệu, đồng thời xóa các tài nguyên (ảnh, layout, chuỗi) không còn được tham chiếu nhằm giảm dung lượng gói phát hành.',
-      'Tự động tăng `versionCode` lên 1 và đẩy tệp AAB trực tiếp lên kênh Production của Google Play sau mỗi lần chạy Gradle sync.',
-      'Giữ nguyên toàn bộ tên lớp/hàm gốc để giúp trình gỡ lỗi gắn vào thiết bị người dùng cuối dễ dàng hơn.',
-      'Tắt hoàn toàn cơ chế nén tệp ZIP bên trong APK để đổi lấy tốc độ biên dịch nhanh như Debug Build.',
+      'Bật R8 để xóa mã không dùng, tối ưu và làm rối tên ký hiệu, đồng thời loại bỏ tài nguyên không còn tham chiếu nhằm giảm dung lượng gói phát hành.',
+      'Chỉ nén lại các tệp ảnh PNG/WebP và âm thanh trong thư mục `res` theo chuẩn không mất dữ liệu, còn mã bytecode Kotlin/Java vẫn giữ nguyên tên gốc.',
+      'Tách tự động ứng dụng thành các Split APK theo kiến trúc CPU và mật độ màn hình, tương đương cơ chế Dynamic Delivery của định dạng AAB.',
+      'Tắt hoàn toàn bước biên dịch mã nguồn tăng dần để giữ lại bảng ký hiệu đầy đủ cho trình gỡ lỗi gắn vào thiết bị khi kiểm thử bản phát hành.',
     ],
     correctIndex: 0,
+    hint: 'Phân tách rõ tác dụng của hai cờ trong khối `release`: cờ `Minify` tác động lên mã nguồn qua R8, còn cờ `ShrinkResources` tác động lên thành phần nào?',
     explanation:
-      'Trong Android Gradle Plugin, `isMinifyEnabled = true` bật trình tối ưu hóa R8 để thực hiện code shrinking (xóa mã chết), optimization và obfuscation (rút gọn/làm rối tên lớp, hàm, trường). Khi đi kèm `isShrinkResources = true`, hệ thống tiếp tục loại bỏ các tài nguyên thừa không được mã sau khi rút gọn sử dụng, giúp giảm đáng kể kích thước APK/AAB.',
+      'Trong Android Gradle Plugin, `isMinifyEnabled = true` kích hoạt R8 để thực hiện code shrinking (xóa mã chết), optimization và obfuscation (làm rối tên lớp, hàm, trường). Đi kèm `isShrinkResources = true`, hệ thống tiếp tục loại bỏ các tài nguyên (ảnh, layout, chuỗi) không còn được mã tham chiếu sau bước rút gọn, giúp giảm mạnh kích thước APK/AAB. Nó không thay thế Split APK/AAB và không giữ tên gốc cho debugger.',
     theory:
       'R8 trong Release Build thực hiện 3 tác vụ chính: Code Shrinking, Optimization và Obfuscation; kết hợp Resource Shrinking giúp giảm dung lượng gói và làm chậm Reverse Engineering.',
     examTip:
@@ -264,6 +275,7 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
       '`versionCode = 43`, `versionName = "2.3.1"`',
     ],
     correctIndex: 3,
+    hint: 'Đối chiếu quy tắc `MAJOR.MINOR.PATCH` cho bản sửa lỗi tương thích ngược, đồng thời kiểm tra điều kiện tăng nghiêm ngặt của `versionCode`.',
     explanation:
       'Theo chuẩn Semantic Versioning (`MAJOR.MINOR.PATCH`), bản sửa lỗi tương thích ngược không thêm tính năng mới sẽ tăng số `PATCH` từ `2.3.0` lên `2.3.1` (`3.0.0` dành cho breaking changes lớn). Đồng thời, Google Play bắt buộc mọi bản tải lên mới đều phải có `versionCode` lớn hơn bản trước (`42 -> 43`); giữ nguyên `42` hay giảm xuống `41` đều bị từ chối.',
     theory:
@@ -279,14 +291,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong tệp cấu hình `Info.plist` của ứng dụng iOS, cặp khóa `CFBundleShortVersionString` và `CFBundleVersion` tương ứng với khái niệm nào khi tải tệp `.ipa` lên App Store Connect?',
     options: [
-      '`CFBundleShortVersionString` là mã bí mật ký ứng dụng, còn `CFBundleVersion` là tên hiển thị của ứng dụng dưới biểu tượng màn hình chính.',
-      'Cả hai khóa đều chỉ dùng cho môi trường iOS Simulator và bị Xcode tự động xóa bỏ khi xuất gói `.ipa` phát hành.',
-      '`CFBundleShortVersionString` là chuỗi phiên bản phát hành hiển thị cho người dùng (tương tự `versionName`), còn `CFBundleVersion` là số build tăng dần phân biệt các bản upload (tương tự `versionCode`).',
-      '`CFBundleShortVersionString` bắt buộc phải nhỏ hơn `CFBundleVersion` theo thứ tự từ điển mới được duyệt lên TestFlight.',
+      '`CFBundleShortVersionString` là số build tăng dần nội bộ cho từng lần tải lên TestFlight, còn `CFBundleVersion` là nhãn phiên bản hiển thị công khai trên App Store.',
+      '`CFBundleShortVersionString` là định danh duy nhất của ứng dụng (Bundle ID) trên App Store Connect, còn `CFBundleVersion` là phiên bản tối thiểu của hệ điều hành iOS.',
+      '`CFBundleShortVersionString` là phiên bản hiển thị cho người dùng (như `versionName`), còn `CFBundleVersion` là số build tăng dần nội bộ (như `versionCode`).',
+      'Cả hai khóa đều phải giữ giá trị chuỗi giống hệt nhau trong mọi lần tải lên TestFlight thì hệ thống App Store Connect mới cho phép xử lý gói `.ipa`.',
     ],
     correctIndex: 2,
+    hint: 'Hãy liên hệ hai khóa trong `Info.plist` với cặp `versionName` và `versionCode` trên Android: khóa nào là Marketing Version hiển thị cho người dùng?',
     explanation:
-      'Trên iOS, `CFBundleShortVersionString` (Marketing Version, ví dụ `"1.5.0"`) là số phiên bản người dùng nhìn thấy trên App Store. Trong khi đó, `CFBundleVersion` (Build Number, ví dụ `"124"`) dùng để phân biệt các bản build khác nhau trong cùng một phiên bản phát hành (ví dụ 1.5.0 build 124, 125 trên TestFlight) và phải tăng dần khi tải lên App Store Connect.',
+      'Trên iOS, `CFBundleShortVersionString` (Marketing Version, ví dụ `"1.5.0"`) là phiên bản người dùng nhìn thấy trên App Store, tương đương `versionName`. Còn `CFBundleVersion` (Build Number, ví dụ `"124"`) phân biệt các bản build tải lên trong cùng một phiên bản phát hành (tương đương `versionCode`) và phải tăng dần. Hai khóa này không cần giống nhau, và Bundle ID nằm ở khóa `CFBundleIdentifier`.',
     theory:
       'Ánh xạ Versioning liên nền tảng: Android `versionName` <-> iOS `CFBundleShortVersionString` (nhãn người dùng); Android `versionCode` <-> iOS `CFBundleVersion` (build number nội bộ).',
     examTip:
@@ -300,14 +313,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Mặc dù AAB là định dạng bắt buộc để xuất bản lên Google Play, trong tình huống thực tế nào đội ngũ phát triển Android vẫn cần đóng gói tệp APK?',
     options: [
-      'Khi muốn kích hoạt cơ chế Play Dynamic Delivery của Google Play để người dùng tải gói nhỏ hơn theo từng dòng máy.',
-      'Khi cần chia sẻ bản cài đặt nhanh trực tiếp cho QA kiểm thử nội bộ (sideload qua Firebase App Distribution/Slack) hoặc phân phối ứng dụng qua kho ứng dụng ngoài Google Play không hỗ trợ AAB.',
-      'Khi muốn tắt toàn bộ hệ thống kiểm tra chữ ký số của Android để cài đặt ứng dụng không cần ký.',
-      'Khi ứng dụng có sử dụng ngôn ngữ Kotlin Coroutines vì định dạng AAB chỉ hỗ trợ mã nguồn Java cũ.',
+      'Khi muốn kích hoạt cơ chế Play Dynamic Delivery và Play App Signing để Google Play tự động tối ưu dung lượng tải cho từng dòng máy.',
+      'Khi cần gửi bản cài trực tiếp cho QA kiểm thử (sideload/Firebase App Distribution) hoặc phát hành qua kho ngoài Google Play.',
+      'Khi ứng dụng cần hỗ trợ nhiều kiến trúc CPU 64-bit và 32-bit vì định dạng AAB chỉ đóng gói được một kiến trúc `arm64-v8a` duy nhất.',
+      'Khi muốn nộp bản cập nhật khẩn cấp (Hotfix) lên kênh Production của Google Play mà không phải chờ quy trình kiểm duyệt bản dựng.',
     ],
     correctIndex: 1,
+    hint: 'Nhớ rằng tệp `.aab` không thể chạm để cài trực tiếp trên điện thoại — vậy kênh phân phối nào ngoài Google Play vẫn cần gói cài đặt trực tiếp?',
     explanation:
-      'Tệp `.aab` không thể cài đặt trực tiếp chỉ bằng cách nhấn mở trên điện thoại Android. Do đó, đội ngũ vẫn xuất tệp `.apk` cho quy trình kiểm thử nội bộ/QA (sideload, gửi qua hệ thống phân phối nội bộ) hoặc phát hành qua website doanh nghiệp / kho ứng dụng bên thứ ba không dùng Play Dynamic Delivery.',
+      'Tệp `.aab` là định dạng xuất bản và không thể cài trực tiếp bằng thao tác mở tệp trên điện thoại Android. Vì thế đội ngũ vẫn cần xuất `.apk` khi chia sẻ nhanh cho QA sideload (qua Firebase App Distribution, Slack) hoặc phát hành qua website doanh nghiệp/kho ứng dụng bên thứ ba không hỗ trợ AAB. Ngược lại, AAB hỗ trợ đầy đủ đa ABI và là định dạng chuẩn cho cả Hotfix trên Google Play.',
     theory:
       'AAB tối ưu cho kênh xuất bản Google Play nhờ Split APKs theo thiết bị; APK vẫn giữ vai trò thiết yếu cho cài đặt trực tiếp (sideload), phân phối nội bộ và các kho ứng dụng ngoài Play.',
     examTip:
@@ -321,14 +335,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi bật tính năng Play App Signing trên Google Play, sự khác biệt giữa "App Signing Key" và "Upload Key" là gì?',
     options: [
-      'App Signing Key do Google lưu giữ an toàn để ký các tệp APK phân phối tới người dùng, còn Upload Key do nhà phát triển giữ để ký tệp AAB khi tải lên và có thể yêu cầu Google cấp lại (reset) nếu chẳng may bị mất hoặc lộ.',
-      'Upload Key chỉ dùng để ký các bản Debug Build trên máy cá nhân, còn App Signing Key được công khai cho tất cả người dùng tải về.',
-      'App Signing Key tự động hết hạn sau mỗi bản cập nhật `versionCode`, nên nhà phát triển phải tạo mới Keystore cho mọi lần phát hành.',
-      'Upload Key được lưu trữ trên điện thoại của người dùng cuối để giải mã dữ liệu SQLite cục bộ.',
+      'App Signing Key do Google bảo vệ để ký APK gửi tới người dùng, còn Upload Key do nhà phát triển giữ để ký AAB khi nộp và có thể xin reset nếu mất.',
+      'Upload Key do Google lưu giữ để ký bản phân phối tới người dùng cuối, còn App Signing Key do nhà phát triển giữ cục bộ và có thể đổi tự do mỗi bản.',
+      'App Signing Key chỉ dùng cho kênh Production chính thức, còn Upload Key chỉ dùng để ký các bản Debug Build trên kênh Internal Testing của đội QA.',
+      'Upload Key là khóa công khai nhúng vào tệp AAB để xác minh danh tính tác giả, còn App Signing Key là mật khẩu tài khoản Google Play Console.',
     ],
     correctIndex: 0,
+    hint: 'Play App Signing tách làm hai lớp khóa để tránh thảm họa mất quyền cập nhật: Google giữ khóa nào, nhà phát triển giữ khóa nào và khóa nào reset được?',
     explanation:
-      'Với Play App Signing, Google tách biệt hai lớp khóa: Google nắm giữ và bảo vệ App Signing Key trong hạ tầng bảo mật cao để ký bản cuối cùng giao tới thiết bị người dùng; nhà phát triển chỉ dùng Upload Key để xác thực bản nộp lên Play Console. Nếu mất hoặc nghi lộ Upload Key, chủ tài khoản có thể xác minh và yêu cầu reset Upload Key mà không mất khả năng cập nhật ứng dụng.',
+      'Với Play App Signing, Google lưu giữ an toàn App Signing Key trong hạ tầng bảo mật cao để ký các Split APKs cuối cùng gửi tới người dùng; nhà phát triển giữ Upload Key để ký tệp AAB khi tải lên Play Console. Nếu mất hoặc nghi lộ Upload Key, chủ tài khoản có thể xác minh và yêu cầu Google reset Upload Key mà không mất khả năng cập nhật ứng dụng. Các lựa chọn khác đã đảo ngược hai loại khóa hoặc nhầm với debug key.',
     theory:
       'Play App Signing tách Upload Key (khóa nộp bài, có thể reset) khỏi App Signing Key (khóa định danh cuối cùng do Google bảo vệ), giảm thiểu thảm họa mất quyền cập nhật ứng dụng.',
     examTip:
@@ -342,14 +357,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong quy trình đóng gói và ký số (Signing) ứng dụng iOS để xuất tệp `.ipa` phát hành lên App Store, vai trò kết hợp của Distribution Certificate và Provisioning Profile là gì?',
     options: [
-      'Distribution Certificate nén mã nguồn Swift thành bytecode, còn Provisioning Profile đóng vai trò thay thế hoàn toàn hệ thống Firebase Crashlytics.',
-      'Distribution Certificate chỉ dùng cho Android Play Store, còn Provisioning Profile chỉ dùng để chỉnh màu biểu tượng ứng dụng.',
-      'Cả hai tệp đều dùng để mã hóa mật khẩu người dùng lưu trong Keychain khi ứng dụng đang chạy ở chế độ nền.',
-      'Distribution Certificate xác thực danh tính nhà phát triển/tổ chức với Apple, còn Provisioning Profile liên kết chứng chỉ đó với App ID, danh sách quyền năng (entitlements) và phạm vi thiết bị/kênh phân phối được phép chạy ứng dụng.',
+      'Distribution Certificate quy định danh sách UDID thiết bị và dịch vụ Push Notification được dùng, còn Provisioning Profile xác thực danh tính tài khoản Apple Developer.',
+      'Distribution Certificate chỉ cần thiết khi cài bản phát triển qua cáp USB trong Xcode, còn Provisioning Profile chỉ được sử dụng khi nộp bản chính thức lên App Store.',
+      'Cả hai thành phần đều chỉ dùng để giải mã stack trace `dSYM` trên App Store Connect và không ảnh hưởng tới quyền chạy tệp `.ipa` trên thiết bị iOS thực tế.',
+      'Distribution Certificate xác thực danh tính nhà phát triển với Apple, còn Provisioning Profile gắn chứng chỉ với App ID, entitlements và kênh phân phối.',
     ],
     correctIndex: 3,
+    hint: 'Tách rõ hai câu hỏi của cơ chế ký iOS: thành phần nào trả lời "Ai là người ký?", và thành phần nào trả lời "Ứng dụng nào, quyền năng nào, chạy ở đâu?"',
     explanation:
-      'Hệ sinh thái Apple kiểm soát chặt chẽ việc thực thi ứng dụng trên thiết bị iOS thông qua cặp thành phần: Certificate (xác minh bạn là ai — Development hay Distribution) và Provisioning Profile (quy định chứng chỉ nào được ký cho Bundle ID/App ID nào, sử dụng các dịch vụ như Push Notification/Apple Pay nào và được phép cài trên nhóm thiết bị nào hay phân phối qua App Store).',
+      'Hệ sinh thái Apple kiểm soát việc chạy ứng dụng iOS bằng cặp thành phần: Distribution Certificate xác thực danh tính nhà phát triển/tổ chức với Apple, còn Provisioning Profile liên kết chứng chỉ đó với App ID (Bundle ID), các quyền năng (entitlements như Push Notification, Apple Pay) và phạm vi thiết bị/kênh phân phối (App Store, Ad-Hoc, Enterprise). Đảo vai trò hai thành phần hoặc nhầm với `dSYM` đều không chính xác.',
     theory:
       'iOS Code Signing kết hợp Certificate (danh tính tác giả), App ID + Entitlements (định danh & năng lực ứng dụng) và Provisioning Profile (giấy phép ràng buộc môi trường phân phối).',
     examTip:
@@ -367,14 +383,15 @@ export const MAD_RELEASE_QUESTIONS: readonly RawQuestion[] = [
     at a.b.e.a(Unknown Source:82)
     at x.y.z.run(Unknown Source:5)`,
     options: [
-      'Do thiết bị người dùng cài đặt phông chữ lỗi; cần yêu cầu người dùng cập nhật hệ điều hành Android lên bản mới nhất.',
-      'Do Crashlytics không hỗ trợ ngôn ngữ Kotlin; cần viết lại toàn bộ màn hình bị lỗi bằng ngôn ngữ C++.',
-      'Do R8 đã làm rối tên lớp/hàm trong Release Build mà tệp ánh xạ `mapping.txt` (hoặc `dSYM` trên iOS) chưa được tải lên Crashlytics; cần cấu hình Gradle/CI tự động upload tệp mapping cho mỗi bản build.',
-      'Do bật `isDebuggable = false`; cần bật lại `isDebuggable = true` trên Release Build để stack trace luôn hiện tên gốc.',
+      'Do bật `isShrinkResources = true` làm xóa mất tệp tài nguyên chuỗi; cần tắt thu gọn tài nguyên để Crashlytics khôi phục tên lớp gốc.',
+      'Do thiếu quy tắc `-keep` cho toàn bộ mã nguồn ứng dụng; cần tắt hẳn R8 trên Release Build để mọi stack trace giữ nguyên tên phương thức.',
+      'Do R8 làm rối tên lớp/hàm mà chưa tải `mapping.txt` (hoặc `dSYM` trên iOS) lên Crashlytics; cần cấu hình CI/Gradle tự động upload tệp ánh xạ.',
+      'Do đặt `isDebuggable = false` làm hệ điều hành ẩn số dòng mã nguồn; cần bật lại `isDebuggable = true` trên bản phát hành để xem tên hàm gốc.',
     ],
     correctIndex: 2,
+    hint: 'Khi R8 đổi tên lớp và hàm thành `a.b.c.d`, trình biên dịch sinh ra tệp ánh xạ nào tương ứng với từng bản build để Crashlytics dịch ngược lại?',
     explanation:
-      'Khi bật R8/ProGuard obfuscation, tên lớp và hàm gốc bị rút gọn thành `a.b.c.d` và trình biên dịch sinh ra tệp `mapping.txt` tương ứng cho đúng lần build đó (tương tự tệp `dSYM` cho bản build iOS). Nếu chưa tải `mapping.txt` lên Crashlytics (thường tự động hóa qua Firebase Crashlytics Gradle Plugin), bảng điều khiển không thể dịch ngược về tên lớp, hàm và số dòng gốc.',
+      'Khi bật R8 obfuscation, tên lớp/hàm bị rút gọn thành `a.b.c.d` và Gradle sinh ra tệp `mapping.txt` riêng cho đúng bản build đó (tương tự `dSYM` trên iOS). Cần cấu hình Firebase Crashlytics Gradle Plugin hoặc CI tự động tải `mapping.txt` lên cho mỗi lần build để giải mã stack trace. Không được tắt R8 hay bật `isDebuggable = true` trên Release Build vì sẽ làm giảm bảo mật và tăng dung lượng gói.',
     theory:
       'Symbolication / De-obfuscation là bước bắt buộc trong Production Monitoring: luôn tải tự động `mapping.txt` (Android R8) và `dSYM` (iOS) lên hệ thống Crash Reporting tương ứng với từng bản build.',
     examTip:
@@ -393,14 +410,15 @@ crashlytics.setCustomKey("payment_provider", "vnpay")
 crashlytics.log("Retrying order payload parsing after fallback")
 crashlytics.recordException(parseException)`,
     options: [
-      'Thực hành tốt: đính kèm trạng thái luồng nghiệp vụ và breadcrumb giúp tái hiện lỗi nhanh, ghi nhận Non-Fatal exception mà không làm rò rỉ dữ liệu định danh cá nhân nhạy cảm (PII) như mật khẩu hay số thẻ.',
-      'Thực hành sai vì `recordException` sẽ cố tình đánh sập ứng dụng (force crash) ngay lập tức trên máy người dùng.',
-      'Thực hành chưa đủ vì bắt buộc phải truyền trực tiếp số điện thoại, email và Access Token của người dùng vào `setCustomKey` thì Crashlytics mới gom nhóm được lỗi.',
-      'Thực hành thừa vì Firebase Crashlytics mặc định tự động gửi toàn bộ nội dung biến cục bộ trong RAM mỗi khi bắt khối `try-catch`.',
+      'Thực hành tốt: đính kèm ngữ cảnh luồng nghiệp vụ và breadcrumb cho lỗi Non-Fatal giúp chẩn đoán nhanh mà không làm rò rỉ dữ liệu nhạy cảm (PII).',
+      'Thực hành rủi ro vì gọi `recordException` sẽ chủ động đánh sập ứng dụng để buộc gửi báo cáo tức thì lên máy chủ Firebase ngay khi xảy ra lỗi.',
+      'Thực hành chưa tối ưu vì nên đính kèm thêm email, số điện thoại và Access Token vào `setCustomKey` để bộ phận hỗ trợ tra cứu đúng tài khoản lỗi.',
+      'Thực hành thừa vì SDK Firebase Crashlytics mặc định tự động chặn và gửi mọi ngoại lệ đã bị bắt trong khối `try-catch` kèm đầy đủ trạng thái biến.',
     ],
     correctIndex: 0,
+    hint: 'Đánh giá hai điểm của đoạn mã: giá trị của custom keys và breadcrumb cho lỗi đã `catch`, và liệu dữ liệu ghi nhận có chứa PII nhạy cảm không.',
     explanation:
-      'Việc ghi lại Non-Fatal exception (`recordException`) kèm `setCustomKey` (bước luồng, cổng thanh toán) và `log` (breadcrumbs) giúp đội ngũ phát hiện sớm các lỗi đã bị `catch` nhưng vẫn làm hỏng trải nghiệm người dùng. Quan trọng không kém là tuân thủ quyền riêng tư: tuyệt đối không đưa PII (email, số thẻ, mật khẩu, token) vào log hay custom keys.',
+      'Ghi nhận Non-Fatal exception (`recordException`) kèm `setCustomKey` (bước thanh toán, cổng thanh toán) và `log` (breadcrumb) giúp phát hiện sớm các lỗi đã bị `catch` nhưng ảnh hưởng trải nghiệm, đồng thời tuân thủ quyền riêng tư khi không đưa PII (email, số điện thoại, mật khẩu, Access Token) vào báo cáo. Crashlytics không tự ghi ngoại lệ đã được `try-catch` và `recordException` không gây crash ứng dụng.',
     theory:
       'Non-Fatal logging cùng custom keys và breadcrumbs tăng mạnh khả năng chẩn đoán nguyên nhân gốc, nhưng luôn phải lọc sạch PII (Personally Identifiable Information) để tuân thủ bảo mật và quyền riêng tư.',
     examTip:
@@ -414,14 +432,15 @@ crashlytics.recordException(parseException)`,
     question:
       'Trên bảng điều khiển Android Vitals của Google Play Console, hai chỉ số cốt lõi nào thuộc nhóm chất lượng kỹ thuật ảnh hưởng trực tiếp tới cảnh báo Bad Behavior và khả năng hiển thị (discoverability) của ứng dụng trên cửa hàng?',
     options: [
-      'Số lượng dòng mã nguồn Kotlin trong dự án và số lượng nhánh Git đang mở trên GitHub.',
-      'Tỷ lệ Crash mà người dùng cảm nhận (User-perceived Crash Rate) và tỷ lệ treo không phản hồi (User-perceived ANR Rate).',
-      'Số lượng bài Unit Test chạy trên JVM và dung lượng ổ cứng của máy chủ CI.',
-      'Số lượng màu sắc sử dụng trong bảng màu Material Design và tổng số màn hình trong thiết kế Figma.',
+      'Tổng dung lượng tệp AAB sau khi tối ưu R8 và số lượng quyền nhạy cảm khai báo trong tệp `AndroidManifest.xml`.',
+      'Tỷ lệ Crash người dùng cảm nhận (User-perceived Crash Rate) và tỷ lệ ANR người dùng cảm nhận (User-perceived ANR Rate).',
+      'Tỷ lệ bao phủ dòng mã (Line Code Coverage) của bộ Unit Test và thời gian trung bình để hoàn tất một chu trình CI.',
+      'Điểm đánh giá trung bình của người dùng trên cửa hàng và tỷ lệ gỡ cài đặt ứng dụng trong 24 giờ đầu tiên sau khi tải.',
     ],
     correctIndex: 1,
+    hint: 'Android Vitals gắn ngưỡng Bad Behavior với hai loại sự cố độ ổn định nghiêm trọng nhất mà người dùng gặp trực tiếp: văng ứng dụng và treo không phản hồi.',
     explanation:
-      'Android Vitals theo dõi sức khỏe kỹ thuật của ứng dụng trên thiết bị thực tế; trong đó User-perceived Crash Rate (ngưỡng cảnh báo tổng thể thường là 1.09%) và User-perceived ANR Rate (ngưỡng tổng thể 0.47%) là hai chỉ số cốt lõi. Vượt ngưỡng Bad Behavior có thể khiến Google Play hiển thị cảnh báo chất lượng kém trên trang ứng dụng và giảm thứ hạng đề xuất.',
+      'Android Vitals đánh giá sức khỏe kỹ thuật cốt lõi thông qua hai chỉ số chịu ngưỡng Bad Behavior là User-perceived Crash Rate (ngưỡng tổng thể 1.09%) và User-perceived ANR Rate (ngưỡng tổng thể 0.47%). Vượt ngưỡng này có thể khiến Google Play hiển thị cảnh báo chất lượng thấp ngay trên trang ứng dụng và giảm đề xuất hiển thị. Dung lượng AAB, độ phủ test hay điểm sao không phải là hai chỉ số Bad Behavior cốt lõi của Android Vitals.',
     theory:
       'Production Monitoring không chỉ phục vụ kỹ thuật mà còn tác động trực tiếp tới tăng trưởng sản phẩm: Android Vitals sử dụng Crash Rate và ANR Rate để đánh giá chất lượng và phân phối trên Google Play.',
     examTip:
@@ -435,14 +454,15 @@ crashlytics.recordException(parseException)`,
     question:
       'Lợi ích quan trọng nhất của chiến lược phát hành từng phần (Staged Rollout trên Google Play / Phased Release trên App Store, ví dụ mở lần lượt 5% -> 20% -> 50% -> 100%) là gì?',
     options: [
-      'Giúp miễn hoàn toàn quy trình kiểm duyệt ứng dụng trên cả Google Play lẫn App Store cho các bản cập nhật lớn.',
-      'Tự động giảm dung lượng tệp cài đặt IPA và AAB xuống một nửa cho nhóm 5% người dùng đầu tiên.',
-      'Cho phép hệ điều hành tự động hạ cấp ngược lại `versionCode` thấp hơn mà không cần phát hành bản vá mới.',
-      'Giới hạn bán kính ảnh hưởng (blast radius) nếu bản phát hành chứa lỗi nghiêm trọng ẩn giấu, cho phép đội ngũ giám sát Monitoring/Crashlytics và tạm dừng phân phối trước khi ảnh hưởng toàn bộ người dùng.',
+      'Cho phép rút ngắn hoặc bỏ qua bước xét duyệt của Google Play và App Store vì bản cập nhật chỉ mới mở cho một nhóm nhỏ người dùng.',
+      'Giúp kho ứng dụng tự động thu hồi và hạ cấp bản cài đặt về `versionCode` cũ trên máy người dùng nếu chỉ số Crash Rate vượt ngưỡng cho phép.',
+      'Giảm tải băng thông máy chủ CDN của kho ứng dụng khi phát hành bản cập nhật có dung lượng lớn tới hàng triệu thiết bị di động cùng lúc.',
+      'Giới hạn bán kính ảnh hưởng (blast radius) khi có lỗi ẩn giấu, giúp đội ngũ theo dõi Monitoring/Crashlytics và tạm dừng kịp thời trước khi mở 100%.',
     ],
     correctIndex: 3,
+    hint: 'Nếu bản phát hành mới có lỗi nghiêm trọng chỉ lộ trên thiết bị thật, việc chỉ mở trước 5% giúp bạn kiểm soát thiệt hại và hành động ra sao?',
     explanation:
-      'Dù kiểm thử kỹ lưỡng, một số lỗi chỉ xuất hiện dưới lưu lượng và sự đa dạng thiết bị thật trên Production. Staged Rollout (Google Play cho chỉnh tỷ lệ phần trăm tùy chọn) và Phased Release (App Store tự động mở dần trong 7 ngày và cho phép Pause) giúp đội ngũ theo dõi Crash-Free Users Rate ở nhóm nhỏ và kịp thời dừng phân phối nếu chỉ số xấu đi.',
+      'Một số lỗi chỉ phát sinh dưới sự đa dạng thiết bị và lưu lượng thực trên Production. Staged Rollout (Google Play cho chỉnh tỷ lệ linh hoạt) và Phased Release (App Store mở dần trong 7 ngày, cho phép Pause) thu nhỏ bán kính ảnh hưởng (blast radius) để nhóm theo dõi Crash-Free Users Rate và kịp thời Halt/Pause trước khi ảnh hưởng toàn bộ người dùng. Chiến lược này không miễn kiểm duyệt và cũng không tự hạ cấp ứng dụng đã cài.',
     theory:
       'Staged Rollout / Phased Release là kỹ thuật quản trị rủi ro phát hành (progressive delivery), thu nhỏ bán kính ảnh hưởng sự cố và kết hợp chặt với Production Monitoring trước khi mở 100%.',
     examTip:
@@ -456,14 +476,15 @@ crashlytics.recordException(parseException)`,
     question:
       'Khi phát hiện lỗi nghiêm trọng trên bản phát hành `v2.4.0` đang chạy ngoài thực tế trong khi nhánh phát triển (`develop`/`main`) đã chứa nhiều tính năng dang dở cho `v2.5.0`, quy trình nhánh (branching) và đóng gói Hotfix chuẩn là gì?',
     options: [
-      'Đóng gói ngay nhánh `develop` đang chứa các tính năng chưa hoàn thiện rồi đẩy thẳng lên Production để tiết kiệm thời gian.',
-      'Sửa lỗi trực tiếp trên máy chủ sản xuất bằng cách chỉnh sửa tệp nhị phân APK đã tải lên Google Play trước đó.',
-      'Tách nhánh `hotfix/2.4.1` từ đúng Git tag `v2.4.0`, chỉ áp dụng bản vá tối thiểu đã kiểm thử, tăng phiên bản lên `2.4.1` cùng `versionCode` mới, phát hành và sau đó merge ngược bản vá vào nhánh phát triển chính.',
-      'Xóa bỏ toàn bộ nhánh tính năng của `v2.5.0` để quay ngược lịch sử Git về `v2.4.0` rồi mới bắt đầu sửa lỗi.',
+      'Tách nhánh `hotfix/2.4.1` từ đầu nhánh `develop`, dùng Feature Flag ẩn tạm các tính năng `v2.5.0` chưa hoàn thiện rồi đóng gói phát hành lên Production.',
+      'Sửa lỗi trực tiếp trên nhánh `develop` và đẩy bản `v2.5.0` ra sớm hơn kế hoạch để vừa vá lỗi thanh toán vừa tránh công sức gộp nhánh về sau.',
+      'Tách `hotfix/2.4.1` từ tag `v2.4.0`, vá tối thiểu và kiểm thử, tăng `2.4.1` cùng `versionCode` mới, phát hành rồi merge ngược nhánh chính.',
+      'Tách nhánh `hotfix/2.4.1` từ tag `v2.4.0`, vá lỗi và phát hành xong thì xóa luôn nhánh hotfix mà không cần gộp ngược vì bản `v2.5.0` đã thay đổi nhiều.',
     ],
     correctIndex: 2,
+    hint: 'Bản vá khẩn phải xuất phát từ đúng mốc mã đang chạy trên Production để không kéo code dở dang, và sau khi phát hành cần làm gì để lỗi không quay lại ở `v2.5.0`?',
     explanation:
-      'Tách nhánh Hotfix từ đúng tag của phiên bản đang chạy trên Production (`v2.4.0`) đảm bảo bản vá chỉ chứa đúng thay đổi cần thiết, không vô tình kéo theo các tính năng chưa kiểm thử của `v2.5.0`. Sau khi xác minh, gắn tag `v2.4.1` và phát hành, bắt buộc phải merge/cherry-pick ngược về nhánh chính để lỗi không tái diễn ở bản `v2.5.0`.',
+      'Tách nhánh `hotfix/2.4.1` từ đúng Git tag `v2.4.0` bảo đảm bản phát hành chỉ chứa thay đổi sửa lỗi tối thiểu, không vô tình mang theo mã dang dở của `v2.5.0` (ngay cả khi bật Feature Flag vẫn tiềm ẩn rủi ro xung đột/thay đổi phụ thuộc). Sau khi tăng phiên bản lên `2.4.1` cùng `versionCode` mới và phát hành, bắt buộc phải merge/cherry-pick ngược vào nhánh phát triển chính để lỗi không tái diễn ở `v2.5.0`.',
     theory:
       'Quy trình Hotfix chuẩn: tách từ release tag -> sửa tối thiểu & kiểm thử chặt -> tăng PATCH + `versionCode` -> phát hành -> merge ngược về nhánh chính tránh lỗi hồi quy.',
     examTip:
@@ -490,14 +511,15 @@ val logLevel = if (BuildConfig.DEBUG) {
     HttpLoggingInterceptor.Level.NONE
 }`,
     options: [
-      'Tự động thay đổi tên gói trên Google Play Store sang đuôi `.debug` cho mọi người dùng cuối để dễ nhận diện.',
-      'Cho phép cài đặt song song bản Debug và bản Release trên cùng một thiết bị Android mà không ghi đè nhau, đồng thời đảm bảo log chi tiết HTTP Body chỉ bật ở Debug Build và bị tắt ở Release Build.',
-      'Mã hóa hoàn toàn toàn bộ bảng cơ sở dữ liệu Room khi chạy trên bản Debug và xóa sạch dữ liệu khi chạy bản Release.',
-      'Cho phép cài đặt tệp `.apk` Debug lên thiết bị iOS mà không cần qua Xcode hay TestFlight.',
+      'Cho phép cài bản Debug và Release dùng chung một thư mục dữ liệu SQLite cục bộ, đồng thời tự động bật log HTTP trên cả hai bản dựng khi gắn cáp USB.',
+      'Cho phép cài song song bản Debug và Release trên cùng thiết bị mà không ghi đè nhau, đồng thời chỉ bật log HTTP Body ở Debug và tắt ở Release.',
+      'Tự động tách bản Debug thành ứng dụng riêng trên Google Play để QA tải từ cửa hàng, đồng thời mã hóa nội dung HTTP Body khi chạy ở chế độ Release.',
+      'Giúp bản Debug bỏ qua bước kiểm tra chữ ký số của Android khi nâng cấp đè lên bản Release, đồng thời nén nhỏ dung lượng log gửi về Firebase Crashlytics.',
     ],
     correctIndex: 1,
+    hint: 'Android phân biệt hai ứng dụng cài trên cùng máy dựa vào `applicationId`, còn kiểm tra `BuildConfig.DEBUG` quanh `HttpLoggingInterceptor` nhằm ngăn rủi ro gì?',
     explanation:
-      'Android định danh ứng dụng duy nhất theo `applicationId`. Thêm `applicationIdSuffix = ".debug"` khiến bản Debug có ID khác bản Release, nhờ đó lập trình viên và QA có thể cài cả hai bản song song trên một điện thoại để đối chiếu. Đồng thời, kiểm tra `BuildConfig.DEBUG` đảm bảo `HttpLoggingInterceptor.Level.BODY` (có thể chứa token/dữ liệu người dùng) không bao giờ rò rỉ ra Logcat trên Release Build.',
+      'Android định danh duy nhất mỗi ứng dụng bằng `applicationId`. Thêm `applicationIdSuffix = ".debug"` tạo định danh tách biệt nên lập trình viên và QA có thể cài song song Debug và Release trên cùng một máy (mỗi bản có sandbox dữ liệu riêng) mà không ghi đè nhau. Đồng thời, kiểm tra `BuildConfig.DEBUG` đảm bảo `HttpLoggingInterceptor.Level.BODY` (có thể chứa token, mật khẩu, dữ liệu người dùng) chỉ chạy ở Debug và tắt hoàn toàn ở Release.',
     theory:
       'Phân tách `applicationIdSuffix` và hành vi theo `BuildConfig.DEBUG` giúp cài đặt song song nhiều môi trường trên cùng thiết bị và ngăn rò rỉ log nhạy cảm ở bản phát hành.',
     examTip:
@@ -511,14 +533,15 @@ val logLevel = if (BuildConfig.DEBUG) {
     question:
       'Ngoài việc theo dõi Crash Rate và ANR Rate, vì sao Production Monitoring hiện đại (như Firebase Performance Monitoring / Telemetry) còn đo thêm các chỉ số như App Startup Latency (Cold Start), Frozen Frames và độ trễ API?',
     options: [
-      'Vì ứng dụng có thể đạt 99.9% Crash-Free nhưng vẫn gây trải nghiệm tệ (khởi động chậm, cuộn giật khung hình, màn hình chờ lâu) làm người dùng rời bỏ mà Crash Report đơn thuần không thể phản ánh.',
-      'Vì hệ điều hành Android yêu cầu mọi ứng dụng phải gửi tọa độ GPS mỗi giây về máy chủ đo hiệu năng mới được hiển thị trên Google Play.',
-      'Vì các chỉ số hiệu năng này dùng để thay thế hoàn toàn chức năng thu thập stack trace của Firebase Crashlytics.',
-      'Vì đo Frozen Frames giúp trình biên dịch tự động viết lại thuật toán sắp xếp dữ liệu trên máy người dùng.',
+      'Ứng dụng có thể đạt 99.9% Crash-Free nhưng vẫn khởi động chậm, cuộn giật hay tải API lâu khiến người dùng rời bỏ mà Crash Report không phản ánh.',
+      'Chỉ số Cold Start và Frozen Frames là nguồn dữ liệu chính để tự động giải mã stack trace khi tệp `mapping.txt` chưa kịp tải lên Crashlytics.',
+      'Google Play và App Store bắt buộc tích hợp SDK Firebase Performance Monitoring trong mã nguồn thì mới duyệt cho ứng dụng sử dụng Staged Rollout.',
+      'Đo độ trễ API và Frozen Frames giúp thay thế hoàn toàn hệ thống giám sát crash vì mọi lỗi sập ứng dụng đều bắt nguồn từ độ trễ mạng.',
     ],
     correctIndex: 0,
+    hint: 'Một ứng dụng không hề bị văng (Crash-Free rất cao) liệu có chắc chắn mang lại trải nghiệm mượt mà cho người dùng cuối hay không?',
     explanation:
-      'Một ứng dụng không crash vẫn có thể mất người dùng nếu Cold Start mất 6 giây, danh sách bị giật nặng (Frozen Frames > 700ms) hoặc màn hình thanh toán tải API mất 10 giây. Kết hợp Crash Monitoring với Performance Telemetry (startup time, jank/frozen frames, network latency) mang lại bức tranh toàn diện về chất lượng trải nghiệm thực tế.',
+      'Một ứng dụng có thể đạt 99.9% Crash-Free nhưng vẫn khiến người dùng rời bỏ nếu khởi động lạnh (Cold Start) kéo dài nhiều giây, giao diện cuộn giật nặng (Frozen Frames > 700ms) hoặc gọi API phản hồi chậm — những suy giảm trải nghiệm này không xuất hiện trong Crash Report. Kết hợp Stability (Crash/ANR) và Performance Telemetry mới cho góc nhìn toàn diện. Việc dùng SDK này không bắt buộc để Staged Rollout và không thay thế Crashlytics.',
     theory:
       'Production Monitoring toàn diện bao gồm cả độ ổn định (Stability: Crash, ANR) lẫn hiệu năng (Performance: Cold/Warm Start, Frame rendering, Network latency).',
     examTip:
@@ -532,14 +555,15 @@ val logLevel = if (BuildConfig.DEBUG) {
     question:
       'Một ứng dụng Android cũ đã phát hành lên Google Play từ nhiều năm trước nhưng KHÔNG bật Play App Signing. Không may ổ cứng chứa tệp Release Keystore duy nhất bị hỏng hoàn toàn và không có bản sao lưu. Hậu quả nghiêm trọng nhất là gì?',
     options: [
-      'Google Play sẽ tự động giải mã tệp APK cũ để trích xuất lại khóa riêng tư (private key) và gửi qua email cho chủ tài khoản.',
-      'Đội ngũ chỉ cần tạo một tệp Keystore mới cùng tên mật khẩu cũ là có thể tiếp tục đẩy bản cập nhật ghi đè lên ứng dụng hiện tại.',
-      'Người dùng hiện tại vẫn tự động nhận bản cập nhật bình thường miễn là lập trình viên tăng `versionCode` lên thêm 10 đơn vị.',
-      'Không thể ký bất kỳ bản cập nhật nào tương thích với ứng dụng hiện tại; đội ngũ buộc phải phát hành một ứng dụng mới với `applicationId` khác và mất toàn bộ cơ sở người dùng, lượt đánh giá cũng như thứ hạng cũ.',
+      'Đội ngũ chỉ cần tạo tệp Keystore mới trùng đúng alias, mật khẩu và thông tin tổ chức để tiếp tục ký bản cập nhật đè lên ứng dụng cũ.',
+      'Chủ tài khoản có thể gửi yêu cầu xác minh danh tính để Google Play cấp lại bản sao khóa riêng tư (private key) trích xuất từ bản APK gần nhất.',
+      'Đội ngũ vẫn có thể phát hành bản cập nhật mới lên cùng trang ứng dụng cũ nếu tăng `versionCode` và chuyển sang định dạng AAB cùng Play App Signing.',
+      'Không thể ký bản cập nhật nào tương thích nữa; buộc phải đăng ứng dụng mới với `applicationId` khác và mất toàn bộ người dùng, đánh giá, thứ hạng cũ.',
     ],
     correctIndex: 3,
+    hint: 'Khóa riêng tư bất đối xứng có thể khôi phục từ APK đã phát hành hay tái tạo bằng mật khẩu cũ không khi chưa đăng ký Play App Signing?',
     explanation:
-      'Khóa mật mã bất đối xứng không thể khôi phục từ khóa công khai hay từ APK đã phát hành, và tạo Keystore mới dù trùng mật khẩu vẫn sinh ra cặp khóa hoàn toàn khác. Khi không có Play App Signing, mất Release Keystore đồng nghĩa mất vĩnh viễn khả năng cập nhật `applicationId` đó — phải đăng ứng dụng hoàn toàn mới và dẫn người dùng cũ chuyển đổi thủ công.',
+      'Không thể khôi phục khóa riêng tư (private key) từ khóa công khai hay tệp APK đã phát hành, và tạo Keystore mới dù trùng alias/mật khẩu vẫn sinh ra cặp khóa mật mã hoàn toàn khác. Khi chưa bật Play App Signing, mất Release Keystore đồng nghĩa mất vĩnh viễn quyền cập nhật `applicationId` đó — bắt buộc phải tạo ứng dụng mới với `applicationId` mới và mất toàn bộ cơ sở cài đặt, đánh giá lẫn thứ hạng cũ.',
     theory:
       'Không thể tái tạo khóa riêng tư của Keystore đã mất; do đó bắt buộc phải bật Play App Signing (để Google bảo vệ App Signing Key) đồng thời sao lưu Upload Key an toàn trong hệ thống quản lý bí mật.',
     examTip:
@@ -557,14 +581,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
 
 // proguard-rules.pro hiện tại đang trống`,
     options: [
-      'Do Gson không tương thích với Android Release Build; bắt buộc phải chuyển toàn bộ dữ liệu sang lưu trữ dạng tệp văn bản CSV.',
-      'Do R8 đã làm rối (đổi tên) các thuộc tính của `UserDto` thành `a`, `b` nên Gson dùng reflection không khớp được với khóa JSON; cần dùng `@SerializedName` (hoặc `@Keep` / khai báo `-keep` rule trong `proguard-rules.pro`, hoặc dùng serializer sinh mã lúc biên dịch như Kotlinx Serialization/Moshi codegen).',
-      'Do `isDebuggable = false` làm hệ điều hành chặn mọi kết nối HTTPS trả về định dạng JSON.',
-      'Do thiếu quyền `INTERNET` trong Debug Build nhưng lại bị dư quyền `INTERNET` trong Release Build.',
+      'Do `isShrinkResources = true` xóa nhầm các trường dữ liệu JSON không dùng trong XML; cần tắt thu gọn tài nguyên trong khối `release`.',
+      'Do R8 làm rối tên thuộc tính `UserDto` khiến Gson reflection không khớp khóa JSON; cần thêm `@SerializedName`, `-keep` rule hoặc dùng codegen.',
+      'Do Gson chỉ hoạt động với lớp Java có constructor rỗng khi chạy trên bản Release; cần chuyển toàn bộ `data class` sang Java POJO và tắt R8.',
+      'Do `isDebuggable = false` làm hệ điều hành chặn quyền đọc luồng JSON từ HTTPS ở runtime; cần cấu hình lại Network Security Config cho Release.',
     ],
     correctIndex: 1,
+    hint: 'Gson mặc định dựa vào tên thuộc tính lúc runtime (reflection) để ánh xạ JSON — điều gì xảy ra với tên `fullName`, `avatarUrl` khi R8 làm rối mã?',
     explanation:
-      'Trên Debug Build, R8 không chạy nên tên trường `fullName`, `avatarUrl` giữ nguyên để Gson reflection ánh xạ đúng với JSON. Trên Release Build có bật `isMinifyEnabled = true`, R8 đổi tên trường thành `a`, `b`, khiến Gson không tìm thấy khóa khớp và gán `null` (phá vỡ non-null của Kotlin gây NPE). Khắc phục bằng `@SerializedName`, thêm `-keep` rule trong `proguard-rules.pro`, hoặc chuyển sang Kotlinx Serialization/Moshi codegen và luôn smoke-test trên Release Build.',
+      'Trên Debug Build, R8 không chạy nên tên trường `fullName`, `avatarUrl` giữ nguyên cho Gson reflection ánh xạ đúng JSON. Khi bật R8 ở Release Build, tên trường bị làm rối thành `a`, `b` nên Gson không khớp được khóa JSON và gán `null` (vi phạm non-null của Kotlin gây NPE). Giải pháp chuẩn là gắn `@SerializedName`, khai báo `-keep` rule trong `proguard-rules.pro`, hoặc chuyển sang bộ parse sinh mã lúc biên dịch (Kotlinx Serialization/Moshi codegen).',
     theory:
       'Mã sử dụng Reflection (như Gson mặc định) rất dễ gặp lỗi sau khi bật R8 obfuscation trên Release Build nếu thiếu annotation giữ tên trường hoặc `-keep` rules trong `proguard-rules.pro`.',
     examTip:
@@ -578,14 +603,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
     question:
       'Đội ngũ vừa phát hành phiên bản `v3.2.0` (`versionCode = 120`) với Staged Rollout 10% trên Google Play. Sau 2 giờ, cảnh báo Monitoring báo Crash-Free Users Rate tụt từ 99.7% xuống 91.5% do một lỗi crash nghiêm trọng trên Android 14 xuất hiện trong Crashlytics. Chuỗi hành động ứng phó sự cố chuẩn xác nhất là gì?',
     options: [
-      'Đẩy nhanh Staged Rollout từ 10% lên 100% để thu thập thêm thật nhiều Crash Report rồi mới phân tích vào tuần sau.',
-      'Chỉnh sửa tệp AAB cũ và tải lại lên Google Play với cùng `versionCode = 120` để ghi đè lên máy của nhóm 10% người dùng.',
-      'Lập tức tạm dừng (Halt) bản Staged Rollout 10% trên Google Play để chặn lan rộng; phân tích Crash Report đã giải mã từ Crashlytics để xác định nguyên nhân; tạo nhánh Hotfix `v3.2.1` với `versionCode = 121`, kiểm thử xác minh rồi phát hành thay thế theo Staged Rollout mới.',
-      'Gỡ bỏ hoàn toàn ứng dụng khỏi Google Play (Unpublish) và yêu cầu tất cả người dùng hiện tại gỡ cài đặt ứng dụng khỏi điện thoại.',
+      'Tăng Staged Rollout lên 25% để thu thập thêm mẫu Crash Report trên nhiều dòng máy Android 14 khác nhau nhằm tìm nguyên nhân gốc nhanh hơn.',
+      'Tải lại tệp AAB đã sửa lỗi lên kênh Production với cùng `versionCode = 120` để Google Play ghi đè ngay lập tức bản lỗi trên 10% thiết bị hiện tại.',
+      'Lập tức Halt Staged Rollout 10%, phân tích stack trace đã giải mã trên Crashlytics, tạo Hotfix `v3.2.1` (`versionCode = 121`) và rollout lại từng phần.',
+      'Gỡ bỏ ứng dụng khỏi cửa hàng (Unpublish) và giảm `versionCode` về `119` để Google Play tự động hạ cấp ứng dụng trên nhóm 10% thiết bị đã cài.',
     ],
     correctIndex: 2,
+    hint: 'Trong ứng phó sự cố phát hành, bước đầu tiên luôn là chặn lan rộng sang 90% người dùng còn lại; tiếp theo mới chẩn đoán và roll-forward bằng bản vá nào?',
     explanation:
-      'Ưu tiên hàng đầu khi phát hiện sự cố đang lan rộng là ngăn chặn thiệt hại thêm bằng cách Halt Staged Rollout ngay lập tức (90% người dùng còn lại không nhận bản lỗi). Tiếp theo là khoanh vùng nguyên nhân qua Crashlytics, tạo Hotfix sạch với `versionCode` mới cao hơn (`121` — vì store không cho hạ cấp hay ghi đè cùng `versionCode`), kiểm thử kỹ trên Android 14 rồi phát hành từng phần trở lại.',
+      'Ưu tiên số một là chặn sự cố lan sang 90% người dùng còn lại bằng cách Halt Staged Rollout 10% ngay lập tức. Sau đó phân tích Crash Report đã de-obfuscate trên Crashlytics, tạo nhánh Hotfix `v3.2.1` với `versionCode = 121` (vì Google Play cấm dùng lại `120` hay hạ về `119`), kiểm thử xác minh trên Android 14 rồi mở Staged Rollout mới. Tăng tỷ lệ rollout hay Unpublish toàn bộ ứng dụng đều làm trầm trọng thêm thiệt hại.',
     theory:
       'Quy trình ứng phó sự cố phát hành (Incident Response): Ngăn chặn lan rộng (Halt rollout) -> Chẩn đoán (Crashlytics/Logs) -> Khắc phục tối thiểu (Hotfix + bump `versionCode`) -> Xác minh & Rollout có kiểm soát.',
     examTip:
@@ -599,14 +625,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
     question:
       'Khi một lỗi nghiêm trọng đã phát hành tới 100% người dùng trên cả Google Play và App Store, điểm khác biệt thực tế quan trọng nào đội ngũ phát hành phải nắm rõ khi đẩy bản Hotfix khẩn cấp?',
     options: [
-      'Cả hai kho ứng dụng đều không cho phép hạ cấp tự động về bản cũ đã phát hành; buộc phải tạo bản Hotfix có `versionCode`/`CFBundleVersion` cao hơn, trong đó trên App Store có thể gửi yêu cầu duyệt khẩn cấp (Expedited App Review) để rút ngắn thời gian chờ xét duyệt.',
-      'Google Play bắt buộc phải chờ tối thiểu 14 ngày kiểm duyệt cho mọi bản Hotfix, còn App Store cho phép bỏ qua hoàn toàn App Review nếu đổi tên tệp thành `hotfix.ipa`.',
-      'App Store cho phép máy chủ tự động xóa bản mới trên máy người dùng và cài lùi về phiên bản `CFBundleVersion` cũ hơn trong vòng 5 phút.',
-      'Chỉ cần đổi `versionName` trên Google Play mà không cần tăng `versionCode`, còn trên App Store phải giữ nguyên cả `CFBundleShortVersionString` lẫn `CFBundleVersion`.',
+      'Cả hai store không cho hạ cấp tự động về bản cũ; buộc tạo Hotfix tăng `versionCode`/`CFBundleVersion`, riêng App Store có thể xin Expedited App Review.',
+      'Google Play cho phép hạ cấp trực tiếp về `versionCode` trước đó bằng một nút Rollback trên Console, còn App Store buộc phải chờ chu kỳ duyệt 7 ngày cố định.',
+      'App Store cho phép tải đè tệp `.ipa` mới với cùng `CFBundleVersion` trong trường hợp khẩn cấp, còn Google Play bắt buộc đổi cả `applicationId` khi phát hành Hotfix.',
+      'Chỉ cần tăng `versionName` trên Google Play và `CFBundleShortVersionString` trên App Store là đủ để đẩy bản vá nhanh mà không cần tăng số build nội bộ.',
     ],
     correctIndex: 0,
+    hint: 'Khác với web, ứng dụng di động đã cài có tự hạ cấp về bản cũ được không, và Apple có cơ chế gì để duyệt gấp bản vá lỗi nghiêm trọng?',
     explanation:
-      'Khác với ứng dụng web có thể rollback tức thì trên server, ứng dụng di động đã cài lên máy người dùng không thể tự động downgrade về `versionCode`/`CFBundleVersion` thấp hơn (roll-forward only). Đội ngũ phải đóng gói bản Hotfix với build/version cao hơn; trên App Store có cơ chế Expedited App Review dành riêng cho sửa lỗi crash/bảo mật nghiêm trọng để được ưu tiên duyệt nhanh.',
+      'Ứng dụng di động tuân theo nguyên lý Roll-Forward: cả Google Play lẫn App Store đều không thể tự động hạ cấp bản đã cài trên thiết bị người dùng về số phiên bản thấp hơn. Đội ngũ bắt buộc phát hành Hotfix với `versionCode`/`CFBundleVersion` cao hơn (giữ nguyên `applicationId`). Trên App Store, với lỗi crash hoặc bảo mật nghiêm trọng, nhóm có thể gửi yêu cầu duyệt khẩn cấp (Expedited App Review) để rút ngắn thời gian chờ xét duyệt.',
     theory:
       'Phát hành di động tuân theo nguyên lý Roll-Forward (chỉ tiến lên bản mới có version/build cao hơn, không thể ép thiết bị người dùng tự hạ cấp), kết hợp Feature Flag hoặc Expedited Review để giảm thời gian khắc phục.',
     examTip:
@@ -620,14 +647,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
     question:
       'Trước khi tải tệp `.aab` Release Build lên Google Play, kỹ sư muốn kiểm thử cục bộ chính xác các tệp Split APKs sẽ được sinh ra cho một thiết bị cụ thể (nhằm bắt lỗi thiếu thư viện native ABI hoặc tài nguyên ngôn ngữ). Công cụ chính thức nào của Google dùng cho mục đích này?',
     options: [
-      '`adb logcat` dùng để chuyển đổi tệp `.aab` thành tệp `.ipa` chạy trên máy ảo.',
-      '`lint` dùng để tự động đẩy trực tiếp tệp `.aab` vào thư mục `/system/app` của thiết bị.',
-      '`proguard-retrace` dùng để biên dịch mã nguồn Kotlin thành tệp `.aab` mà không cần Gradle.',
-      '`bundletool` (với lệnh `build-apks` và `install-apks`) dùng để sinh tập APK phân mảnh (`.apks`) từ `.aab` và cài đặt đúng phần tương thích với thiết bị kết nối.',
+      '`adb install-multiple` dùng để cài trực tiếp tệp `.aab` nguyên bản lên thiết bị Android đang kết nối qua cổng USB.',
+      '`apksigner` dùng để tách tệp `.aab` thành các gói Split APK theo kiến trúc CPU và kiểm tra chữ ký số của từng mảnh.',
+      '`retrace` dùng để giải nén tệp `.aab`, biên dịch lại tài nguyên ngôn ngữ và kiểm chứng cấu hình `proguard-rules.pro`.',
+      '`bundletool` (với lệnh `build-apks` và `install-apks`) sinh tập `.apks` phân mảnh từ `.aab` và cài đúng phần tương thích lên thiết bị kết nối.',
     ],
     correctIndex: 3,
+    hint: 'Google cung cấp một công cụ dòng lệnh chính thức đứng sau cơ chế chuyển đổi `.aab` thành Split APKs trên Google Play — tên của nó là gì?',
     explanation:
-      '`bundletool` chính là công cụ lõi mà Google Play sử dụng ở phía sau để biến `.aab` thành các Split APKs theo cấu hình thiết bị. Bằng cách chạy `bundletool build-apks` (có thể kèm `--connected-device`) và `bundletool install-apks`, kỹ sư mô phỏng gần như chính xác hành vi cài đặt từ Google Play ngay trên máy phát triển hoặc CI trước khi phát hành.',
+      '`bundletool` là công cụ dòng lệnh chính thức mà Google Play dùng ở phía sau để biến `.aab` thành Split APKs theo cấu hình thiết bị. Khi chạy `bundletool build-apks` (kèm `--connected-device`) và `bundletool install-apks`, kỹ sư kiểm thử cục bộ gần như y hệt quá trình cài từ Google Play. Trong khi đó `adb` không cài trực tiếp `.aab`, `apksigner` chỉ ký/xác minh APK, còn `retrace` dùng để giải mã stack trace R8.',
     theory:
       '`bundletool` là công cụ dòng lệnh chính thức để kiểm chứng gói Android App Bundle (AAB) cục bộ bằng cách tạo và cài đặt Split APKs giống cơ chế Dynamic Delivery của Google Play.',
     examTip:
@@ -641,14 +669,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
     question:
       'Khi thiết lập CI/CD pipeline (ví dụ GitHub Actions) tự động ký (Signing) Release Build Android bằng Upload Keystore, giải pháp kỹ thuật nào đảm bảo cân bằng tốt nhất giữa tự động hóa và bảo mật?',
     options: [
-      'Đổi tên tệp `.jks` thành `logo.png`, commit vào nhánh `main` và ghi trực tiếp mật khẩu Keystore vào tệp `README.md` để mọi thành viên đều chạy được.',
-      'Lưu tệp Keystore (mã hóa Base64) cùng các mật khẩu/alias dưới dạng Encrypted Secrets trên hệ thống CI có phân quyền hạn chế theo môi trường release, giải mã ra tệp tạm trong lúc chạy job ký và xóa sạch ngay sau khi hoàn tất.',
-      'Gửi tệp Keystore qua nhóm chat công khai của công ty mỗi khi cần chạy pipeline CI để người trực release tải thủ công lên runner.',
-      'Tắt bước Signing trên CI và yêu cầu Google Play chấp nhận tệp `.aab` chưa ký để tránh phải quản lý Keystore.',
+      'Commit tệp `.jks` vào một nhánh bảo vệ riêng trong kho Git nội bộ và chỉ truyền mật khẩu mở khóa qua biến môi trường không mã hóa trên runner.',
+      'Lưu Keystore dạng Base64 và mật khẩu/alias trong CI Encrypted Secrets có phân quyền môi trường release, giải mã ra tệp tạm lúc ký rồi xóa sạch sau job.',
+      'Lưu tệp Keystore cố định trên thư mục dùng chung của máy chủ build để mọi nhánh Pull Request đều có thể chạy thử tác vụ `assembleRelease` tự động.',
+      'Bỏ bước ký số trên pipeline CI và chỉ xuất tệp `.aab` chưa ký để Google Play tự động gán chữ ký mặc định khi tải lên kênh Production.',
     ],
     correctIndex: 1,
+    hint: 'Nghĩ về ba nguyên tắc của CI Secret Management: mã hóa khi lưu trữ (Encrypted Secrets), giới hạn quyền theo môi trường release và vòng đời tệp tạm (ephemeral).',
     explanation:
-      'Quy trình Signing an toàn trên CI lưu trữ tệp Keystore dạng chuỗi Base64 và mật khẩu/alias trong CI Encrypted Secrets (hoặc Cloud KMS/Secret Manager), giới hạn chỉ chạy trên nhánh/môi trường release được bảo vệ (protected environment có bước phê duyệt), giải mã thành tệp tạm trên ephemeral runner và xóa/dọn sạch sau bước ký mà không bao giờ in giá trị bí mật ra log.',
+      'Mẫu ký Release Build an toàn trên CI lưu tệp Upload Keystore dạng Base64 cùng alias/mật khẩu trong Encrypted Secrets (hoặc Cloud KMS/Vault), bảo vệ bằng Protected Environment chỉ cho phép chạy trên nhánh/tag phát hành, giải mã thành tệp tạm trong lúc chạy job ký rồi xóa sạch ngay sau đó mà không in ra log. Commit `.jks` vào Git nội bộ hay để mọi PR chạm vào khóa đều tạo nguy cơ lộ khóa, còn Google Play không chấp nhận `.aab` chưa ký.',
     theory:
       'CI/CD Signing bảo mật kết hợp Secret Store được mã hóa, kiểm soát truy cập theo môi trường (Environment Protection) và vòng đời tệp khóa ngắn hạn (ephemeral) không lưu vết trong Git hay build logs.',
     examTip:
@@ -662,14 +691,15 @@ data class UserDto(val fullName: String, val avatarUrl: String)
     question:
       'Một ứng dụng có 500.000 người dùng hoạt động mỗi ngày. Nhóm kỹ thuật cấu hình cảnh báo gửi tin nhắn Slack cho MỌI sự kiện crash đơn lẻ xảy ra, khiến kênh thông báo nhận hàng trăm tin mỗi giờ và dần bị cả đội bỏ qua (Alert Fatigue). Chiến lược thiết lập cảnh báo Production Monitoring nào hiệu quả hơn nhiều?',
     options: [
-      'Tắt hoàn toàn Firebase Crashlytics để kênh Slack yên tĩnh và chỉ kiểm tra lỗi khi có người dùng đánh giá 1 sao trên cửa hàng.',
-      'Gửi thêm email cho toàn bộ công ty mỗi khi có 1 lỗi Non-Fatal xảy ra để tăng mức độ chú ý của mọi người.',
-      'Thiết lập cảnh báo theo ngưỡng tác động và tốc độ tăng đột biến (velocity alert, lỗi mới xuất hiện ở phiên bản mới phát hành, hoặc khi Crash-Free Users Rate giảm dưới ngưỡng SLO như 99.5%) gắn kèm tag phiên bản để ưu tiên xử lý các vấn đề có tác động lớn.',
-      'Chỉ bật cảnh báo trên bản Debug Build của lập trình viên và bỏ qua hoàn toàn dữ liệu Crash Report từ bản Production.',
+      'Tắt toàn bộ cảnh báo tự động trên Slack và chỉ kiểm tra bảng điều khiển Crashlytics định kỳ mỗi tuần một lần trước khi đóng bản phát hành mới.',
+      'Chỉ gửi cảnh báo Slack cho các lỗi Fatal Crash trên hệ điều hành mới nhất, còn toàn bộ lỗi trên các phiên bản OS cũ hơn và lỗi Non-Fatal thì bỏ qua.',
+      'Thiết lập cảnh báo theo ngưỡng SLO (như Crash-Free dưới 99.5%), tốc độ tăng đột biến (velocity alert) và lỗi mới/tái xuất hiện gắn tag phiên bản phát hành.',
+      'Giữ nguyên cảnh báo cho từng sự kiện crash nhưng chuyển sang gửi vào một kênh email lưu trữ riêng để tránh làm ồn kênh Slack làm việc chính của nhóm.',
     ],
     correctIndex: 2,
+    hint: 'Để cảnh báo vừa kịp thời vừa tránh Alert Fatigue ở quy mô lớn, nên kích hoạt dựa trên từng sự cố đơn lẻ hay dựa trên tốc độ tăng, ngưỡng SLO và phiên bản mới?',
     explanation:
-      'Ở quy mô hàng trăm nghìn người dùng, luôn tồn tại các crash rải rác do thiết bị bị root, thiếu bộ nhớ cục bộ hoặc bản ROM tùy biến lỗi. Alert trên từng sự kiện đơn lẻ tạo ra Alert Fatigue làm che khuất sự cố thật. Chiến lược chuẩn là định nghĩa ngưỡng SLO (ví dụ Crash-Free < 99.5%), Velocity Alert (tốc độ lỗi tăng đột biến) và cảnh báo Regression Issue mới theo `versionName`/`versionCode` vừa phát hành.',
+      'Ở quy mô 500.000 người dùng/ngày, các crash rải rác do máy root, thiếu bộ nhớ cục bộ hay ROM tùy biến là không tránh khỏi. Cảnh báo hiệu quả phải hành động được (actionable): kích hoạt theo ngưỡng SLO (ví dụ Crash-Free < 99.5%), Velocity Alert (tốc độ lỗi tăng đột biến) và cảnh báo New/Regressed Issue gắn theo `versionName`/`versionCode` vừa phát hành. Kiểm tra mỗi tuần một lần quá chậm để chặn sự cố rollout, còn chỉ đổi sang email vẫn gây ngập thông báo.',
     theory:
       'Alerting hiệu quả trong Production Monitoring phải hành động được (actionable): kích hoạt theo ngưỡng SLO, tốc độ tăng đột biến (velocity) và sự xuất hiện lỗi mới theo phiên bản phát hành nhằm tránh Alert Fatigue.',
     examTip:

@@ -52,6 +52,7 @@ export interface RawQuestion {
   codeSnippet?: string;
   options: readonly [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
+  hint: string;
   explanation: string;
   theory: string;
   examTip: string;
@@ -83,6 +84,8 @@ export interface QuestionAttempt {
   isCorrect: boolean | null;
   /** User flagged this question inside the current session */
   flagged: boolean;
+  /** User revealed the study hint before answering */
+  hintUsed?: boolean;
   checkedAt?: number;
 }
 
@@ -149,5 +152,7 @@ export interface UserProgressStore {
   history: SessionHistoryEntry[];
   /** ISO date strings YYYY-MM-DD when the user answered at least one question */
   studyDays: string[];
+  /** Topics whose theory study guide the user has completed */
+  studiedTheoryTopics?: TopicId[];
   preferences: UserPreferences;
 }

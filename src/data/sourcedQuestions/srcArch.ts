@@ -15,6 +15,7 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Tầng điều hướng (Navigation Layer) và tầng mạng (Network Layer)',
     ],
     correctIndex: 2,
+    hint: 'Trong mô hình ba tầng của Android, có một tầng nằm giữa mang tính tùy chọn cho nghiệp vụ phức tạp — hai tầng bắt buộc còn lại là tầng nào?',
     explanation:
       'Theo hướng dẫn Modern Android App Architecture của Google, mọi ứng dụng nên có tối thiểu hai tầng cốt lõi là UI Layer (hiển thị dữ liệu ứng dụng lên màn hình và nhận tương tác) và Data Layer (chứa dữ liệu ứng dụng và logic xử lý dữ liệu). Tầng Domain/Logic Layer nằm ở giữa là tầng tùy chọn, chỉ bổ sung khi nghiệp vụ phức tạp hoặc cần tái sử dụng giữa nhiều ViewModel.',
     theory:
@@ -43,6 +44,7 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Lớp Repository điều phối các nguồn dữ liệu cục bộ và từ xa',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ đến phép ghép giữa khung vẽ hiển thị (elements) và dữ liệu mô tả màn hình cần hiện gì (state) — kết quả người dùng nhìn thấy chính là gì?',
     explanation:
       'Tài liệu chính thức của Google định nghĩa ngắn gọn: UI là kết quả của việc gắn kết các phần tử giao diện (UI elements) với trạng thái giao diện (UI state) — tức UI là những gì người dùng thấy, còn UI state là những gì ứng dụng quy định họ phải thấy. ViewModel chỉ là state holder, UDF là mô hình dòng chảy dữ liệu, còn Repository thuộc Data Layer.',
     theory:
@@ -68,9 +70,10 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Tầng giao diện (UI Layer) chịu trách nhiệm vẽ các thành phần màn hình',
       'Tầng dữ liệu (Data Layer) chịu trách nhiệm đọc ghi cơ sở dữ liệu cục bộ',
       'Tầng tài nguyên (Resource Layer) lưu trữ chuỗi văn bản và hình ảnh tĩnh',
-      'Tầng miền nghiệp vụ / logic (Domain Layer) đóng gói các UseCase dùng chung',
+      'Tầng miền nghiệp vụ / logic (Domain Layer) đóng gói UseCase dùng chung',
     ],
     correctIndex: 3,
+    hint: 'Khi nhiều ViewModel cùng cần thực hiện một nghiệp vụ phức tạp giống nhau, tầng trung gian tùy chọn nào đứng giữa UI và Data để gom gọn logic đó?',
     explanation:
       'Domain Layer (Logic Layer) nằm giữa UI Layer và Data Layer, chuyên đóng gói logic nghiệp vụ phức tạp hoặc logic đơn giản được tái sử dụng bởi nhiều ViewModel thông qua các lớp UseCase nhỏ gọn. Nhờ đó, ứng dụng tránh được trùng lặp mã giữa các màn hình và ngăn ViewModel phình to thành các lớp khổng lồ khó bảo trì.',
     theory:
@@ -93,14 +96,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Cặp thư viện Android Jetpack nào sau đây được thiết kế chuyên biệt để sử dụng trong tầng dữ liệu (Data Layer) của ứng dụng Android?',
     options: [
-      'ViewModel và Navigation, dùng để quản lý luồng màn hình và trạng thái hiển thị',
-      'Room và DataStore, dùng để lưu trữ dữ liệu có cấu trúc SQLite và dữ liệu khóa-giá trị hoặc đối tượng có kiểu bất đồng bộ',
-      'Navigation và Room, trong đó cả hai đều quản lý ngăn xếp điều hướng dữ liệu',
-      'DataStore và ViewModel, trong đó cả hai đều dùng trực tiếp để vẽ bố cục giao diện',
+      'ViewModel và Navigation, chuyên quản lý trạng thái màn hình và ngăn xếp điều hướng',
+      'Room và DataStore, chuyên lưu trữ dữ liệu SQLite có cấu trúc và dữ liệu khóa-giá trị bất đồng bộ',
+      'Navigation và Room, dùng kết hợp để điều phối chuyển màn hình và ánh xạ truy vấn dữ liệu',
+      'DataStore và ViewModel, dùng kết hợp để lưu tùy chọn người dùng và giữ trạng thái hiển thị',
     ],
     correctIndex: 1,
+    hint: 'Hãy phân loại từng thư viện Jetpack theo tầng: thành phần nào gắn với màn hình/điều hướng (UI Layer), còn thành phần nào chuyên lưu trữ bền vững?',
     explanation:
-      'Trong hệ sinh thái Android Jetpack, Room (trừu tượng hóa SQLite) và DataStore (thay thế hiện đại cho SharedPreferences dựa trên Coroutines/Flow) là hai thư viện tiêu biểu của Data Layer. Ngược lại, ViewModel (giữ UI state) và Navigation (điều hướng giữa các đích màn hình) đều thuộc về UI Layer.',
+      'Trong hệ sinh thái Android Jetpack, Room (trừu tượng hóa SQLite) và DataStore (thay thế hiện đại cho SharedPreferences dựa trên Coroutines/Flow) là hai thư viện tiêu biểu của Data Layer. Ngược lại, ViewModel (giữ UI state) và Navigation (điều hướng giữa các đích màn hình) đều thuộc về UI Layer nên mọi cặp chứa chúng không phải là cặp thuần Data Layer.',
     theory:
       'Data Layer trên Android thường kết hợp Room cho dữ liệu quan hệ có cấu trúc lớn và Jetpack DataStore cho dữ liệu cấu hình nhỏ dạng key-value hoặc proto.',
     examTip:
@@ -121,14 +125,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Phát biểu nào mô tả chính xác bản chất và vai trò của `StateFlow` trong luồng dữ liệu MVVM trên Android hiện đại?',
     options: [
-      'Là luồng dữ liệu giữ trạng thái có thể quan sát được (state-holder observable flow), luôn phát trạng thái hiện tại và các cập nhật trạng thái mới cho bên thu thập',
-      'Là một cấu trúc lưu trữ tệp nhị phân vĩnh viễn trên bộ nhớ ngoài để thay thế cơ sở dữ liệu Room',
-      'Là công cụ biên dịch mã nguồn XML sang mã máy để tăng tốc độ khởi động Activity lần đầu',
-      'Là hàng đợi sự kiện một chiều chỉ cho phép phát dữ liệu một lần duy nhất và không lưu giữ giá trị hiện tại',
+      'Luồng dữ liệu giữ trạng thái có thể quan sát, phát giá trị hiện tại và mọi cập nhật mới cho bên thu thập',
+      'Luồng lạnh (cold flow) chỉ chạy lại khối mã từ đầu cho từng bên thu thập và không lưu giữ trạng thái chung',
+      'Luồng sự kiện dùng một lần mặc định không có giá trị khởi tạo và không phát lại giá trị gần nhất khi đăng ký',
+      'Bộ lưu trữ dữ liệu bất đồng bộ xuống bộ nhớ thiết bị nhằm duy trì trạng thái màn hình sau khi khởi động lại',
     ],
     correctIndex: 0,
+    hint: 'Chú ý hai đặc điểm của `StateFlow`: nó là hot flow luôn nắm giữ một giá trị hiện tại (state-holder) và phát cả giá trị đó lẫn các thay đổi mới.',
     explanation:
-      'Theo Google Android Developers, `StateFlow` là một hot observable flow chuyên giữ trạng thái (state-holder): nó luôn có một giá trị trạng thái hiện tại và tự động phát ra giá trị hiện tại cũng như mọi cập nhật trạng thái mới nhất tới các collector ở tầng UI. Nó không phải hệ thống lưu tệp đĩa, không phải trình biên dịch XML và khác với luồng không lưu trạng thái hiện tại.',
+      'Theo Google Android Developers, `StateFlow` là một hot observable flow chuyên giữ trạng thái (state-holder): nó luôn có một giá trị trạng thái hiện tại và tự động phát ra giá trị hiện tại cũng như mọi cập nhật trạng thái mới nhất tới các collector ở tầng UI. Nó khác với cold `Flow` (chạy mới cho mỗi collector), khác với `SharedFlow` mặc định không có giá trị khởi tạo/replay=0, và không phải cơ chế lưu trữ đĩa bền vững như DataStore hay Room.',
     theory:
       'Trong kiến trúc MVVM kết hợp Kotlin Coroutines, `StateFlow` là thành phần trung tâm để ViewModel phơi bày UI State bất biến theo cơ chế quan sát phản ứng.',
     examTip:
@@ -150,13 +155,14 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Trong một dự án đa nền tảng sử dụng Kotlin Multiplatform (KMP) hướng tới cả Android và iOS, mục đích chính của source set `commonMain` là gì?',
     options: [
       'Định nghĩa riêng các API phụ thuộc sâu vào hệ điều hành Android SDK và UIKit của iOS',
-      'Lưu trữ độc quyền các bộ kiểm thử đơn vị và kiểm thử giao diện cho tất cả các nền tảng',
+      'Lưu trữ độc quyền các bộ kiểm thử đơn vị và kiểm thử giao diện cho tất cả các nền tảng đích',
       'Chứa mã nguồn Kotlin dùng chung cho tất cả các nền tảng đích (target platforms) đã khai báo',
       'Chứa các tệp cấu hình chữ ký số và chứng chỉ phát hành riêng cho Google Play và App Store',
     ],
     correctIndex: 2,
+    hint: 'Phân tách tên gọi `commonMain`: "common" chỉ phạm vi chia sẻ giữa các target, còn "Main" đối lập với "Test" để phân biệt mã sản phẩm với mã kiểm thử.',
     explanation:
-      'Trong cấu trúc source set của Kotlin Multiplatform, `commonMain` là nơi đặt mã nguồn Kotlin thuần dùng chung cho mọi nền tảng đích được khai báo (như Android, iOS, Desktop). Mã đặc thù hệ điều hành phải nằm ở `androidMain` hoặc `iosMain`, còn mã kiểm thử nằm trong các source set tương ứng như `commonTest`, `androidUnitTest` hay `iosTest`.',
+      'Trong cấu trúc source set của Kotlin Multiplatform, `commonMain` là nơi đặt mã nguồn Kotlin thuần dùng chung cho mọi nền tảng đích được khai báo (như Android, iOS, Desktop). Mã đặc thù hệ điều hành phải nằm ở `androidMain` hoặc `iosMain`, mã kiểm thử nằm trong các source set tương ứng như `commonTest`, còn cấu hình ký số phát hành nằm ở tầng build/signing riêng của từng nền tảng.',
     theory:
       'Kotlin source set là đơn vị tổ chức chia sẻ mã cốt lõi trong KMP, trong đó `commonMain` đóng vai trò lõi mã nguồn dùng chung cao nhất giữa mọi target.',
     examTip:
@@ -177,12 +183,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo vòng đời của Android Jetpack Architecture Components, một đối tượng `ViewModel` bị hủy hoàn toàn (`onCleared()`) vào thời điểm nào?',
     options: [
-      'Ngay lập tức mỗi khi Activity hoặc Fragment gọi phương thức `onPause()` do mất tiêu điểm',
-      'Luôn luôn bị hủy ngay sau khi Activity chuyển vào nền và gọi phương thức `onStop()`',
-      'Luôn luôn bị hủy ngay sau mỗi lần `onDestroy()` được gọi, kể cả khi người dùng chỉ xoay ngang màn hình',
-      'Chỉ bị hủy sau khi Activity/Fragment gọi `onDestroy()` trong trường hợp kết thúc thực sự chứ không phải thay đổi cấu hình',
+      'Ngay sau khi Activity hoặc Fragment gọi `onPause()` do một hộp thoại hệ thống che khuất màn hình',
+      'Ngay sau khi ứng dụng chuyển xuống nền và Activity hoàn tất phương thức vòng đời `onStop()`',
+      'Ngay sau mọi lần `onDestroy()` được gọi, kể cả khi hệ thống tái tạo Activity do xoay màn hình',
+      'Chỉ sau khi chủ sở hữu gọi `onDestroy()` để kết thúc hẳn chứ không phải do thay đổi cấu hình',
     ],
     correctIndex: 3,
+    hint: 'Hãy nhớ lý do chính tạo ra `ViewModel`: nó phải sống sót qua sự kiện xoay màn hình — sự kiện vốn vẫn kích hoạt `onDestroy()` trên Activity cũ.',
     explanation:
       'Mục tiêu sống còn của `ViewModel` là bảo toàn trạng thái màn hình xuyên qua các thay đổi cấu hình (configuration change) như xoay màn hình hay đổi kích thước cửa sổ — khi đó Activity bị `onDestroy()` rồi tạo lại nhưng `ViewModel` vẫn sống. `ViewModel` chỉ gọi `onCleared()` và bị hủy sau `onDestroy()` khi chủ sở hữu thực sự kết thúc (như người dùng nhấn Back thoát màn hình).',
     theory:
@@ -204,14 +211,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Phương án nào nêu đầy đủ và chính xác nhất các lý do kỹ thuật để sử dụng `ViewModel` trong kiến trúc ứng dụng Android?',
     options: [
-      'Giúp dữ liệu màn hình sống sót qua thay đổi hướng màn hình và tách mã xử lý dữ liệu khỏi mã cập nhật giao diện vốn phụ thuộc vòng đời UI',
-      'Ngăn chặn dữ liệu tự động cập nhật lên giao diện để lập trình viên phải tự vẽ lại từng khung hình thủ công',
-      'Thay thế hoàn toàn cơ sở dữ liệu cục bộ SQLite giúp dữ liệu người dùng tồn tại vĩnh viễn kể cả khi tắt nguồn máy',
-      'Cho phép lưu trực tiếp tham chiếu tới các đối tượng `View` và `Activity` nhằm gọi trực tiếp hộp thoại hệ thống',
+      'Giữ dữ liệu sống sót qua thay đổi hướng màn hình và tách logic xử lý khỏi vòng đời UI',
+      'Thay thế hoàn toàn cơ sở dữ liệu cục bộ để lưu trữ lâu dài dữ liệu người dùng khi tắt máy',
+      'Lưu giữ tham chiếu trực tiếp tới các đối tượng `View` và `Activity` để cập nhật giao diện nhanh hơn',
+      'Tự động tuần tự hóa toàn bộ trạng thái ứng dụng xuống đĩa cứng khi hệ điều hành thu hồi tiến trình',
     ],
     correctIndex: 0,
+    hint: 'Hãy phân biệt giới hạn bộ nhớ của `ViewModel` (chỉ nằm trong RAM trong phiên sống của tiến trình) với vai trò tách biệt trách nhiệm và xoay màn hình.',
     explanation:
-      'Google Android Developers chỉ ra hai lý do cốt lõi khi dùng `ViewModel`: thứ nhất, `ViewModel` và dữ liệu của nó sống sót qua thay đổi cấu hình (như xoay màn hình) của Activity/Fragment; thứ hai, nó tách biệt mã không cần phụ thuộc vào vòng đời UI khỏi mã vẽ giao diện. `ViewModel` không thay thế lưu trữ dài hạn khi tắt máy, không ngăn UI tự cập nhật và tuyệt đối không được giữ tham chiếu `View`/`Activity`.',
+      'Google Android Developers chỉ ra hai lý do cốt lõi khi dùng `ViewModel`: thứ nhất, `ViewModel` và dữ liệu của nó sống sót qua thay đổi cấu hình (như xoay màn hình) của Activity/Fragment; thứ hai, nó tách biệt mã không cần phụ thuộc vào vòng đời UI khỏi mã vẽ giao diện. `ViewModel` chỉ lưu trong bộ nhớ RAM nên không thay thế cơ sở dữ liệu khi tắt máy, không tự tuần tự hóa xuống đĩa khi bị system process death (việc đó cần `SavedStateHandle`), và tuyệt đối không được giữ tham chiếu `View`/`Activity`.',
     theory:
       '`ViewModel` thực thi nguyên tắc Separation of Concerns cho UI Layer bằng cách đóng vai trò bộ giữ trạng thái có nhận thức vòng đời (lifecycle-aware state holder).',
     examTip:
@@ -231,14 +239,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi ứng dụng di động quản lý nhiều loại dữ liệu nghiệp vụ khác nhau (ví dụ: danh sách phim, hồ sơ người dùng, lịch sử thanh toán), cách tổ chức tầng `Repository` nào tuân thủ đúng khuyến nghị kiến trúc của Android?',
     options: [
-      'Gộp toàn bộ các nguồn dữ liệu của mọi thực thể vào chung một lớp Repository duy nhất để các ViewModel dễ gọi tập trung',
-      'Tạo một lớp Repository riêng cho từng loại dữ liệu nghiệp vụ khác nhau, mỗi Repository điều phối các nguồn dữ liệu (API/DB) của riêng loại đó',
-      'Bỏ qua lớp Repository và để từng màn hình UI gọi thẳng từng Data Source cục bộ và từ xa cho gọn mã nguồn',
-      'Tạo một Repository mới cho từng nút bấm trên màn hình bất kể chúng dùng chung cùng một bảng dữ liệu',
+      'Gộp toàn bộ nguồn dữ liệu của mọi thực thể vào một lớp Repository duy nhất để các ViewModel gọi tập trung',
+      'Tạo một lớp Repository riêng cho từng loại dữ liệu để điều phối các nguồn API và cơ sở dữ liệu của nó',
+      'Bỏ qua lớp Repository trung gian để mỗi ViewModel gọi trực tiếp các Data Source cục bộ và từ xa cho gọn',
+      'Tạo một lớp Repository riêng cho từng màn hình UI ngay cả khi nhiều màn hình dùng chung một thực thể dữ liệu',
     ],
     correctIndex: 1,
+    hint: 'Áp dụng nguyên tắc đơn trách nhiệm cho Data Layer: ranh giới của một Repository nên chia theo màn hình, gộp toàn app hay theo loại dữ liệu?',
     explanation:
-      'Theo Android App Architecture, quan điểm gom mọi loại nguồn dữ liệu khác nhau vào cùng một Repository là sai lầm vì tạo ra lớp khổng lồ vi phạm nguyên tắc đơn trách nhiệm. Chuẩn mực là tạo một Repository riêng cho mỗi loại dữ liệu ứng dụng xử lý (ví dụ `MoviesRepository`, `PaymentsRepository`), còn bản thân một Repository đó mới kết hợp nhiều Data Source (Remote API, Local DB) phục vụ cho chính loại dữ liệu ấy.',
+      'Theo Android App Architecture, gom mọi loại dữ liệu khác nhau vào chung một Repository duy nhất sẽ tạo lớp khổng lồ vi phạm nguyên tắc đơn trách nhiệm, còn tạo Repository theo từng màn hình sẽ gây trùng lặp khi nhiều màn hình dùng chung thực thể. Chuẩn mực là tạo một Repository riêng cho mỗi loại dữ liệu ứng dụng xử lý (ví dụ `MoviesRepository`, `PaymentsRepository`), còn bản thân một Repository đó mới điều phối nhiều Data Source (Remote API, Local DB) phục vụ chính loại dữ liệu ấy.',
     theory:
       'Mỗi miền dữ liệu trong Data Layer nên sở hữu một Repository riêng biệt đóng gói các nguồn dữ liệu liên quan, đảm bảo ranh giới trách nhiệm sạch sẽ và dễ mở rộng.',
     examTip:
@@ -261,12 +270,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     options: [
       'Tăng khả năng tái sử dụng mã nguồn giữa các thành phần khác nhau trong dự án',
       'Giúp việc tái cấu trúc (refactoring) mã nguồn dễ dàng hơn nhờ giảm sự phụ thuộc cứng',
-      'Hỗ trợ kiểm thử đơn vị thuận tiện hơn bằng cách tiêm các bản giả lập (Fake/Mock Repository)',
-      'Trực tiếp làm tăng tốc độ xử lý CPU và khiến ứng dụng chạy nhanh hơn đáng kể ở thời điểm thực thi',
+      'Hỗ trợ kiểm thử đơn vị thuận tiện hơn bằng cách tiêm bản giả lập (Fake/Mock Repository) độc lập',
+      'Trực tiếp tăng tốc độ xử lý CPU và giúp ứng dụng chạy nhanh hơn đáng kể ở thời điểm thực thi',
     ],
     correctIndex: 3,
+    hint: 'Dependency Injection cải thiện thiết kế và bảo trì phần mềm ở mức kiến trúc mã nguồn — hãy tìm phương án tuyên bố lợi ích ở khía cạnh hoàn toàn khác.',
     explanation:
-      'Tài liệu Google Android Developers liệt kê ba lợi ích cốt lõi của Dependency Injection: tăng khả năng tái sử dụng mã (reusability), dễ dàng tái cấu trúc (ease of refactoring) và dễ kiểm thử (ease of testing) nhờ khả năng thay thế Repository/DataSource thật bằng bản giả lập. DI là mẫu thiết kế cấu trúc mã, KHÔNG làm ứng dụng chạy nhanh hơn về mặt hiệu năng thực thi.',
+      'Tài liệu Google Android Developers liệt kê ba lợi ích cốt lõi của Dependency Injection: tăng khả năng tái sử dụng mã (reusability), dễ dàng tái cấu trúc (ease of refactoring) và dễ kiểm thử (ease of testing) nhờ khả năng thay thế Repository/DataSource thật bằng bản giả lập. DI là mẫu thiết kế cấu trúc mã, KHÔNG trực tiếp làm tăng tốc độ CPU hay khiến ứng dụng chạy nhanh hơn về mặt hiệu năng thực thi.',
     theory:
       'Dependency Injection tách rời việc khởi tạo đối tượng phụ thuộc khỏi nơi sử dụng chúng, giúp kiến trúc phân tầng linh hoạt, giảm ghép nối chặt và dễ viết Unit Test.',
     examTip:
@@ -287,12 +297,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi xây dựng giao diện bằng Jetpack Compose trên Android, để lưu giữ một biến trạng thái giao diện đơn giản có thể sống sót qua thay đổi cấu hình (configuration change như xoay màn hình), lập trình viên nên sử dụng API nào?',
     options: [
-      'Hàm `remember {}`, vì nó tự động tuần tự hóa mọi biến vào đĩa cứng mỗi khi xoay màn hình',
-      'Hàm `mutableStateOf()` khai báo cục bộ trần mà không cần bất kỳ bộ ghi nhớ nào',
-      'Hàm `rememberSaveable {}`, giúp tự động lưu và khôi phục trạng thái thông qua cơ chế Saved Instance State',
-      'Kỹ thuật State Hoisting đơn thuần, vì nâng trạng thái lên Composable cha tự động chống mất dữ liệu khi hủy Activity',
+      'Hàm `remember {}`, vì nó tự động bảo toàn giá trị xuyên qua cả recomposition lẫn thay đổi cấu hình',
+      'Hàm `mutableStateOf()` khai báo cục bộ trần mà không cần bất kỳ cơ chế ghi nhớ trạng thái nào',
+      'Hàm `rememberSaveable {}`, giúp tự động lưu và khôi phục trạng thái thông qua Saved Instance State',
+      'Kỹ thuật State Hoisting đơn thuần, vì nâng trạng thái lên Composable cha tự chống mất dữ liệu khi xoay',
     ],
     correctIndex: 2,
+    hint: 'Trong Compose, có sự khác biệt lớn giữa việc giữ biến qua lần vẽ lại (recomposition) và việc lưu vào Bundle để sống sót khi Activity bị hủy tạo lại.',
     explanation:
       'Trong Jetpack Compose, `remember {}` chỉ giữ giá trị xuyên qua các lần tái kết hợp (recomposition) nhưng sẽ bị mất khi xảy ra configuration change khiến Activity tái tạo. Ngược lại, `rememberSaveable {}` tự động lưu giá trị (các kiểu hỗ trợ Bundle hoặc dùng Saver tùy chỉnh) vào Saved Instance State để tồn tại qua configuration change và cả system-initiated process death. Tương tự, `mutableStateOf()` khai báo cục bộ trần sẽ bị khởi tạo lại mỗi lần recomposition, còn State Hoisting chỉ nâng trạng thái lên Composable cha chứ không tự bảo toàn dữ liệu qua thay đổi cấu hình nếu thiếu `rememberSaveable` hoặc `ViewModel`.',
     theory:
@@ -315,14 +326,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Nhận định nào đúng nhất về việc đặt các tác vụ tốn thời gian (time-consuming tasks) và yêu cầu nhập xuất I/O (như gọi mạng hoặc đọc ghi tệp) trực tiếp trong lớp `Activity` hoặc `Fragment`?',
     options: [
-      'Không nên làm như vậy vì dễ gây chặn luồng giao diện, mất kết quả khi thay đổi cấu hình và vi phạm nguyên tắc tách biệt trách nhiệm kiến trúc',
-      'Nên đặt trực tiếp trong `Activity` để tiết kiệm bộ nhớ RAM do không cần khởi tạo thêm lớp `Repository` hay `ViewModel`',
-      'Chỉ nên tránh với tác vụ đọc cơ sở dữ liệu, còn các lời gọi HTTP tải ảnh nên đặt thẳng trong hàm `onCreate()` của `Activity`',
-      'Hoàn toàn được khuyến khích vì hệ điều hành Android tự động chuyển mọi dòng mã viết trong `Activity` sang luồng nền',
+      'Không nên làm vậy vì dễ chặn luồng UI, mất kết quả khi đổi cấu hình và vi phạm tách biệt trách nhiệm',
+      'Nên đặt trực tiếp trong `Activity` để tiết kiệm bộ nhớ RAM do không cần khởi tạo thêm `Repository` hay `ViewModel`',
+      'Chỉ nên tránh với tác vụ đọc cơ sở dữ liệu, còn lời gọi HTTP tải ảnh nên đặt thẳng trong `onCreate()` của `Activity`',
+      'Hoàn toàn được khuyến khích vì hệ điều hành Android tự động chuyển mọi dòng mã trong `Activity` sang luồng nền',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ đến luồng thực thi mặc định của `Activity` (Main Thread) và chuyện gì xảy ra khi người dùng xoay màn hình giữa lúc tác vụ mạng đang chạy.',
     explanation:
-      'Google Android Developers nhấn mạnh không được thực thi tác vụ tốn thời gian và I/O trực tiếp trong `Activity`/`Fragment`. UI Controller có vòng đời biến động mạnh (dễ bị hủy tạo lại khi xoay màn hình hoặc thiếu RAM) và chạy trên Main Thread; do đó tác vụ I/O phải được ủy thác xuống `Repository` ở Data Layer chạy bất đồng bộ trên luồng nền và điều phối qua `ViewModel`.',
+      'Google Android Developers nhấn mạnh không được thực thi tác vụ tốn thời gian và I/O trực tiếp trong `Activity`/`Fragment`. UI Controller có vòng đời biến động mạnh (dễ bị hủy tạo lại khi xoay màn hình hoặc thiếu RAM) và chạy trên Main Thread; hệ điều hành không tự đẩy mã trong `Activity` sang luồng nền và thậm chí chặn gọi mạng đồng bộ trên Main Thread. Do đó mọi tác vụ I/O phải ủy thác xuống `Repository` ở Data Layer chạy bất đồng bộ trên luồng nền và điều phối qua `ViewModel`.',
     theory:
       'Activity và Fragment chỉ nên tập trung điều phối hiển thị và sự kiện hệ thống; mọi thao tác I/O và xử lý nặng phải nằm ngoài UI Controller để tránh ANR và rò rỉ tài nguyên.',
     examTip:
@@ -343,12 +355,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo tài liệu Kotlin Multiplatform Pathway của Google Android Developers, phát biểu nào KHÔNG đúng khi nói về lợi ích của việc áp dụng Kotlin Multiplatform (KMP)?',
     options: [
-      'Đạt hiệu năng Native trên từng nền tảng đích vì mã nguồn được biên dịch sát nền tảng',
+      'Đạt hiệu năng Native trên từng nền tảng đích nhờ mã nguồn được biên dịch sát nền tảng hệ điều hành',
       'Loại bỏ hoàn toàn nhu cầu phải viết bất kỳ dòng mã đặc thù nền tảng nào trong mọi dự án',
       'Cho phép áp dụng dần dần (gradual adoption), bắt đầu từ thành phần nhỏ rồi mở rộng phạm vi chia sẻ',
-      'Linh hoạt lựa chọn phần mã muốn chia sẻ và phần mã muốn viết thuần Native, đồng thời giảm trùng lặp mã nguồn',
+      'Linh hoạt lựa chọn phần mã muốn chia sẻ và phần mã viết thuần Native, đồng thời giảm trùng lặp mã',
     ],
     correctIndex: 1,
+    hint: 'Hãy cảnh giác với tuyên bố mang tính tuyệt đối 100%: triết lý KMP là chia sẻ linh hoạt hay ép xóa bỏ hoàn toàn mọi mã đặc thù của Android và iOS?',
     explanation:
       'Triết lý thực dụng của Kotlin Multiplatform là chia sẻ mã linh hoạt chứ KHÔNG cố gắng loại bỏ 100% mã đặc thù nền tảng: đội ngũ vẫn có thể và thường viết mã Native cho giao diện chuẩn OS hoặc các API phần cứng chuyên biệt. Các lợi ích đích thực của KMP gồm hiệu năng Native, quyền tự do chọn phần chia sẻ, khả năng áp dụng từng bước và giảm thời gian bảo trì mã trùng lặp.',
     theory:
@@ -371,14 +384,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Cách tiếp cận chia sẻ mã nguồn nào được Google Android Developers ghi nhận là phổ biến và phù hợp khi các đội ngũ di động bắt đầu áp dụng Kotlin Multiplatform (KMP)?',
     options: [
-      'KMP áp đặt cứng một danh sách cố định các tầng bắt buộc phải chia sẻ thì mới đạt được hiệu năng tối ưu',
-      'Chỉ được phép chia sẻ các tệp bố cục giao diện, hoàn toàn không thể chia sẻ tầng mạng hay cơ sở dữ liệu',
-      'Bắt đầu từ việc chia sẻ một tập hợp rõ ràng của Logic Layer và Data Layer (mô hình dữ liệu, DB, tầng mạng, kiểm thử), đồng thời có thể mở rộng linh hoạt sang presentation hoặc UI bằng Compose Multiplatform',
-      'Bắt buộc phải xóa toàn bộ mã Swift và Kotlin hiện có để viết lại toàn bộ sản phẩm cùng lúc trong một lần duy nhất',
+      'KMP áp đặt cứng một danh sách cố định các tầng bắt buộc phải chia sẻ thì mới đạt hiệu năng tối ưu',
+      'Chỉ hỗ trợ chia sẻ các tệp định nghĩa giao diện, hoàn toàn chưa chia sẻ được tầng mạng hay cơ sở dữ liệu',
+      'Khởi đầu chia sẻ Logic và Data Layer (mô hình, DB, mạng, test), sau đó mở rộng linh hoạt lên presentation hoặc UI',
+      'Bắt buộc xóa toàn bộ mã Swift và Kotlin hiện có để viết lại toàn bộ sản phẩm cùng lúc trong một lần duy nhất',
     ],
     correctIndex: 2,
+    hint: 'Các đội ngũ có sẵn ứng dụng Android/iOS thường muốn giảm rủi ro bằng cách chia sẻ phần nào trước tiên — tầng dữ liệu/nghiệp vụ thuần hay viết lại toàn bộ?',
     explanation:
-      'Theo KMP Pathway, KMP không ép buộc một khuôn mẫu duy nhất: các đội ngũ di động thường khởi đầu an toàn bằng cách chia sẻ một lát cắt rõ ràng của nghiệp vụ và dữ liệu (data models, database access, networking và unit tests liên quan), sau đó tùy nhu cầu có thể mở rộng lên presentation logic hoặc cả giao diện với Compose Multiplatform.',
+      'Theo KMP Pathway, KMP không ép buộc một khuôn mẫu duy nhất và không buộc viết lại toàn bộ ứng dụng cùng lúc: các đội ngũ di động thường khởi đầu an toàn bằng cách chia sẻ một lát cắt rõ ràng của nghiệp vụ và dữ liệu (data models, database access, networking và unit tests liên quan), sau đó tùy nhu cầu có thể mở rộng lên presentation logic hoặc cả giao diện với Compose Multiplatform.',
     theory:
       'Khả năng chia sẻ từng lớp từ Data Layer và Logic Layer trở lên giúp các đội ngũ giảm rủi ro kỹ thuật khi chuyển đổi sang kiến trúc đa nền tảng.',
     examTip:
@@ -405,6 +419,7 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Source set `commonMain` chứa mã nguồn dùng chung cho mọi nền tảng đích',
     ],
     correctIndex: 3,
+    hint: 'Source set nào phải biên dịch thành công trên TẤT CẢ các nền tảng Android, iOS và Desktop nên không thể phụ thuộc thư viện chỉ chạy ở một hệ điều hành?',
     explanation:
       'Mã nguồn trong `commonMain` phải biên dịch thành công trên tất cả các target đã khai báo (Android, iOS, Desktop), vì vậy KMP ngăn chặn việc thêm trực tiếp thư viện chỉ hỗ trợ một nền tảng riêng lẻ vào `commonMain`. Các thư viện đặc thù hệ điều hành chỉ được khai báo trong source set tương ứng (`androidMain`, `iosMain`, `jvmMain`), còn thư viện đa nền tảng dùng chung mới đặt ở `commonMain`.',
     theory:
@@ -427,14 +442,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo khuyến nghị Modern Android App Architecture của Google về xử lý UI Events, các sự kiện phát sinh từ `ViewModel` gửi tới giao diện (như hiển thị thông báo lỗi một lần hoặc phản hồi sau khi lưu thành công) nên được mô hình hóa như thế nào?',
     options: [
-      'Gọi trực tiếp phương thức hiển thị `Toast` hoặc `Snackbar` từ bên trong `ViewModel` thông qua tham chiếu `Context`',
-      'Mô hình hóa chúng thành một phần của UI State bất biến để UI quan sát, hiển thị và thông báo ngược lại ViewModel khi đã xử lý xong',
-      'Phát qua biến toàn cục tĩnh trong lớp `Application` để bất kỳ màn hình nào đang mở cũng tự đọc ngẫu nhiên',
-      'Bỏ qua không cần theo dõi trạng thái xử lý vì các sự kiện dùng một lần không bao giờ bị mất khi xoay màn hình',
+      'Gọi trực tiếp phương thức hiển thị `Toast` hoặc `Snackbar` từ bên trong `ViewModel` qua tham chiếu `Context`',
+      'Mô hình hóa thành một phần của UI State bất biến để UI quan sát, hiển thị và báo lại ViewModel khi xử lý xong',
+      'Phát qua luồng sự kiện không lưu trạng thái (Channel hoặc SharedFlow không replay) rồi bỏ qua xác nhận từ UI',
+      'Bỏ qua việc theo dõi trạng thái xử lý vì các sự kiện dùng một lần không bao giờ bị thất lạc khi xoay màn hình',
     ],
     correctIndex: 1,
+    hint: 'Nếu gửi sự kiện kiểu bắn-và-quên (fire-and-forget) khi UI vừa bị dừng hoặc xoay màn hình, sự kiện có thể bị mất — theo UDF nên biểu diễn chúng thành gì?',
     explanation:
-      'Hướng dẫn kiến trúc hiện đại của Google khuyến nghị mọi UI event bắt nguồn từ `ViewModel` đều nên được chuyển đổi thành UI State (ví dụ danh sách `userMessages` trong `UiState`), sau khi UI hiển thị thì gọi hàm thông báo cho `ViewModel` xóa thông điệp đó khỏi state. Cách tiếp cận này tuân thủ tuyệt đối Unidirectional Data Flow và đảm bảo sự kiện không bị thất lạc khi giao diện đang dừng hoặc tái tạo do đổi cấu hình.',
+      'Hướng dẫn kiến trúc hiện đại của Google khuyến nghị mọi UI event bắt nguồn từ `ViewModel` đều nên được chuyển đổi thành UI State (ví dụ danh sách `userMessages` trong `UiState`), sau khi UI hiển thị thì gọi hàm thông báo cho `ViewModel` xóa thông điệp đó khỏi state. Cách tiếp cận này tuân thủ tuyệt đối Unidirectional Data Flow và khắc phục nhược điểm thất lạc sự kiện khi giao diện đang dừng hoặc tái tạo mà các cơ chế bắn-và-quên như Channel/SharedFlow không replay dễ gặp phải, đồng thời không làm rò rỉ `Context` trong `ViewModel`.',
     theory:
       'Chuyển hóa ViewModel events thành UI State đảm bảo tính nhất quán theo UDF: UI luôn là phản chiếu trung thực của trạng thái tại mọi thời điểm vòng đời.',
     examTip:
@@ -455,14 +471,15 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo phân tách trách nhiệm trong Modern Android App Architecture của Google, vị trí đúng của logic hành vi giao diện (UI behavior logic — như cách hiển thị định dạng trên màn hình, điều khiển cuộn, mở Snackbar hay xử lý điều hướng UI) là ở đâu?',
     options: [
-      'Bắt buộc đặt toàn bộ trong `ViewModel` để tránh viết bất kỳ hàm hỗ trợ nào bên trong lớp UI',
-      'Đặt trong tầng `Data Layer` cạnh lớp `Repository` để đồng bộ trực tiếp với cơ sở dữ liệu cục bộ',
-      'Đặt trong tầng `Domain Layer` dưới dạng UseCase thuần Kotlin dù cần phụ thuộc trực tiếp vào `NavController`',
-      'Đặt trong các lớp UI (Composable/Activity/Fragment) hoặc lớp giữ trạng thái thuần (plain state holder) thay vì đặt trong `ViewModel`',
+      'Đặt toàn bộ trong `ViewModel` để tập trung mọi luồng điều khiển và không viết hàm hỗ trợ ở lớp UI',
+      'Đặt trong `Data Layer` cạnh `Repository` để đồng bộ trực tiếp hành vi màn hình với dữ liệu cục bộ',
+      'Đặt trong `Domain Layer` dưới dạng các UseCase dù cần phụ thuộc trực tiếp vào `NavController` hoặc `Context`',
+      'Đặt trong lớp UI (Composable/Activity/Fragment) hoặc plain state holder thay vì đặt trong `ViewModel`',
     ],
     correctIndex: 3,
+    hint: 'Những thao tác như cuộn danh sách, mở Snackbar hay dùng `NavController` phụ thuộc trực tiếp vào bộ công cụ UI/Context — thành phần nào không nên giữ chúng?',
     explanation:
-      'Tài liệu Google phân biệt rõ hai loại logic: logic nghiệp vụ / tạo dữ liệu màn hình thuộc `ViewModel`, Domain và Data Layer; còn UI behavior logic (cách trình bày trạng thái lên màn hình, điều khiển `SnackbarHostState`, `NavController`, định dạng phụ thuộc `Context`/tài nguyên UI) KHÔNG nên nằm trong `ViewModel` mà nên đặt ở lớp UI hoặc plain state holder có vòng đời gắn liền với UI.',
+      'Tài liệu Google phân biệt rõ hai loại logic: logic nghiệp vụ / tạo dữ liệu màn hình thuộc `ViewModel`, Domain và Data Layer; còn UI behavior logic (cách trình bày trạng thái lên màn hình, điều khiển `SnackbarHostState`, `NavController`, định dạng phụ thuộc `Context`/tài nguyên UI) KHÔNG nên nằm trong `ViewModel`, Domain hay Data Layer mà nên đặt ở lớp UI hoặc plain state holder có vòng đời gắn liền với UI.',
     theory:
       'Tách UI behavior logic khỏi `ViewModel` giữ cho `ViewModel` độc lập với các thành phần phụ thuộc `Context`/UI toolkit, dễ kiểm thử và không gây rò rỉ bộ nhớ.',
     examTip:
@@ -483,12 +500,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong Kotlin Multiplatform (KMP), cơ chế `expect` và `actual` dùng để kết nối mã dùng chung với các cài đặt Native đặc thù của Android/iOS có thể áp dụng cho tập hợp các khai báo Kotlin nào?',
     options: [
-      'Chỉ áp dụng giới hạn cho các hàm (functions) và thuộc tính (properties) cấp cao nhất',
-      'Chỉ áp dụng giới hạn cho các lớp (classes) và giao diện (interfaces) trừu tượng',
-      'Áp dụng cho đầy đủ các khai báo: hàm, lớp, giao diện, kiểu liệt kê (enumerations), thuộc tính và chú thích (annotations)',
-      'Chỉ áp dụng giới hạn cho các kiểu liệt kê (enumerations) và chú thích (annotations) ở thời điểm biên dịch',
+      'Chỉ áp dụng cho các hàm (functions) và thuộc tính (properties) khai báo ở cấp cao nhất',
+      'Chỉ áp dụng cho các lớp (classes) và giao diện (interfaces) trừu tượng phục vụ tiêm phụ thuộc',
+      'Áp dụng cho cả hàm, lớp, giao diện, kiểu liệt kê (enums), thuộc tính và chú thích (annotations)',
+      'Chỉ áp dụng cho các kiểu liệt kê (enums) và chú thích (annotations) xử lý tại thời điểm biên dịch',
     ],
     correctIndex: 2,
+    hint: 'Trong thực tế chia sẻ mã KMP, mã chung không chỉ cần gọi hàm Native mà còn cần tạo đối tượng, hằng số, kiểu liệt kê và annotation — phạm vi hỗ trợ rộng tới đâu?',
     explanation:
       'Cơ chế `expect`/`actual` của Kotlin Multiplatform cho phép khai báo hợp đồng (`expect`) trong `commonMain` và cung cấp cài đặt Native tương ứng (`actual`) trong `androidMain` hay `iosMain`. Theo tài liệu KMP chính thức, cơ chế này hỗ trợ rộng rãi cho cả functions, classes, interfaces, enumerations, properties và annotations, chứ không giới hạn chỉ ở một vài nhóm nhỏ.',
     theory:
@@ -517,6 +535,7 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
       'Tác vụ `syncKotlinFrameworkForXcode` dùng để đồng bộ tệp cấu hình CocoaPods',
     ],
     correctIndex: 1,
+    hint: 'Tên tác vụ Gradle chính thức của KMP mô tả đúng cả ba hành động/đối tượng trong đề bài: nhúng (embed), ký mã (sign) và đích Apple framework cho Xcode.',
     explanation:
       'Trong quy trình tích hợp trực tiếp (direct integration) KMP với Xcode mà không qua CocoaPods hay Swift Package Manager riêng lẻ, Gradle cung cấp tác vụ chuyên biệt `embedAndSignAppleFrameworkForXcode`. Khi gắn vào Run Script Build Phase trong Xcode, tác vụ này tự động xác định biến môi trường build của Xcode (kiến trúc CPU, Debug/Release), biên dịch, nhúng và ký số Apple framework tương ứng.',
     theory:
@@ -539,12 +558,13 @@ export const SRC_ARCH_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong dự án Kotlin Multiplatform có cấu trúc phân cấp source set, khi trình biên dịch xây dựng đầu ra cho một nền tảng đích cụ thể (ví dụ target JVM), những source set nào sẽ được đưa vào quá trình biên dịch?',
     options: [
-      'Tất cả các source set được gắn nhãn tương thích với target đó, bao gồm `commonMain`, các source set trung gian liên quan và source set đặc thù của target (như `jvmMain`)',
-      'Duy nhất source set đặc thù của nền tảng đích (ví dụ chỉ `jvmMain`), bỏ qua toàn bộ mã trong `commonMain`',
-      'Duy nhất source set dùng chung `commonMain`, hoàn toàn không biên dịch các lớp cài đặt `actual` đặc thù nền tảng',
-      'Chỉ các source set có khai báo phụ thuộc trực tiếp vào API phần cứng hệ điều hành của nền tảng đích',
+      'Tất cả source set gắn với target đó, gồm `commonMain`, các source set trung gian liên quan và `jvmMain`',
+      'Duy nhất source set đặc thù của nền tảng đích (`jvmMain`), bỏ qua toàn bộ mã nguồn khai báo trong `commonMain`',
+      'Duy nhất source set dùng chung `commonMain`, không biên dịch các lớp cài đặt `actual` nằm ở source set đích',
+      'Chỉ các source set khai báo phụ thuộc trực tiếp vào thư viện JVM và bỏ qua mọi tầng trung gian dùng chung khác',
     ],
     correctIndex: 0,
+    hint: 'Cấu trúc source set phân cấp kế thừa từ gốc chung qua các tầng trung gian xuống nền tảng đích — trình biên dịch gom phần nào của chuỗi đó?',
     explanation:
       'Mô hình phân cấp source set (hierarchical source sets) trong KMP cho phép chia sẻ mã ở nhiều mức độ khác nhau (chung toàn bộ ở `commonMain`, chung một nhóm nền tảng ở intermediate source sets như `appleMain` hay `nativeMain`, và riêng từng đích ở `jvmMain`/`iosArm64Main`). Khi biên dịch cho một target như JVM, trình biên dịch gộp toàn bộ chuỗi source set thuộc target đó từ `commonMain` qua các tầng trung gian tới `jvmMain`.',
     theory:

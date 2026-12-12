@@ -9,14 +9,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Điểm khác biệt cốt lõi giữa UX (User Experience) và UI (User Interface) trong thiết kế ứng dụng di động là gì?',
     options: [
-      'UX tập trung vào cảm nhận tổng thể, tính hữu ích và sự thuận tiện trong toàn bộ hành trình sử dụng, còn UI tập trung vào phần hình ảnh trực quan và các thành phần tương tác trên màn hình.',
-      'UX chỉ áp dụng cho ứng dụng chạy trên hệ điều hành Android, còn UI là thuật ngữ dành riêng cho hệ sinh thái iOS.',
-      'UX là công việc lập trình kết nối API ở tầng dữ liệu, còn UI là bước kiểm thử hiệu năng pin trên thiết bị di động.',
-      'UX chỉ quan tâm đến việc phối màu sắc và phông chữ đẹp mắt, còn UI chịu trách nhiệm định giá sản phẩm và chiến lược tiếp thị.',
+      'UX tập trung vào cảm nhận tổng thể, tính hữu ích và sự thuận tiện trong toàn hành trình, còn UI tập trung vào hình ảnh trực quan và thành phần tương tác.',
+      'UX là giai đoạn thiết kế wireframe và bản mẫu tương tác bằng Figma, còn UI là giai đoạn lập trình giao diện thực tế bằng XML hoặc Jetpack Compose.',
+      'UX chủ yếu đánh giá mức độ thẩm mỹ về màu sắc, kiểu chữ và hiệu ứng chuyển động, còn UI chịu trách nhiệm xây dựng kiến trúc thông tin và luồng nghiệp vụ.',
+      'UX chỉ bắt đầu sau khi ứng dụng đã phát hành qua khảo sát phản hồi thực tế, còn UI hoàn thiện trước khi tiến hành nghiên cứu nhu cầu người dùng.',
     ],
     correctIndex: 0,
+    hint: 'Hãy phân biệt giữa "cách sản phẩm vận hành và tạo cảm giác sử dụng" với "bề mặt hiển thị mà mắt người dùng nhìn và tay chạm vào".',
     explanation:
-      'UX (trải nghiệm người dùng) bao quát toàn bộ quá trình người dùng tương tác với sản phẩm để đạt mục tiêu: kiến trúc thông tin, luồng thao tác, tốc độ phản hồi và mức độ hài lòng. Trong khi đó, UI (giao diện người dùng) là lớp hiển thị cụ thể gồm màu sắc, kiểu chữ, biểu tượng, khoảng cách và nút bấm giúp hiện thực hóa trải nghiệm đó. Cả hai đều áp dụng cho mọi nền tảng và bổ trợ chặt chẽ cho nhau.',
+      'UX (trải nghiệm người dùng) bao quát toàn bộ hành trình tương tác để đạt mục tiêu: kiến trúc thông tin, luồng thao tác, tốc độ phản hồi và sự hài lòng — bắt đầu ngay từ nghiên cứu người dùng trước cả khi vẽ giao diện. UI (giao diện người dùng) là lớp hiển thị trực quan gồm màu sắc, kiểu chữ, biểu tượng, khoảng cách và nút bấm giúp hiện thực hóa trải nghiệm đó. Cả hai đều thuộc giai đoạn thiết kế và bổ trợ chặt chẽ cho nhau trước khi lập trình.',
     theory:
       'UX giải quyết bài toán "sản phẩm hoạt động và mang lại cảm giác sử dụng như thế nào", còn UI giải quyết bài toán "bề mặt tương tác hiển thị và phản hồi trực quan ra sao".',
     examTip:
@@ -30,14 +31,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong giai đoạn thiết kế ứng dụng di động, sơ đồ "User Flow" dùng để mô tả nội dung nào sau đây?',
     options: [
-      'Cấu trúc các bảng cơ sở dữ liệu quan hệ SQLite và khóa ngoại được lưu trữ trong bộ nhớ cục bộ của điện thoại.',
-      'Danh sách chi tiết mã màu HEX, bộ phông chữ và bán kính bo góc dùng trong hệ thống thiết kế của ứng dụng.',
-      'Sơ đồ phân bổ luồng xử lý giữa Main Thread và các Worker Thread khi ứng dụng gọi đồng thời nhiều API mạng.',
-      'Chuỗi các bước hành động và điểm rẽ nhánh quyết định mà người dùng thực hiện từ điểm bắt đầu đến khi hoàn thành một mục tiêu cụ thể.',
+      'Sơ đồ phân cấp cấu trúc các danh mục nội dung và cách tổ chức thanh điều hướng toàn cục (Information Architecture) trên tất cả màn hình.',
+      'Bản đặc tả chi tiết hệ thống thành phần trực quan gồm bảng màu, kiểu chữ, khoảng cách lưới và trạng thái nút bấm dùng chung trong sản phẩm.',
+      'Biểu đồ tuần tự mô tả các lời gọi REST API, mã trạng thái HTTP và luồng đồng bộ dữ liệu giữa ứng dụng di động với máy chủ backend.',
+      'Chuỗi các bước hành động và điểm rẽ nhánh quyết định mà người dùng thực hiện từ lúc bắt đầu đến khi hoàn thành một mục tiêu cụ thể.',
     ],
     correctIndex: 3,
+    hint: 'Tập trung vào hai từ "User" (người dùng) và "Flow" (dòng chảy các bước đi cùng điều kiện rẽ nhánh để đạt một tác vụ).',
     explanation:
-      'User Flow (luồng người dùng) biểu diễn trực quan con đường người dùng đi qua trong ứng dụng (ví dụ: tìm kiếm món ăn -> xem chi tiết -> thêm giỏ hàng -> thanh toán), bao gồm các điểm rẽ nhánh điều kiện (như chưa đăng nhập, mã giảm giá hết hạn). Nhờ User Flow, nhóm thiết kế và lập trình phát hiện sớm các bước rườm rà hoặc ngõ cụt trước khi vẽ giao diện chi tiết.',
+      'User Flow (luồng người dùng) biểu diễn trực quan con đường người dùng đi qua trong ứng dụng (ví dụ: tìm kiếm -> xem chi tiết -> thêm giỏ hàng -> thanh toán) kèm các điểm rẽ nhánh điều kiện (chưa đăng nhập, mã giảm giá hết hạn). Nhờ đó nhóm thiết kế và lập trình phát hiện sớm các bước rườm rà hay ngõ cụt. Sơ đồ phân cấp nội dung là Information Architecture, đặc tả màu sắc/kiểu chữ là Design System, còn biểu đồ gọi API là Sequence Diagram.',
     theory:
       'User Flow là biểu đồ mô tả trình tự bước đi, tương tác và các nhánh quyết định của người dùng nhằm hoàn thành một tác vụ cụ thể trong sản phẩm.',
     examTip:
@@ -51,14 +53,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'So với User Flow thuần túy ở mức khái niệm, "Screen Flow" (hay Wireflow) cung cấp thêm thông tin cụ thể nào cho đội phát triển ứng dụng di động?',
     options: [
-      'Thay thế hoàn toàn tài liệu đặc tả API bằng mã nguồn Kotlin chạy được trực tiếp trên máy ảo Android.',
-      'Minh họa trực tiếp mối liên kết điều hướng giữa từng màn hình cụ thể (kèm bố cục sơ bộ/wireframe và thành phần kích hoạt chuyển màn hình).',
-      'Đo đạc chính xác thời gian khởi động ứng dụng tính bằng mili-giây trên từng dòng điện thoại khác nhau.',
-      'Tự động kiểm tra tỷ lệ tương phản màu sắc theo chuẩn WCAG cho toàn bộ các nút bấm trên ứng dụng.',
+      'Định nghĩa đầy đủ bộ Design Token gồm mã màu, thang kích thước chữ, độ bóng và hiệu ứng chuyển cảnh đạt chuẩn phát hành cuối cùng.',
+      'Minh họa trực tiếp liên kết điều hướng giữa từng màn hình cụ thể kèm bố cục sơ bộ và thành phần kích hoạt chuyển trang.',
+      'Mô tả chi tiết lược đồ bảng cơ sở dữ liệu cục bộ và hợp đồng dữ liệu JSON giữa từng màn hình ứng dụng với các dịch vụ backend.',
+      'Cung cấp báo cáo định lượng về tỷ lệ rời bỏ và bản đồ nhiệt thao tác chạm thực tế của người dùng trên từng màn hình sau phát hành.',
     ],
     correctIndex: 1,
+    hint: 'Hãy để ý tên gọi ghép "Wireframe + Flow": nó gắn từng bước trong luồng với chính hình dáng các màn hình và nút bấm kích hoạt.',
     explanation:
-      'Nếu User Flow thường biểu diễn bằng các khối hành động/quyết định trừu tượng (flowchart), thì Screen Flow (hoặc Wireflow) gắn kết trực tiếp các bản vẽ màn hình cụ thể bằng mũi tên chuyển tiếp từ nút bấm/thao tác cụ thể sang màn hình đích. Điều này giúp lập trình viên dễ dàng thiết kế biểu đồ điều hướng (Navigation Graph) và không bỏ sót màn hình trung gian.',
+      'Trong khi User Flow thường chỉ biểu diễn bằng các khối hành động và hình thoi quyết định trừu tượng, Screen Flow (hay Wireflow) đặt các bản vẽ màn hình cụ thể (wireframe) vào sơ đồ và nối mũi tên từ đúng nút bấm/thao tác kích hoạt sang màn hình đích. Nhờ vậy lập trình viên xây dựng biểu đồ điều hướng chính xác và không bỏ sót màn hình trung gian. Design Token thuộc UI Kit/Design System, còn báo cáo tỷ lệ rời bỏ thuộc công cụ phân tích sau phát hành.',
     theory:
       'Screen Flow ánh xạ luồng người dùng thành bản đồ kết nối giữa các màn hình cụ thể, cho thấy rõ thao tác nào trên màn hình A sẽ dẫn tới màn hình B.',
     examTip:
@@ -72,14 +75,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Trong phát triển giao diện Android, vì sao nên dùng đơn vị dp (density-independent pixel) thay vì px (pixel vật lý) để định nghĩa kích thước thành phần UI và khoảng cách?',
     options: [
-      'Vì đơn vị dp luôn cố định một nút bấm chiếm đúng 50% chiều rộng của mọi loại điện thoại và máy tính bảng.',
-      'Vì hệ điều hành Android không hỗ trợ hiển thị hình ảnh nếu tệp giao diện có sử dụng đơn vị px.',
-      'Vì dp giúp thành phần giao diện duy trì kích thước vật lý hiển thị tương đương nhau trên các màn hình có mật độ điểm ảnh (dpi) khác nhau.',
-      'Vì dp tự động phóng to chữ viết theo cài đặt ngôn ngữ hệ thống của người dùng khi chuyển từ tiếng Việt sang tiếng Anh.',
+      'Vì dp tự động co giãn tỷ lệ thuận theo chiều rộng màn hình, giúp nút bấm luôn chiếm đúng phần trăm chiều ngang.',
+      'Vì đơn vị dp tự động nhân thêm hệ số phóng đại theo cài đặt cỡ chữ hệ thống (Font Size) của người dùng nhằm hỗ trợ khả năng tiếp cận.',
+      'Vì dp giúp thành phần giao diện giữ kích thước vật lý tương đương trên các màn hình có mật độ điểm ảnh (dpi) khác nhau.',
+      'Vì đơn vị dp giúp khung hình kết xuất ổn định hơn bằng cách bỏ qua bước nội suy tọa độ điểm ảnh khi giao diện xoay ngang hoặc co giãn.',
     ],
     correctIndex: 2,
+    hint: 'Tên đầy đủ của dp là "density-independent pixel" — hãy nghĩ điều gì xảy ra với một nút 100px trên màn hình 160dpi so với 480dpi.',
     explanation:
-      'Một nút rộng 100px sẽ trông khá to trên màn hình độ phân giải thấp (mdpi — 160dpi) nhưng lại nhỏ xíu, khó bấm trên màn hình siêu nét (xxxhdpi — 640dpi). Đơn vị dp (density-independent pixel, tương đương pt trên iOS) được hệ điều hành tự quy đổi sang số pixel vật lý phù hợp theo mật độ màn hình (px = dp * (dpi / 160)), đảm bảo kích thước vật lý nhất quán trên mọi thiết bị.',
+      'Một nút rộng 100px sẽ khá lớn trên màn hình mdpi (160dpi) nhưng nhỏ xíu khó bấm trên màn hình xxhdpi/xxxhdpi (480–640dpi). Đơn vị dp được hệ điều hành quy đổi sang số pixel vật lý tương ứng theo mật độ màn hình (px = dp * dpi / 160), giữ kích thước vật lý đồng đều trên mọi thiết bị. Co giãn theo cỡ chữ người dùng là đặc tính của sp chứ không phải dp, còn chia tỷ lệ theo chiều rộng là cơ chế của weight/ConstraintLayout.',
     theory:
       'Đơn vị dp (density-independent pixel) chuẩn hóa kích thước hiển thị vật lý độc lập với mật độ điểm ảnh (screen density) của màn hình theo quy chiếu 1dp = 1px ở mức 160dpi (mdpi).',
     examTip:
@@ -93,14 +97,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Vì sao các khuyến nghị thiết kế Android yêu cầu sử dụng đơn vị sp (scale-independent pixel) thay vì dp cho kích thước văn bản (font size)?',
     options: [
-      'Vì sp giúp giảm một nửa dung lượng bộ nhớ RAM cần dùng khi vẽ văn bản tiếng Việt có dấu.',
-      'Vì sp tự động chuyển đổi kiểu chữ từ không chân (Sans-serif) sang có chân (Serif) vào ban đêm.',
-      'Vì sp bắt buộc văn bản luôn nằm gọn trên đúng một dòng duy nhất và không bao giờ bị ngắt dòng.',
-      'Vì sp vừa độc lập với mật độ màn hình như dp, vừa tự động co giãn theo tùy chọn cỡ chữ hệ thống (Font Size) của người dùng nhằm đảm bảo khả năng tiếp cận.',
+      'Vì đơn vị sp tự động thu nhỏ cỡ chữ khi chiều rộng màn hình hẹp lại để văn bản luôn nằm gọn trên một dòng duy nhất không bị tràn.',
+      'Vì đơn vị sp chỉ quy đổi theo tỷ lệ màn hình dọc và ngang nên giúp giữ nguyên độ dài đoạn văn bản khi xoay máy tính bảng sang ngang.',
+      'Vì đơn vị sp cải thiện chất lượng khử răng cưa cho phông chữ tiếng Việt có dấu trên màn hình mật độ điểm ảnh cao so với đơn vị dp.',
+      'Vì sp vừa độc lập mật độ màn hình như dp, vừa tự co giãn theo tùy chọn cỡ chữ hệ thống (Font Size) của người dùng.',
     ],
     correctIndex: 3,
+    hint: 'Chữ "s" trong sp đại diện cho "scale" — ngoài mật độ điểm ảnh giống dp, hệ số phóng đại nào trong Cài đặt điện thoại tác động lên cỡ chữ?',
     explanation:
-      'Đơn vị sp (scale-independent pixel) kế thừa khả năng thích ứng mật độ màn hình của dp nhưng có thêm yếu tố nhân theo cài đặt cỡ chữ (Font Scale) mà người dùng chọn trong phần Cài đặt hệ thống (rất quan trọng với người thị lực kém hoặc người lớn tuổi). Nếu dùng dp cho chữ, văn bản sẽ bỏ qua tùy chọn phóng to chữ của người dùng, vi phạm tiêu chuẩn Accessibility.',
+      'Đơn vị sp (scale-independent pixel) kế thừa khả năng chuẩn hóa mật độ màn hình của dp nhưng nhân thêm hệ số Font Scale mà người dùng thiết lập trong phần Cài đặt hệ thống (rất cần thiết cho người lớn tuổi hoặc thị lực kém). Nếu dùng dp cho văn bản, cỡ chữ sẽ cố định bất chấp mong muốn phóng to của người dùng, vi phạm Accessibility. Đơn vị sp không tự ép chữ về một dòng và cũng không liên quan đến thuật toán khử răng cưa phông chữ.',
     theory:
       'Đơn vị sp kết hợp độc lập mật độ màn hình với hệ số phóng đại phông chữ cá nhân của người dùng, là đơn vị tiêu chuẩn cho mọi kích thước văn bản trên Android.',
     examTip:
@@ -114,14 +119,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Vai trò quan trọng nhất của việc hiển thị Loading State rõ ràng khi ứng dụng di động đang chờ phản hồi dữ liệu từ máy chủ là gì?',
     options: [
-      'Tăng tốc độ truyền tải gói tin TCP/IP giữa điện thoại và máy chủ lên gấp đôi nhờ hiệu ứng chuyển động.',
-      'Cung cấp phản hồi tức thời cho người dùng biết hệ thống đang xử lý, giảm cảm giác chờ đợi và ngăn người dùng tưởng ứng dụng bị treo mà bấm lặp lại.',
-      'Che giấu vĩnh viễn các lỗi máy chủ 500 bằng cách quay vòng tròn tải vô hạn để người dùng không thấy thông báo lỗi.',
-      'Giải phóng bộ nhớ đệm hình ảnh của các màn hình trước đó trong Back Stack nhằm tiết kiệm pin.',
+      'Tạm dừng toàn bộ luồng nền không liên quan để dồn băng thông mạng cho yêu cầu API hiện tại hoàn tất nhanh hơn trên mạng yếu.',
+      'Cung cấp phản hồi tức thời cho người dùng biết hệ thống đang xử lý, giảm cảm giác chờ đợi và ngăn thao tác chạm lặp do tưởng ứng dụng bị treo.',
+      'Tự động lưu tạm trạng thái màn hình hiện tại xuống bộ nhớ cục bộ nhằm đảm bảo không mất dữ liệu nếu máy chủ trả về lỗi timeout.',
+      'Đóng băng hoàn toàn các bộ lắng nghe sự kiện hệ thống để ngăn người dùng nhấn nút quay lại (Back) trong lúc chờ phản hồi dữ liệu.',
     ],
     correctIndex: 1,
+    hint: 'Hãy nghĩ đến nguyên tắc UX "Visibility of System Status": người dùng sẽ phản ứng thế nào nếu bấm nút mà màn hình đứng yên không có phản hồi?',
     explanation:
-      'Khi không có Loading State (màn hình đứng yên hoặc trắng trơn), người dùng không biết thao tác chạm của mình đã được ghi nhận hay ứng dụng đã bị đơ, dẫn đến tâm lý khó chịu hoặc bấm liên tiếp nhiều lần (gây gửi trùng đơn hàng/request). Loading State mang lại sự minh bạch về trạng thái hệ thống (Visibility of System Status) và cải thiện cảm nhận về tốc độ (perceived performance).',
+      'Khi thiếu Loading State, màn hình bất động khiến người dùng không biết thao tác đã được ghi nhận hay ứng dụng bị đơ, dẫn tới tâm lý khó chịu hoặc chạm liên tiếp nhiều lần (gây gửi trùng yêu cầu). Loading State đảm bảo tính minh bạch trạng thái hệ thống và cải thiện tốc độ cảm nhận (perceived performance). Hiển thị giao diện chờ không làm tăng tốc độ mạng vật lý, không tự lưu đệm dữ liệu và không nên chặn cứng nút quay lại trừ thao tác đặc biệt.',
     theory:
       'Loading State thực thi nguyên tắc "Visibility of System Status" trong UX: thông báo kịp thời tiến trình xử lý để trấn an người dùng và hạn chế thao tác lặp ngoài ý muốn.',
     examTip:
@@ -135,14 +141,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi ứng dụng di động gặp lỗi không tải được danh sách khóa học do mất kết nối mạng, thiết kế Error State nào sau đây đạt chuẩn UX tốt nhất?',
     options: [
-      'Hiển thị thông điệp ngắn gọn, dễ hiểu bằng ngôn ngữ tự nhiên giải thích sự cố kèm nút hành động cụ thể như "Thử lại" (Retry).',
-      'In nguyên chuỗi stack trace ngoại lệ kỹ thuật như java.net.UnknownHostException đầy màn hình để người dùng tự tra cứu.',
-      'Giữ nguyên vòng tròn Loading quay mãi không dừng cho đến khi người dùng tự tắt nóng ứng dụng và mở lại.',
-      'Tự động đóng ứng dụng đột ngột (crash) ngay lập tức để tránh hiển thị thông báo lỗi gây rối giao diện.',
+      'Hiển thị thông điệp ngắn gọn, dễ hiểu bằng ngôn ngữ tự nhiên kèm nút hành động khắc phục cụ thể như "Thử lại" (Retry).',
+      'Hiển thị mã lỗi HTTP và thông điệp ngoại lệ kỹ thuật đầy đủ như UnknownHostException để người dùng nắm chính xác nguyên nhân kết nối.',
+      'Giữ nguyên khung Skeleton Shimmer hoặc vòng tròn Loading chạy liên tục ở chế độ chờ ngầm cho đến khi thiết bị tự khôi phục mạng.',
+      'Hiển thị nhanh một thông báo Toast tự tắt sau hai giây rồi chuyển sang giao diện danh sách trống nhằm giữ bố cục màn hình tối giản.',
     ],
     correctIndex: 0,
+    hint: 'Một trạng thái lỗi tốt cần trả lời hai câu hỏi cho người dùng phổ thông: "Chuyện gì vừa xảy ra?" và "Tôi có thể làm gì tiếp theo?"',
     explanation:
-      'Một Error State tốt cần đáp ứng ba tiêu chí: (1) thông báo rõ chuyện gì vừa xảy ra bằng ngôn ngữ thân thiện (không phơi bày thuật ngữ kỹ thuật hay stack trace thô), (2) không đổ lỗi cho người dùng và (3) cung cấp lối thoát/hành động khắc phục ngay (như nút "Thử lại", "Kiểm tra kết nối" hoặc xem dữ liệu ngoại tuyến). Quay loading vô hạn hay im lặng đóng app đều là lỗi UX nghiêm trọng.',
+      'Một Error State đạt chuẩn UX cần giải thích sự cố bằng ngôn ngữ tự nhiên thân thiện (tránh phơi bày chuỗi ngoại lệ thô như UnknownHostException gây hoang mang cho người dùng cuối) và cung cấp lối thoát hành động được ngay như nút "Thử lại" (Retry). Quay Loading vô hạn khiến người dùng tưởng ứng dụng bị treo, còn hiện Toast rồi để danh sách trống dễ làm người dùng hiểu nhầm rằng không có khóa học nào thay vì lỗi mạng.',
     theory:
       'Error State thân thiện phải giải thích vấn đề rõ ràng bằng ngôn ngữ người dùng và luôn đi kèm cơ chế phục hồi hành động được (actionable recovery) như Retry.',
     examTip:
@@ -156,14 +163,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi người dùng mới cài ứng dụng ghi chú và mở danh sách ghi chú vốn chưa có dữ liệu nào, vì sao nên thiết kế Empty State thay vì để một màn hình trắng trơn?',
     options: [
-      'Vì hệ điều hành Android và iOS sẽ từ chối duyệt ứng dụng nếu một màn hình RecyclerView có số lượng phần tử bằng 0.',
-      'Vì Empty State giúp ứng dụng tự động tạo ra hàng trăm dữ liệu giả lưu vĩnh viễn vào cơ sở dữ liệu sản phẩm.',
-      'Vì màn hình trắng trơn tiêu thụ năng lượng màn hình OLED ít hơn nhưng lại gây tăng dung lượng tệp APK.',
-      'Vì Empty State xác nhận ứng dụng đang hoạt động bình thường (không phải lỗi tải) đồng thời hướng dẫn và khuyến khích người dùng thực hiện hành động đầu tiên qua nút kêu gọi hành động (CTA).',
+      'Để tự động chèn sẵn một bộ dữ liệu mẫu cố định vào cơ sở dữ liệu sản phẩm giúp danh sách luôn có nội dung ngay từ lần mở đầu tiên.',
+      'Để ẩn thanh điều hướng và thanh công cụ, buộc người dùng hoàn tất hướng dẫn khởi đầu trước khi dùng ứng dụng.',
+      'Để giảm tải bộ nhớ kết xuất của RecyclerView hoặc LazyColumn bằng cách thay thế danh sách bằng một hình ảnh tĩnh có dung lượng nhỏ hơn.',
+      'Để xác nhận ứng dụng hoạt động bình thường (không phải lỗi tải) và hướng dẫn người dùng thực hiện hành động đầu tiên qua nút CTA.',
     ],
     correctIndex: 3,
+    hint: 'Khi mở một ứng dụng lần đầu và thấy màn hình trắng trơn, người dùng sẽ phân vân điều gì và làm sao dẫn dắt họ tạo ghi chú đầu tiên?',
     explanation:
-      'Một màn hình trống trơn dễ khiến người dùng nhầm tưởng ứng dụng bị lỗi hiển thị hoặc đang tải dở. Empty State được thiết kế tốt (gồm minh họa nhẹ nhàng, lời giải thích ngắn gọn như "Bạn chưa có ghi chú nào" và nút CTA nổi bật "Tạo ghi chú đầu tiên") vừa xóa bỏ sự hoang mang vừa dẫn dắt người dùng bắt đầu tương tác ngay.',
+      'Một màn hình trắng trơn không có chỉ dẫn dễ khiến người dùng mới hiểu nhầm ứng dụng bị lỗi hiển thị hoặc đang tải dở. Empty State được thiết kế tốt (minh họa nhẹ, thông điệp rõ ràng và nút CTA "Tạo ghi chú đầu tiên") vừa trấn an rằng ứng dụng hoạt động bình thường vừa dẫn dắt người dùng bắt đầu tương tác ngay. Nó không nhằm mục đích chèn dữ liệu giả vào cơ sở dữ liệu sản phẩm, không khóa thanh điều hướng và cũng không phải kỹ thuật tối ưu RAM.',
     theory:
       'Empty State biến khoảnh khắc không có dữ liệu thành cơ hội định hướng người dùng: làm rõ trạng thái hợp lệ và cung cấp lời kêu gọi hành động (CTA) phù hợp ngữ cảnh.',
     examTip:
@@ -177,14 +185,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo tiêu chuẩn khả năng tiếp cận (Accessibility) trên nền tảng di động, kích thước vùng chạm tối thiểu (minimum touch target) được khuyến nghị cho các nút bấm và biểu tượng tương tác là bao nhiêu?',
     options: [
-      '16 × 16 dp trên Android và 16 × 16 pt trên iOS để đặt được nhiều nút nhất trên một hàng.',
-      '24 × 24 dp trên Android và 20 × 20 pt trên iOS, bằng đúng kích thước mặc định của biểu tượng vector.',
-      '48 × 48 dp trên Android (Material Design) và 44 × 44 pt trên iOS (Human Interface Guidelines).',
-      '96 × 96 dp trên Android và 88 × 88 pt trên iOS để tránh người dùng chạm vào viền màn hình.',
+      'Tối thiểu 32 × 32 dp trên Android (Material Design) và 32 × 32 pt trên iOS (Human Interface Guidelines) để cân bằng mật độ thông tin.',
+      'Tối thiểu 24 × 24 dp trên Android và 24 × 24 pt trên iOS, tương ứng đúng kích thước tiêu chuẩn của biểu tượng vector trên thanh công cụ.',
+      'Tối thiểu 48 × 48 dp trên Android (Material Design) và 44 × 44 pt trên iOS (Human Interface Guidelines).',
+      'Tối thiểu 64 × 64 dp trên Android và 60 × 60 pt trên iOS nhằm đảm bảo ngón cái thao tác chính xác ngay cả khi đang di chuyển.',
     ],
     correctIndex: 2,
+    hint: 'Đầu ngón tay người trưởng thành rộng khoảng 9–10 mm; hãy phân biệt kích thước hình vẽ icon (thường 24dp) với kích thước vùng nhận chạm bao quanh nó.',
     explanation:
-      'Đầu ngón tay người trưởng thành trung bình rộng khoảng 9–10 mm, tương đương khoảng 44–48 đơn vị độc lập mật độ. Do đó, Google Material Design quy định vùng chạm tối thiểu 48 × 48 dp và Apple HIG quy định 44 × 44 pt (biểu tượng nhìn thấy có thể là 24 × 24 dp nhưng vùng nhận chạm xung quanh phải mở rộng đủ 48 × 48 dp). Vùng chạm quá nhỏ gây bấm trượt, đặc biệt khó khăn với người dùng bị run tay hoặc đang di chuyển.',
+      'Đầu ngón tay người trưởng thành rộng khoảng 9–10 mm, tương đương khoảng 44–48 đơn vị độc lập mật độ. Vì vậy Google Material Design quy định vùng chạm tối thiểu 48 × 48 dp và Apple HIG quy định 44 × 44 pt (biểu tượng nhìn thấy có thể là 24 × 24 dp nhưng vùng nhận chạm phải mở rộng bằng padding cho đủ 48 × 48 dp). Vùng chạm 24dp hay 32dp quá nhỏ dễ bấm trượt, còn 64dp lại quá lớn làm lãng phí không gian hiển thị.',
     theory:
       'Tiêu chuẩn Accessibility di động yêu cầu kích thước vùng chạm tối thiểu 48×48 dp (Android) và 44×44 pt (iOS) để đảm bảo độ chính xác khi thao tác bằng ngón tay.',
     examTip:
@@ -198,14 +207,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khái niệm "Adaptive UI" (Giao diện thích ứng) trong phát triển ứng dụng di động hiện đại hướng tới mục tiêu cốt lõi nào?',
     options: [
-      'Buộc ứng dụng luôn chạy cố định ở chế độ dọc (Portrait) với tỷ lệ khung hình của điện thoại nhỏ kể cả khi mở trên máy tính bảng.',
-      'Điều chỉnh linh hoạt bố cục, thành phần điều hướng và mật độ thông tin phù hợp với nhiều kích thước màn hình, hướng xoay và dạng thiết bị (điện thoại, máy tính bảng, màn hình gập).',
-      'Tự động thay đổi màu sắc chủ đạo của ứng dụng ngẫu nhiên mỗi giờ để tạo cảm giác mới lạ cho người dùng.',
-      'Chỉ tối ưu duy nhất một độ phân giải màn hình phổ biến nhất của năm hiện tại nhằm giảm thời gian kiểm thử.',
+      'Khóa ứng dụng theo một tỷ lệ khung hình chuẩn duy nhất để hình ảnh và vị trí các nút bấm trông giống hệt nhau trên cả điện thoại lẫn máy tính bảng.',
+      'Điều chỉnh linh hoạt cấu trúc bố cục, thành phần điều hướng và mật độ thông tin phù hợp với nhiều kích thước màn hình, hướng xoay và dạng thiết bị.',
+      'Tự động thay đổi bảng màu chủ đạo (Dynamic Color) theo hình nền hệ thống và chuyển chế độ sáng/tối dựa trên cảm biến ánh sáng xung quanh.',
+      'Giữ nguyên cấu trúc bố cục một cột của điện thoại và chỉ phóng to đồng đều cỡ chữ, nút bấm tỷ lệ thuận với độ phân giải của màn hình lớn.',
     ],
     correctIndex: 1,
+    hint: 'Khi mở một ứng dụng trên máy tính bảng hoặc màn hình gập, chỉ phóng to giao diện điện thoại có tận dụng tốt không gian rộng hay không?',
     explanation:
-      'Hệ sinh thái di động ngày nay rất đa dạng: điện thoại màn hình nhỏ, điện thoại lớn, thiết bị gập (foldable), máy tính bảng và chế độ chia đôi màn hình (multi-window). Adaptive UI giúp ứng dụng tận dụng hiệu quả không gian hiển thị sẵn có (ví dụ chuyển từ danh sách 1 cột sang bố cục 2 khung List-Detail hoặc đổi thanh điều hướng đáy thành thanh điều hướng dọc) mang lại trải nghiệm tự nhiên trên mọi thiết bị.',
+      'Hệ sinh thái di động rất đa dạng từ điện thoại nhỏ, màn hình gập, máy tính bảng đến chế độ chia đôi cửa sổ. Adaptive UI hướng tới việc tái cấu trúc bố cục, đổi thành phần điều hướng và điều chỉnh mật độ thông tin hợp lý (ví dụ chuyển danh sách 1 cột sang 2 khung List-Detail hoặc đổi Bottom Bar sang Navigation Rail). Khóa tỷ lệ khung hình hay chỉ phóng to bố cục 1 cột đều gây lãng phí không gian lớn, còn đổi màu theo hình nền thuộc chủ đề Theming (Material You).',
     theory:
       'Adaptive UI thiết kế giao diện có khả năng biến đổi cấu trúc bố cục và cơ chế điều hướng theo kích thước cửa sổ hiển thị, tư thế thiết bị và phương thức nhập liệu.',
     examTip:
@@ -219,14 +229,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Dựa trên nguyên lý "Thumb Zone" (vùng thao tác thuận tiện của ngón cái khi cầm điện thoại bằng một tay), thành phần điều hướng nào phù hợp nhất cho 3–5 đích đến cấp cao nhất, được truy cập thường xuyên nhất trong ứng dụng di động?',
     options: [
-      'Đặt toàn bộ 5 mục điều hướng chính vào một menu ẩn trong góc trên bên trái màn hình (Navigation Drawer) để màn hình đỡ nút.',
-      'Đặt 5 liên kết dạng chữ nhỏ ở chân trang cuối danh sách cuộn dài 10 màn hình để người dùng tự kéo xuống tìm.',
-      'Sử dụng hộp thoại bật lên (Modal Dialog) mỗi khi người dùng lắc điện thoại để chọn chuyển giữa các mục chính.',
-      'Sử dụng Bottom Navigation Bar (hoặc Tab Bar ở cạnh dưới màn hình) vì nằm ngay trong vùng tự nhiên dễ với tới nhất của ngón cái và luôn hiển thị rõ các mục cốt lõi.',
+      'Sử dụng Navigation Drawer ẩn sau biểu tượng menu ở góc trên bên trái để tiết kiệm tối đa không gian hiển thị dọc cho nội dung chính.',
+      'Sử dụng thanh Top Tabs cuộn ngang đặt ngay dưới thanh trạng thái phía trên cùng để đồng nhất bố cục với trải nghiệm duyệt web.',
+      'Đặt danh sách 3–5 nút điều hướng cố định vào thanh Top App Bar ở cạnh trên cùng giúp người dùng nhìn thấy ngay theo thứ tự đọc từ trên xuống.',
+      'Sử dụng Bottom Navigation Bar (Tab Bar cạnh dưới) vì nằm trọn trong vùng với tự nhiên của ngón cái và luôn hiện rõ các mục chính.',
     ],
     correctIndex: 3,
+    hint: 'Hãy thử cầm điện thoại bằng một tay: vùng cạnh dưới hay góc trên màn hình dễ chạm ngón cái nhất mà không phải rướn tay?',
     explanation:
-      'Khi cầm điện thoại một tay, khu vực cạnh dưới màn hình là vùng ngón cái chạm tới tự nhiên và thoải mái nhất (Natural Thumb Zone), trong khi góc trên màn hình thuộc vùng khó với tới (Stretch Zone). Bottom Navigation Bar (3–5 mục ngang hàng) giúp người dùng chuyển đổi tức thì giữa các phân hệ cốt lõi chỉ bằng một chạm và luôn nhận biết mình đang ở đâu. Navigation Drawer thích hợp hơn cho các mục thứ cấp hoặc khi có quá nhiều nhóm chức năng (>5).',
+      'Khi cầm điện thoại bằng một tay, khu vực cạnh dưới màn hình là vùng ngón cái chạm tới tự nhiên nhất (Natural Thumb Zone), trong khi cạnh trên và góc trên bên trái thuộc vùng khó với (Stretch Zone). Bottom Navigation Bar với 3–5 đích đến ngang hàng giúp chuyển phân hệ tức thì chỉ bằng một chạm và luôn hiển thị rõ vị trí hiện tại. Navigation Drawer hợp hơn khi có nhiều mục (>5) hoặc mục thứ cấp ít dùng, còn Top Tabs phù hợp chuyển nhóm con trong cùng một màn hình.',
     theory:
       'Nguyên lý Thumb Zone khuyến nghị đặt các tác vụ cốt lõi và thanh điều hướng chính (3–5 mục cấp cao) ở vùng cạnh dưới màn hình (Bottom Navigation Bar) để tối ưu thao tác một tay.',
     examTip:
@@ -240,14 +251,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Sự khác biệt chính xác nhất giữa thiết kế "Responsive UI" và "Adaptive UI" khi ứng dụng di động chuyển từ điện thoại sang máy tính bảng là gì?',
     options: [
-      'Responsive UI tập trung co giãn mượt kích thước/khoảng cách các phần tử trong cùng một khung bố cục theo không gian, còn Adaptive UI thay đổi cả cấu trúc bố cục và thành phần điều hướng (ví dụ 1 cột sang 2 khung List-Detail, Bottom Bar sang Navigation Rail) tại các ngưỡng kích thước phù hợp.',
-      'Responsive UI chỉ hoạt động trên màn hình xoay ngang, còn Adaptive UI chỉ hoạt động khi thiết bị ở chế độ xoay dọc.',
-      'Responsive UI yêu cầu viết hai ứng dụng hoàn toàn tách biệt cho phone và tablet, còn Adaptive UI chỉ dùng một tệp ảnh nền co giãn.',
-      'Responsive UI dành riêng cho lập trình giao diện bằng XML, còn Adaptive UI chỉ tồn tại khi sử dụng ngôn ngữ SwiftUI.',
+      'Responsive UI co giãn mượt kích thước và khoảng cách trong cùng bố cục, còn Adaptive UI thay đổi cả cấu trúc bố cục và điều hướng tại các ngưỡng kích thước phù hợp.',
+      'Responsive UI áp dụng các ngưỡng kích thước cố định để nạp tệp layout khác nhau, còn Adaptive UI chỉ co giãn phần tử theo tỷ lệ phần trăm liên tục.',
+      'Responsive UI tập trung tối ưu trải nghiệm cho màn hình xoay dọc trên điện thoại, còn Adaptive UI chỉ kích hoạt khi chạy trên máy tính bảng xoay ngang.',
+      'Responsive UI được xây dựng bằng hệ thống lưới động trên nền tảng web, còn Adaptive UI là thuật ngữ chỉ cơ chế chuyển đổi giao diện giữa Android và iOS.',
     ],
     correctIndex: 0,
+    hint: 'Phân biệt hai mức độ: co giãn mượt các phần tử bên trong cùng một khung bố cục so với việc hoán đổi hẳn kiến trúc bố cục và thanh điều hướng.',
     explanation:
-      'Responsive UI điều chỉnh kích thước, lề, số cột lưới một cách liên tục (fluid) theo chiều rộng sẵn có (ví dụ dùng ConstraintLayout/Row với weight để giãn đều các thẻ). Adaptive UI đi xa hơn: thay đổi hẳn kiến trúc giao diện và cách tương tác theo ngữ cảnh kích thước/thiết bị (như đổi Bottom Navigation Bar sang Navigation Rail/Drawer, hiển thị song song danh sách và chi tiết trên màn hình rộng). Trong thực tế, một ứng dụng tốt kết hợp cả Responsive và Adaptive.',
+      'Responsive UI điều chỉnh kích thước, lề và độ rộng phần tử một cách liên tục (fluid) trong cùng một khung bố cục theo không gian khả dụng. Adaptive UI tiến xa hơn bằng cách thay đổi hẳn cấu trúc bố cục và thành phần điều hướng tại các ngưỡng kích thước (breakpoint), như đổi 1 cột sang 2 khung List-Detail hoặc chuyển Bottom Bar sang Navigation Rail. Hai khái niệm này không chia theo hướng dọc/ngang hay theo hệ điều hành mà thường được kết hợp cùng nhau.',
     theory:
       'Responsive UI co giãn linh hoạt các phần tử trong bố cục hiện tại; Adaptive UI chủ động hoán đổi mẫu bố cục và thành phần điều hướng tối ưu cho từng phân khúc kích thước màn hình.',
     examTip:
@@ -261,14 +273,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Theo hệ thống Window Size Classes của Material Design 3 (Android / Jetpack Compose), khi chiều rộng cửa sổ ứng dụng tăng dần qua các ngưỡng Compact (< 600dp), Medium (600–839dp) và Expanded (>= 840dp), thành phần điều hướng chính nên chuyển đổi theo lộ trình chuẩn nào?',
     options: [
-      'Permanent Navigation Drawer -> Navigation Rail -> Bottom Navigation Bar.',
-      'Top App Bar chứa 10 biểu tượng -> Bottom Navigation Bar 8 mục -> Ẩn toàn bộ thanh điều hướng.',
+      'Navigation Rail ở cạnh bên (Compact) -> Bottom Navigation Bar (Medium) -> Modal Navigation Drawer ẩn sau nút menu (Expanded).',
+      'Bottom Navigation Bar (Compact) -> Top Tabs ngang toàn chiều rộng (Medium) -> Modal Navigation Drawer mở khi vuốt cạnh trái (Expanded).',
       'Bottom Navigation Bar (Compact) -> Navigation Rail ở cạnh bên (Medium) -> Permanent Navigation Drawer hoặc Rail mở rộng (Expanded).',
-      'Giữ nguyên Bottom Navigation Bar kéo dài toàn bộ chiều ngang 1200dp trên mọi kích thước máy tính bảng để đồng nhất tuyệt đối.',
+      'Modal Navigation Drawer (Compact) -> Bottom Navigation Bar kéo giãn toàn màn hình (Medium) -> Navigation Rail thu gọn (Expanded).',
     ],
     correctIndex: 2,
+    hint: 'Khi bề ngang màn hình càng rộng, thanh điều hướng nên chuyển từ cạnh dưới lên cạnh bên và mở rộng dần từ dạng gọn (Rail) sang dạng đầy đủ (Drawer).',
     explanation:
-      'Trên màn hình Compact (< 600dp, điện thoại dọc), Bottom Navigation Bar đặt ở đáy là thuận tiện nhất. Khi chuyển sang Medium (600–839dp, tablet nhỏ/foldable mở ra), Bottom Bar kéo quá dài gây thừa khoảng trống và khó bấm, nên chuyển sang Navigation Rail mảnh ở cạnh trái/phải. Ở mức Expanded (>= 840dp, tablet ngang/desktop), không gian đủ rộng để hiển thị Permanent Navigation Drawer cố định kèm nhãn chữ rõ ràng.',
+      'Ở mức Compact (< 600dp, điện thoại dọc), Bottom Navigation Bar ở cạnh dưới tối ưu cho ngón cái. Khi lên Medium (600–839dp, tablet nhỏ hoặc máy gập mở ra), kéo dài Bottom Bar sẽ gây thừa khoảng trống nên chuyển sang Navigation Rail mảnh ở cạnh bên. Ở mức Expanded (>= 840dp, tablet ngang/desktop), chiều rộng đủ lớn để hiển thị cố định Permanent Navigation Drawer hoặc Rail mở rộng kèm nhãn chữ rõ ràng thay vì ẩn trong Modal Drawer.',
     theory:
       'Material 3 phân loại chiều rộng cửa sổ thành Compact (<600dp), Medium (600–839dp) và Expanded (>=840dp) để chuyển đổi điều hướng tương ứng: Bottom Bar -> Navigation Rail -> Permanent Drawer.',
     examTip:
@@ -286,14 +299,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
   layout-land/activity_news.xml      # Tối ưu ngang cho điện thoại
   layout-sw600dp/activity_news.xml   # 2 cột List-Detail`,
     options: [
-      'Hệ thống báo lỗi xung đột tài nguyên khi biên dịch vì có tới ba tệp cùng tên activity_news.xml.',
+      'Hệ thống nạp res/layout/activity_news.xml vì thiết bị đang ở hướng dọc nên bỏ qua thư mục hậu tố kích thước.',
       'Hệ thống nạp res/layout-sw600dp/activity_news.xml vì cạnh nhỏ nhất của thiết bị (720dp) thỏa mãn điều kiện >= 600dp (smallest width).',
-      'Hệ thống nạp res/layout-land/activity_news.xml vì mọi máy tính bảng luôn ưu tiên thư mục -land kể cả khi cầm dọc.',
-      'Hệ thống luôn nạp res/layout/activity_news.xml mặc định và bỏ qua hoàn toàn các bộ định danh (resource qualifier) khác.',
+      'Hệ thống nạp res/layout-land/activity_news.xml vì chiều rộng 720dp vượt ngưỡng điện thoại tiêu chuẩn nên Android ưu tiên coi như chế độ ngang.',
+      'Hệ thống báo lỗi xung đột tài nguyên khi khởi chạy vì cả hai thư mục layout/ và layout-sw600dp/ đều hợp lệ mà không có hậu tố -port tường minh.',
     ],
     correctIndex: 1,
+    hint: 'Kiểm tra ý nghĩa của bộ định danh sw600dp (smallest width) và xem thiết bị đang cầm dọc có khớp với hậu tố -land hay không.',
     explanation:
-      'Bộ định danh sw600dp (smallest width >= 600dp) kiểm tra chiều rộng nhỏ nhất trong hai chiều của màn hình thiết bị — giá trị này không thay đổi khi xoay dọc hay ngang. Với máy tính bảng có cạnh nhỏ nhất 720dp (>= 600dp) và đang ở chế độ dọc (không khớp -land), Android chọn chính xác res/layout-sw600dp/activity_news.xml để hiển thị bố cục List-Detail 2 cột tối ưu cho máy tính bảng.',
+      'Bộ định danh sw600dp (smallest width >= 600dp) dựa trên cạnh ngắn nhất trong hai chiều của thiết bị và không thay đổi khi xoay dọc hay ngang. Với máy tính bảng có cạnh nhỏ nhất 720dp (>= 600dp) đang ở hướng dọc, thư mục -land không khớp nên Android chọn bộ định danh đặc thù khớp nhất là res/layout-sw600dp/activity_news.xml mà không gây xung đột với thư mục mặc định layout/.',
     theory:
       'Trong hệ thống tài nguyên Android, qualifier sw<N>dp (smallestWidth) khớp với thiết bị có kích thước cạnh ngắn nhất >= N dp, còn -land chỉ khớp khi thiết bị ở hướng ngang (Landscape).',
     examTip:
@@ -307,14 +321,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Khi thiết kế Loading State cho màn hình danh sách tin tức hoặc bảng tin (feed) có cấu trúc bố cục đã biết trước, vì sao Skeleton Screen (hiệu ứng Shimmer mô phỏng khung nội dung) thường mang lại trải nghiệm tốt hơn một vòng tròn xoay (Circular Progress Indicator) ở giữa màn hình trống?',
     options: [
-      'Vì Skeleton Screen giúp giảm băng thông tải dữ liệu JSON từ máy chủ xuống dưới 50%.',
-      'Vì vòng tròn xoay không thể hiển thị trên các màn hình có tần số quét 120Hz của điện thoại đời mới.',
-      'Vì Skeleton Screen tự động lưu trữ nội dung ngoại tuyến trong SQLite để lần mở sau không cần gọi mạng.',
-      'Vì Skeleton Screen gợi mở trước cấu trúc bố cục sắp xuất hiện, giảm hiện tượng nhảy bố cục (layout shift) đột ngột và làm người dùng cảm thấy thời gian tải ngắn hơn.',
+      'Vì Skeleton Screen cho phép trình kết xuất tải trước một phần văn bản và hình ảnh độ phân giải thấp song song với yêu cầu API chính.',
+      'Vì vòng tròn xoay tiêu tốn nhiều chu kỳ GPU hơn do hoạt ảnh quay 60fps, trong khi Skeleton Screen chỉ là hình tĩnh không dùng hoạt ảnh.',
+      'Vì Skeleton Screen tự động chặn thao tác cuộn và chạm trên toàn màn hình, tránh phát sinh lỗi giao diện trong lúc dữ liệu chưa về.',
+      'Vì Skeleton Screen gợi mở trước khung bố cục, giảm nhảy bố cục đột ngột và làm người dùng thấy thời gian tải ngắn hơn.',
     ],
     correctIndex: 3,
+    hint: 'Hãy so sánh cảm giác chờ đợi của mắt người dùng khi nhìn vào một vòng tròn trống rỗng so với khung hình ảnh/dòng chữ sắp hiện ra.',
     explanation:
-      'Skeleton Screen (khung xương giả lập ảnh đại diện, dòng tiêu đề với hiệu ứng shimmer) tạo cảm giác tiến trình đang hình thành dần thay vì buộc người dùng nhìn chằm chằm vào vòng xoay vô định — giúp giảm thời gian chờ cảm nhận (perceived wait time) và tránh cú giật thị giác khi nội dung thật xuất hiện. Ngược lại, vòng tròn xoay nhỏ (spinner) vẫn phù hợp hơn cho các hành động ngắn cục bộ (như nút "Lưu" đang xử lý) hoặc khi cấu trúc kết quả không cố định.',
+      'Skeleton Screen (khung xương giả lập ảnh, tiêu đề kèm hiệu ứng shimmer) tạo cảm giác nội dung đang dần hình thành, giảm hiện tượng nhảy bố cục (layout shift) khi dữ liệu thật thay thế và làm rút ngắn thời gian chờ cảm nhận (perceived wait time). Thực tế Skeleton vẫn là khung giả chưa chứa dữ liệu thật, hiệu ứng shimmer vẫn là hoạt ảnh trên GPU, và nó cũng không phải cơ chế khóa chạm toàn màn hình.',
     theory:
       'Skeleton Screen tối ưu cảm nhận tốc độ và tính liên tục thị giác cho các trang có cấu trúc bố cục dự đoán được; Progress Indicator phù hợp hơn cho thao tác ngắn hoặc tiến trình cần hiển thị phần trăm cụ thể.',
     examTip:
@@ -334,14 +349,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     data class Success(val orders: List<Order>) : OrdersUiState
 }`,
     options: [
-      'Đảm bảo tính loại trừ lẫn nhau tại thời điểm biên dịch (compile-time): tại một thời điểm màn hình chỉ ở đúng một trạng thái duy nhất và biểu thức when bắt buộc xử lý đầy đủ mọi nhánh.',
-      'Tự động thực hiện gọi REST API và giải mã JSON thành đối tượng Order mà không cần viết tầng Repository.',
-      'Cho phép màn hình hiển thị đồng thời cả trạng thái Loading, Empty và Error cùng lúc trên cùng một khung nhìn.',
-      'Tự động lưu danh sách Order xuống SharedPreferences mỗi khi người dùng xoay ngang thiết bị.',
+      'Đảm bảo tính loại trừ lẫn nhau tại thời điểm biên dịch: màn hình chỉ ở đúng một trạng thái duy nhất và biểu thức when bắt buộc xử lý đủ mọi nhánh.',
+      'Tự động lưu giữ trạng thái giao diện qua các sự kiện thay đổi cấu hình (như xoay màn hình) mà không cần ViewModel hay rememberSaveable.',
+      'Cho phép màn hình kết hợp hiển thị đồng thời cả trạng thái Loading và Empty nhằm rút gọn số lượng hàm Composable cần viết trong tầng UI.',
+      'Tự động chuyển đổi dữ liệu JSON từ tầng mạng thành các nhánh Success hoặc Error mà không cần viết khối xử lý ngoại lệ ở tầng Repository.',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ đến đặc tính tập con đóng (closed hierarchy) của sealed interface trong Kotlin khi kết hợp với biểu thức when.',
     explanation:
-      'Dùng sealed interface (hoặc sealed class) để mô tả 4 trạng thái cốt lõi (Loading, Empty, Error, Success) giúp loại bỏ hoàn toàn các trạng thái bất hợp lệ ("make impossible states impossible") — không thể xảy ra lỗi vừa hiện vòng xoay Loading vừa hiện thông báo Empty hay Error. Ngoài ra, trình biên dịch Kotlin kiểm tra tính đầy đủ (exhaustive when), nhắc lập trình viên không bao giờ quên xử lý Empty State hay Error State.',
+      'Mô hình hóa UI state bằng sealed interface đảm bảo tính loại trừ lẫn nhau tại thời điểm biên dịch: màn hình chỉ có thể ở đúng một trong bốn trạng thái (Loading, Empty, Error hoặc Success), ngăn chặn hoàn toàn trạng thái mâu thuẫn như vừa hiện Loading vừa hiện Empty. Đồng thời, biểu thức when buộc lập trình viên xử lý đầy đủ mọi nhánh (exhaustive check). Sealed interface không thay thế ViewModel để giữ state khi xoay máy và cũng không tự parse JSON.',
     theory:
       'Mô hình hóa trạng thái màn hình bằng sealed interface/class đảm bảo loại trừ lẫn nhau giữa Loading, Empty, Error và Content, đồng thời tận dụng kiểm tra exhaustive của trình biên dịch.',
     examTip:
@@ -355,14 +371,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Ứng dụng thương mại điện tử có hai tình huống rỗng dữ liệu: (1) Khách hàng mới vào màn hình "Danh sách yêu thích" chưa từng lưu sản phẩm nào; (2) Khách hàng tìm kiếm từ khóa "tai nghe xyz999" không có kết quả. Thiết kế Empty State khác nhau giữa hai tình huống này nên chú trọng điều gì?',
     options: [
-      'Cả hai tình huống đều chỉ cần hiển thị đúng một dòng chữ "Error 404: Data not found" cho thống nhất.',
-      'Cả hai tình huống đều tự động xóa lịch sử tài khoản và chuyển người dùng quay về màn hình đăng nhập.',
-      'Tình huống (1) cần giải thích lợi ích tính năng kèm CTA khám phá/thêm sản phẩm (First-time Empty State); tình huống (2) cần xác nhận không khớp từ khóa và gợi ý xóa bộ lọc, sửa lỗi chính tả hoặc đề xuất danh mục phổ biến (Zero Search Results).',
-      'Tình huống (1) nên hiển thị màn hình trắng hoàn toàn, còn tình huống (2) nên khóa thanh tìm kiếm trong 30 giây.',
+      'Cả hai tình huống nên dùng chung một màn hình trống tối giản gồm biểu tượng và dòng "Chưa có dữ liệu" để đảm bảo tính đồng nhất toàn ứng dụng.',
+      'Tình huống (1) chỉ nên báo danh sách trống không kèm nút hành động, còn tình huống (2) nên tự động xóa từ khóa vừa gõ và tải lại toàn bộ sản phẩm.',
+      'Tình huống (1) giải thích giá trị tính năng kèm CTA khám phá/lưu sản phẩm; tình huống (2) xác nhận không khớp từ khóa và gợi ý xóa bộ lọc, sửa chính tả hoặc danh mục phổ biến.',
+      'Tình huống (1) nên hiển thị hộp thoại yêu cầu người dùng đăng nhập lại, còn tình huống (2) nên chuyển hướng ngay về trang chủ để duyệt lại từ đầu.',
     ],
     correctIndex: 2,
+    hint: 'So sánh tâm lý và ý định của người dùng ở hai ngữ cảnh: một bên mới bắt đầu chưa lưu gì, một bên đang chủ động tìm kiếm một món cụ thể.',
     explanation:
-      'Empty State không thể dùng chung một mẫu cứng nhắc cho mọi ngữ cảnh. Với người dùng lần đầu (First-time/Onboarding Empty State), mục tiêu là truyền cảm hứng và hướng dẫn bắt đầu (CTA "Khám phá sản phẩm"). Với kết quả tìm kiếm/lọc bằng 0 (Zero Search Results), người dùng đang có ý định rõ ràng nên cần giúp họ thoát ngõ cụt ngay bằng nút "Xóa bộ lọc", gợi ý kiểm tra chính tả hoặc sản phẩm thay thế.',
+      'Empty State cần cá nhân hóa theo nguyên nhân rỗng dữ liệu thay vì dùng chung một thông báo chung chung. Ở tình huống (1) (First-time Empty State), cần giải thích lợi ích tính năng và mời gọi bằng CTA "Khám phá sản phẩm". Ở tình huống (2) (Zero Search Results), người dùng có mục đích rõ ràng nên cần xác nhận không tìm thấy kết quả khớp từ khóa kèm gợi ý sửa chính tả, xóa bộ lọc hoặc danh mục liên quan thay vì tự ý xóa từ khóa hay đẩy về trang chủ.',
     theory:
       'Empty State cần được cá nhân hóa theo nguyên nhân rỗng dữ liệu: trạng thái lần đầu (onboarding + CTA tạo/khám phá), trạng thái không có kết quả tìm/lọc (gợi ý nới lỏng điều kiện) và trạng thái hoàn thành hết việc (celebratory empty state).',
     examTip:
@@ -376,14 +393,15 @@ export const MAD_UXUI_QUESTIONS: readonly RawQuestion[] = [
     question:
       'Người dùng đã tải xong danh sách 20 bài viết tin tức và đang đọc; khi họ kéo xuống để làm mới (Pull-to-Refresh) thì mạng bị mất đột ngột. Cách hiển thị Error State nào giữ trải nghiệm người dùng tốt nhất?',
     options: [
-      'Xóa sạch toàn bộ 20 bài viết đang hiển thị và thay bằng màn hình lỗi toàn phần màu đỏ để người dùng chú ý tối đa.',
-      'Giữ nguyên 20 bài viết hiện có trên màn hình để người dùng tiếp tục đọc, đồng thời hiển thị một thông báo không chặn (Snackbar hoặc inline banner) báo không thể cập nhật kèm nút "Thử lại".',
-      'Khóa cứng khả năng cuộn màn hình cho đến khi thiết bị tự kết nối lại được Wi-Fi.',
-      'Không hiển thị bất kỳ thông báo lỗi nào (silent fail) và giả vờ hiển thị dòng chữ "Đã cập nhật vừa xong".',
+      'Thay thế toàn bộ danh sách 20 bài viết bằng màn hình Full-screen Error có nút "Thử lại" để người dùng nhận biết rõ không thể làm mới dữ liệu.',
+      'Giữ nguyên 20 bài viết hiện có để đọc tiếp, đồng thời hiện Snackbar hoặc banner không chặn báo lỗi cập nhật kèm nút "Thử lại".',
+      'Hiển thị hộp thoại chặn giữa màn hình (Blocking Alert Dialog) yêu cầu người dùng nhấn xác nhận mất mạng trước khi được phép cuộn đọc tiếp.',
+      'Tắt vòng quay làm mới trong im lặng (silent fail) mà không báo lỗi nào để tránh gián đoạn mạch đọc hiện tại.',
     ],
     correctIndex: 1,
+    hint: 'Người dùng đang có sẵn 20 bài viết hợp lệ trên màn hình — có nên xóa sạch nội dung đang đọc hay chặn cứng thao tác chỉ vì lỗi làm mới không?',
     explanation:
-      'Nguyên tắc vàng của Error State là tôn trọng dữ liệu người dùng đang có: chỉ dùng Full-screen Error khi màn hình chưa có nội dung nào để hiển thị (lỗi tải lần đầu). Khi đã có nội dung cũ hợp lệ, việc xóa sạch nó thay bằng trang lỗi sẽ phá hỏng trải nghiệm đọc; thay vào đó hãy giữ nguyên dữ liệu cũ và dùng Snackbar/Banner nhẹ kèm nút Retry. Silent fail kèm thông báo sai sự thật lại đánh lừa người dùng.',
+      'Nguyên tắc vàng của Error State là bảo toàn nội dung hợp lệ người dùng đang có: Full-screen Error chỉ dành cho lỗi tải ban đầu khi chưa có dữ liệu nào. Khi đã có 20 bài viết trên màn hình, việc xóa sạch danh sách hay bật hộp thoại chặn đều làm đứt mạch đọc; ngược lại, im lặng bỏ qua (silent fail) khiến người dùng không biết dữ liệu chưa được cập nhật. Cách tối ưu là giữ nguyên danh sách và hiện Snackbar hoặc inline banner nhẹ kèm nút "Thử lại".',
     theory:
       'Lựa chọn hình thức Error State theo ngữ cảnh: Full-screen Error cho lỗi tải ban đầu khi chưa có dữ liệu; Non-blocking Banner/Snackbar có nút Retry khi đã có nội dung hợp lệ trên màn hình.',
     examTip:
@@ -407,14 +425,15 @@ Row(verticalAlignment = Alignment.CenterVertically) {
     Text("Yêu thích")
 }`,
     options: [
-      'Vì Jetpack Compose chỉ cho phép tối đa một thành phần Icon trên mỗi màn hình có giá trị contentDescription khác null.',
-      'Vì đặt contentDescription = null giúp biểu tượng ngôi sao tự động đổi màu khi chuyển sang chế độ Dark Mode.',
-      'Vì thuộc tính contentDescription chỉ dùng để hiển thị chú thích dạng tooltip khi người dùng di chuột trên máy tính.',
-      'Vì nút chỉ có biểu tượng cần mô tả ý nghĩa cho trình đọc màn hình (TalkBack/VoiceOver), còn biểu tượng trang trí đi kèm chữ "Yêu thích" đã đủ ngữ nghĩa nên đặt null để tránh đọc lặp gây phiền.',
+      'Vì thành phần Icon đặt trong Row tự động kế thừa nhãn văn bản của Text đứng liền sau nên truyền chuỗi vào contentDescription sẽ gây lỗi biên dịch.',
+      'Vì thuộc tính contentDescription chỉ được Compose dùng làm chuỗi hiển thị tooltip khi nhấn giữ biểu tượng nên chỉ cần gán cho nút IconButton.',
+      'Vì đặt contentDescription = null giúp trình đọc màn hình TalkBack tự nhận diện tên tài nguyên biểu tượng mặc định thay vì phải khai báo thủ công.',
+      'Vì nút chỉ có biểu tượng cần mô tả hành động cho trình đọc màn hình, còn biểu tượng trang trí đi kèm chữ "Yêu thích" đã đủ ngữ nghĩa nên đặt null để tránh đọc lặp.',
     ],
     correctIndex: 3,
+    hint: 'Hãy hình dung trải nghiệm của người khiếm thị khi trình đọc màn hình TalkBack quét qua hai thành phần này lần lượt.',
     explanation:
-      'Trình đọc màn hình như Android TalkBack hay iOS VoiceOver dựa vào contentDescription (hoặc accessibilityLabel) để đọc tên điều khiển cho người khiếm thị. Nút chỉ chứa icon giỏ hàng bắt buộc phải có mô tả hành động ("Mở giỏ hàng"). Ngược lại, biểu tượng mang tính minh họa/trang trí đi sát nhãn chữ đã nêu rõ ý nghĩa ("Yêu thích") nên đặt contentDescription = null để TalkBack không đọc thừa thãi kiểu "Ngôi sao, Yêu thích".',
+      'Trình đọc màn hình (TalkBack/VoiceOver) dựa vào contentDescription để đọc tên và hành động của biểu tượng cho người khiếm thị. Nút chỉ chứa icon giỏ hàng bắt buộc phải có mô tả hành động ("Mở giỏ hàng"). Ngược lại, biểu tượng ngôi sao chỉ mang tính minh họa đi kèm ngay cạnh văn bản "Yêu thích" đã đủ rõ nghĩa nên đặt contentDescription = null để TalkBack bỏ qua, tránh đọc lặp gây nhiễu. Truyền chuỗi vào Icon trong Row hoàn toàn không gây lỗi biên dịch và null cũng không làm TalkBack đọc tên tài nguyên mặc định.',
     theory:
       'Trong Accessibility, mọi phần tử tương tác hoặc hình ảnh truyền đạt thông tin đều cần contentDescription rõ nghĩa; hình ảnh thuần trang trí hoặc trùng lặp nhãn chữ nên gán null để tránh nhiễu cho Screen Reader.',
     examTip:
@@ -428,14 +447,15 @@ Row(verticalAlignment = Alignment.CenterVertically) {
     question:
       'Khi thiết kế trạng thái báo lỗi cho ô nhập liệu email trên ứng dụng di động theo chuẩn tiếp cận WCAG 2.1 mức AA, kết hợp nào dưới đây là ĐÚNG chuẩn?',
     options: [
-      'Đảm bảo tỷ lệ tương phản màu văn bản thường tối thiểu 4.5:1 (3:1 cho chữ lớn/viền UI) và KHÔNG chỉ dùng màu đỏ để báo lỗi mà phải kèm biểu tượng cảnh báo cùng dòng văn bản giải thích rõ lỗi.',
-      'Chỉ cần tô viền ô nhập liệu sang màu đỏ nhạt là đủ vì mọi người dùng đều phân biệt chính xác sắc độ màu đỏ và xanh lá.',
-      'Đảm bảo tỷ lệ tương phản tối thiểu 1.5:1 để chữ xám nhạt trên nền trắng trông tinh tế và hiện đại hơn.',
-      'Ẩn hoàn toàn dòng chữ mô tả lỗi và chỉ rung nhẹ điện thoại 50ms để giữ giao diện biểu mẫu tối giản.',
+      'Đảm bảo tương phản văn bản thường tối thiểu 4.5:1 (3:1 cho chữ lớn/viền UI) và không chỉ dùng màu đỏ mà kèm biểu tượng cùng dòng giải thích lỗi.',
+      'Đảm bảo tỷ lệ tương phản văn bản thường tối thiểu 3:1 và chỉ cần tô đỏ đường viền ô nhập liệu vì màu đỏ là quy ước cảnh báo phổ quát trên thiết bị di động.',
+      'Đảm bảo tỷ lệ tương phản tối thiểu 2.5:1 cho thông điệp lỗi chữ nhỏ và hiển thị cảnh báo qua Toast tự ẩn sau 3 giây để không làm đổi chiều cao biểu mẫu.',
+      'Giữ nguyên màu viền mặc định để gọn giao diện, chỉ đổi chuỗi gợi ý (placeholder) bên trong ô nhập sang câu báo lỗi khi bấm Gửi.',
     ],
     correctIndex: 0,
+    hint: 'Nhớ hai yêu cầu cốt lõi của WCAG AA: ngưỡng tương phản màu chuẩn cho chữ thường/chữ lớn và nguyên tắc hỗ trợ người mù màu (Use of Color).',
     explanation:
-      'Chuẩn WCAG 2.1 mức AA quy định tỷ lệ tương phản màu tối thiểu 4.5:1 cho văn bản kích thước thường (và 3:1 cho văn bản lớn hoặc thành phần giao diện/biểu tượng). Đồng thời, nguyên tắc "Use of Color" nghiêm cấm chỉ dùng duy nhất màu sắc để truyền đạt trạng thái lỗi vì người mù màu (đặc biệt mù màu đỏ-xanh lá) hoặc người dùng ngoài trời nắng gắt sẽ không nhận ra; cần kết hợp thêm icon cảnh báo và thông điệp văn bản cụ thể.',
+      'Chuẩn WCAG 2.1 mức AA quy định độ tương phản tối thiểu 4.5:1 cho văn bản thường (và 3:1 cho văn bản lớn hoặc thành phần giao diện/viền). Đồng thời nguyên tắc "Use of Color" cấm chỉ dựa vào duy nhất màu sắc để báo lỗi vì người mù màu đỏ–xanh lá hoặc dùng máy dưới nắng gắt sẽ không nhận ra; cần kết hợp biểu tượng cảnh báo cùng văn bản giải thích cố định dưới trường sai (không dùng Toast tự ẩn hay thay placeholder khiến người dùng mất ngữ cảnh).',
     theory:
       'WCAG AA yêu cầu độ tương phản màu >= 4.5:1 cho văn bản thường (>= 3:1 cho văn bản lớn/UI component) và cấm truyền tải thông tin quan trọng chỉ dựa vào màu sắc.',
     examTip:
@@ -449,14 +469,15 @@ Row(verticalAlignment = Alignment.CenterVertically) {
     question:
       'Trong thiết kế User Flow cho biểu mẫu đăng ký hoặc thanh toán trên điện thoại di động, thực hành nào sau đây giúp giảm tỷ lệ bỏ dở (drop-off) hiệu quả nhất?',
     options: [
-      'Dồn tất cả 18 trường thông tin (cả bắt buộc lẫn tùy chọn) vào một màn hình dài và chỉ báo lỗi chung chung "Dữ liệu không hợp lệ" sau khi người dùng bấm Gửi.',
-      'Chỉ mở một loại bàn phím chữ tiêu chuẩn cho mọi trường kể cả số điện thoại, mã OTP và địa chỉ email để giữ bàn phím thống nhất.',
-      'Giảm tối đa số trường bắt buộc, mở đúng loại bàn phím theo ngữ cảnh (số/email), hỗ trợ tự động điền (autofill) và hiển thị xác thực lỗi inline rõ ràng ngay dưới trường bị sai.',
-      'Xóa sạch toàn bộ dữ liệu người dùng vừa nhập ở mọi trường nếu chỉ có duy nhất một trường mật khẩu chưa đủ ký tự.',
+      'Giữ nguyên bàn phím chữ mặc định cho mọi ô nhập liệu để giao diện bàn phím không thay đổi đột ngột, và chỉ kiểm tra tính hợp lệ một lần sau khi bấm Gửi.',
+      'Hiển thị đầy đủ tất cả các trường tùy chọn lẫn bắt buộc ngay trên màn hình đầu tiên để người dùng biết trước toàn bộ thông tin cần chuẩn bị từ đầu.',
+      'Tối giản trường bắt buộc, mở đúng bàn phím theo ngữ cảnh (số/email), hỗ trợ autofill và báo lỗi inline ngay dưới trường sai.',
+      'Khi phát hiện một trường sai định dạng, tự động xóa trống toàn bộ biểu mẫu và đưa con trỏ về ô đầu tiên để người dùng nhập lại từ đầu tránh sót lỗi.',
     ],
     correctIndex: 2,
+    hint: 'Nhập liệu trên màn hình cảm ứng nhỏ rất tốn thao tác — giải pháp nào giảm ma sát gõ phím và giúp người dùng sửa sai nhanh nhất?',
     explanation:
-      'Nhập liệu trên màn hình cảm ứng nhỏ tốn nhiều công sức và dễ gõ nhầm. Một User Flow biểu mẫu tối ưu cần giảm ma sát (friction): chỉ hỏi thông tin thực sự cần thiết, chọn đúng inputType/keyboardType (bàn phím số cho OTP/SĐT, bàn phím có @ cho email), hỗ trợ autofill, giữ nguyên dữ liệu hợp lệ đã nhập và báo lỗi inline ngay cạnh trường sai để người dùng sửa tức thì.',
+      'Để giảm tỷ lệ bỏ dở biểu mẫu trên di động, cần giảm tối đa ma sát nhập liệu: lược bỏ trường không cần thiết, mở đúng loại bàn phím theo kiểu dữ liệu (số cho OTP/SĐT, email có ký tự @), hỗ trợ autofill và hiển thị lỗi inline ngay dưới trường bị sai trong khi vẫn giữ nguyên dữ liệu hợp lệ ở các trường khác. Giữ một loại bàn phím duy nhất làm chậm thao tác, dồn quá nhiều trường gây choáng ngợp, còn xóa sạch biểu mẫu khi lỗi là sai lầm UX nghiêm trọng.',
     theory:
       'Thiết kế biểu mẫu di động hiệu quả tuân theo nguyên tắc giảm ma sát nhập liệu: tối giản trường dữ liệu, đồng bộ bàn phím theo ngữ cảnh, bảo toàn dữ liệu đã nhập và phản hồi lỗi inline cụ thể.',
     examTip:
@@ -470,14 +491,15 @@ Row(verticalAlignment = Alignment.CenterVertically) {
     question:
       'Một màn hình đăng nhập gồm logo lớn phía trên, hai ô nhập email/mật khẩu ở giữa và nút "Đăng nhập" cố định sát đáy. Khi người dùng xoay ngang điện thoại (Landscape) và bật bàn phím ảo, nút "Đăng nhập" biến mất và không thể thao tác được. Nguyên nhân và cách khắc phục chuẩn nhất là gì?',
     options: [
-      'Do hệ điều hành không cho phép nhập mật khẩu ở hướng ngang; cách khắc phục là tự động đăng nhập bỏ qua mật khẩu khi xoay máy.',
-      'Do chiều cao khả dụng ở hướng Landscape rất hạn chế cộng thêm bàn phím chiếm phần lớn màn hình trong khi bố cục không cho cuộn; cần bọc nội dung trong vùng có thể cuộn (ScrollView / verticalScroll) hoặc rút gọn/tái sắp xếp bố cục ngang.',
-      'Do kích thước tệp ảnh logo lớn hơn 100KB nên Android tự động ẩn nút bấm bên dưới để tiết kiệm bộ nhớ GPU.',
-      'Do nút "Đăng nhập" sử dụng đơn vị dp thay vì px khiến nó bị đẩy sang màn hình kế tiếp khi xoay ngang.',
+      'Do hệ điều hành Android tự động ẩn các nút bấm cố định sát đáy khi bàn phím ảo bật ở hướng ngang; cách khắc phục là khóa cứng màn hình ở chế độ dọc.',
+      'Do chiều cao ở Landscape cộng bàn phím ảo quá hẹp mà bố cục không cuộn được; cần bọc ScrollView/verticalScroll, xử lý imePadding hoặc gọn bố cục ngang.',
+      'Do màn hình sử dụng đơn vị dp thay vì sp cho kích thước logo và nút bấm nên không tự thu nhỏ khi chiều cao cửa sổ giảm xuống lúc xoay ngang.',
+      'Do bàn phím ảo ở chế độ Landscape chạy ở lớp phủ độc lập không tương thích với nút đáy; cần chuyển toàn bộ nút "Đăng nhập" lên thanh Top App Bar.',
     ],
     correctIndex: 1,
+    hint: 'Hãy tính chiều cao còn lại của điện thoại khi xoay ngang rồi trừ đi phần diện tích bàn phím ảo chiếm dụng.',
     explanation:
-      'Ở chế độ Landscape trên điện thoại, chiều cao màn hình giảm mạnh (thường chỉ còn ~360–410dp), và khi bàn phím mềm bật lên, vùng hiển thị còn lại rất hẹp. Nếu bố cục đặt cố định không hỗ trợ cuộn và vẫn giữ nguyên logo cao lớn như chế độ Portrait, các ô nhập và nút bấm bên dưới sẽ bị cắt khuất. Giải pháp chuẩn là cho phép cuộn dọc (ScrollView/verticalScroll), cấu hình điều chỉnh theo bàn phím (adjustResize / imePadding) và tùy chọn sắp xếp 2 cột gọn gàng ở hướng ngang.',
+      'Khi xoay ngang điện thoại, chiều cao màn hình giảm mạnh (chỉ khoảng 360–410dp), và khi bàn phím mềm bật lên, vùng hiển thị còn lại rất hẹp. Nếu bố cục đặt cố định không cho cuộn và giữ nguyên logo cao lớn, các ô nhập và nút bên dưới sẽ bị đẩy khuất khỏi khung nhìn. Giải pháp chuẩn là bọc nội dung trong vùng cuộn dọc (ScrollView/verticalScroll), xử lý khoảng đệm bàn phím (adjustResize/imePadding) và tùy chỉnh bố cục ngang gọn gàng thay vì khóa cứng hướng dọc.',
     theory:
       'Khi chuyển sang hướng Landscape, chiều cao hiển thị giảm mạnh (đặc biệt khi mở bàn phím ảo); giao diện biểu mẫu phải hỗ trợ cuộn linh hoạt và thích ứng theo cửa sổ nhập liệu (IME insets).',
     examTip:
@@ -491,14 +513,15 @@ Row(verticalAlignment = Alignment.CenterVertically) {
     question:
       'Khi xây dựng tài liệu Screen Flow bàn giao giữa đội thiết kế UX/UI và đội lập trình viên di động, sai sót phổ biến nhất dễ dẫn đến ứng dụng bị "gãy luồng" khi triển khai thực tế là gì?',
     options: [
-      'Đặt tên các màn hình bằng tiếng Anh rõ ràng trùng khớp với tên lớp Fragment hoặc Composable.',
-      'Ghi chú rõ các nút quay lại (Back) và điều kiện chuyển trang ở từng mũi tên nối giữa các màn hình.',
-      'Đính kèm cả phiên bản giao diện cho kích thước màn hình điện thoại nhỏ lẫn máy tính bảng.',
-      'Chỉ vẽ duy nhất "Happy Path" (luồng lý tưởng có đủ dữ liệu và mạng ổn định) mà bỏ quên các màn hình/trạng thái ngoại lệ như Loading, Error, Empty, hết phiên đăng nhập hoặc từ chối quyền.',
+      'Dùng wireframe độ trung thực thấp thay vì bản thiết kế hoàn thiện màu sắc ngay từ giai đoạn bàn giao luồng điều hướng.',
+      'Biểu diễn mũi tên điều hướng hai chiều cho nút quay lại (Back) trên cùng một sơ đồ thay vì tách mỗi màn hình thành một tệp đặc tả độc lập.',
+      'Chỉ minh họa các màn hình chính trên kích thước điện thoại phổ biến mà chưa bổ sung đầy đủ bản vẽ riêng cho mọi độ phân giải máy tính bảng.',
+      'Chỉ vẽ luồng lý tưởng (Happy Path) mà bỏ sót các trạng thái và nhánh ngoại lệ như Loading, Error, Empty, hết phiên hay từ chối quyền.',
     ],
     correctIndex: 3,
+    hint: 'Trong thực tế dùng điện thoại, điều gì xảy ra khi rớt mạng, chưa có dữ liệu, hết hạn đăng nhập hoặc người dùng bấm "Từ chối" quyền Camera?',
     explanation:
-      'Trong thực tế sử dụng di động, người dùng thường xuyên gặp mạng chập chờn, tài khoản mới chưa có dữ liệu, từ chối cấp quyền Camera/GPS hoặc token hết hạn. Nếu Screen Flow chỉ vẽ luồng lý tưởng (Happy Path) mà thiếu các nhánh ngoại lệ (edge cases & UI states), lập trình viên sẽ phải tự đoán cách xử lý, gây thiếu nhất quán hoặc lỗi treo luồng người dùng.',
+      'Người dùng di động thường xuyên gặp mạng chập chờn, tài khoản mới rỗng dữ liệu, token hết hạn hoặc từ chối cấp quyền. Nếu Screen Flow chỉ vẽ luồng lý tưởng (Happy Path) mà thiếu các nhánh ngoại lệ (Loading, Empty, Error, Offline, Permission Denied, Session Expired), lập trình viên sẽ phải tự đoán cách xử lý dẫn đến thiếu nhất quán hoặc kẹt luồng. Dùng wireframe sớm hay vẽ mũi tên Back trên cùng sơ đồ là thực hành hoàn toàn hợp lệ.',
     theory:
       'Một Screen Flow hoàn chỉnh phải bao phủ cả luồng chính (Happy Path) lẫn các nhánh ngoại lệ (Loading, Empty, Error, Offline, Permission Denied và Session Expired).',
     examTip:
@@ -519,14 +542,15 @@ if (isLandscape) {
     SinglePaneLayout()
 }`,
     options: [
-      'Vì Jetpack Compose không cho phép đọc cấu hình hệ thống bên trong một hàm @Composable.',
-      'Vì Orientation chỉ phản ánh tỷ lệ rộng/cao chứ không phản ánh kích thước cửa sổ thực tế: thiết bị gập mở ra có thể gần vuông (Portrait nhưng rất rộng ~700dp), còn cửa sổ chia đôi ở chế độ ngang có thể rất hẹp (< 450dp) khiến bố cục 2 cột bị ép chật chội; cần dựa vào WindowSizeClass / Screen Size.',
-      'Vì biến isLandscape luôn trả về false trên tất cả các thiết bị chạy phiên bản Android từ 12 trở lên.',
-      'Vì bố cục TwoPaneLayout chỉ được phép hiển thị trên ứng dụng iPadOS và bị chặn ở cấp nhân Linux trên Android.',
+      'Vì LocalConfiguration.current.orientation không kích hoạt recomposition khi người dùng thay đổi kích thước cửa sổ ở chế độ chia đôi màn hình.',
+      'Vì Orientation chỉ phản ánh tỷ lệ rộng/cao chứ không phải độ rộng thực: máy gập có thể Portrait nhưng rộng ~700dp, còn cửa sổ chia đôi Landscape lại quá hẹp; cần WindowSizeClass.',
+      'Vì các thiết bị màn hình gập luôn cố định trả về trạng thái ORIENTATION_PORTRAIT ngay cả khi xoay ngang để duy trì tương thích ngược cho ứng dụng cũ.',
+      'Vì TwoPaneLayout chỉ hoạt động ổn định khi kết hợp với thư mục tài nguyên layout-land truyền thống trong XML và không tương thích với Jetpack Compose.',
     ],
     correctIndex: 1,
+    hint: 'Hãy nghĩ đến hai tình huống nghịch lý: một màn hình gần vuông rất rộng (cao nhỉnh hơn rộng) và một cửa sổ chia đôi rất nhỏ nhưng rộng hơn cao.',
     explanation:
-      'Tỷ lệ khung hình không đồng nghĩa với độ rộng vật lý đủ lớn để chia 2 cột. Ví dụ: một chiếc điện thoại gập khi mở hoàn toàn có tỷ lệ gần vuông (chiều cao nhỉnh hơn chiều rộng chút nên Orientation là Portrait nhưng chiều rộng tới 700dp, rất phù hợp 2 cột); ngược lại, khi chia đôi màn hình trên tablet hoặc điện thoại xoay ngang, cửa sổ ứng dụng có thể rộng hơn cao (Landscape) nhưng chỉ rộng 400dp — ép hiển thị TwoPaneLayout sẽ làm chữ vỡ vụn. Do đó chuẩn hiện đại dùng WindowSizeClass (Compact/Medium/Expanded) thay vì Orientation.',
+      'Orientation chỉ so sánh chiều rộng lớn hơn hay nhỏ hơn chiều cao, hoàn toàn không phản ánh độ rộng thực tế tính bằng dp. Một thiết bị gập khi mở ra có thể gần vuông (Portrait nhưng rộng ~700dp, đủ cho 2 cột), trong khi cửa sổ chia đôi ở chế độ ngang có thể rộng hơn cao (Landscape) nhưng chỉ rộng ~400dp — ép dùng TwoPaneLayout sẽ làm vỡ giao diện. Chuẩn hiện đại quyết định bố cục dựa trên WindowSizeClass (Compact/Medium/Expanded) theo kích thước cửa sổ thực tế.',
     theory:
       'Adaptive UI hiện đại quyết định bố cục dựa trên kích thước cửa sổ khả dụng thực tế (WindowSizeClass / Screen Size) thay vì chỉ kiểm tra Orientation hay loại thiết bị vật lý.',
     examTip:
@@ -540,14 +564,15 @@ if (isLandscape) {
     question:
       'Trong ứng dụng mạng xã hội, khi người dùng nhấn nút "Thích" (Like) một bài viết, giao diện lập tức đổi biểu tượng trái tim sang màu đỏ và tăng bộ đếm thêm 1 trước khi yêu cầu API hoàn tất, đồng thời tự hoàn tác (rollback) kèm thông báo nhẹ nếu API thất bại. Kỹ thuật UX này gọi là gì và phù hợp nhất với loại thao tác nào?',
     options: [
-      'Gọi là Optimistic UI (Giao diện lạc quan); phù hợp nhất với các thao tác tần suất cao, tỷ lệ thành công lớn và dễ hoàn tác (như Like, Bookmark, đánh dấu đã đọc), nhưng KHÔNG nên áp dụng cho giao dịch nhạy cảm không thể hoàn tác như chuyển tiền.',
-      'Gọi là Pessimistic Locking; chỉ được dùng riêng cho các màn hình chuyển khoản ngân hàng và thanh toán thẻ tín dụng.',
-      'Gọi là Skeleton Shimmering; dùng để thay thế hoàn toàn nhu cầu gửi yêu cầu HTTP lên máy chủ backend.',
-      'Gọi là Hard Caching; buộc ứng dụng phải khởi động lại toàn bộ tiến trình nếu yêu cầu mạng trả về lỗi 500.',
+      'Gọi là Optimistic UI; hợp thao tác tần suất cao, tỷ lệ thành công lớn và dễ hoàn tác (Like, Bookmark), không dùng cho giao dịch nhạy cảm như chuyển tiền.',
+      'Gọi là Stale-While-Revalidate; ưu tiên hiển thị dữ liệu cũ từ bộ nhớ đệm trong khi tải ngầm bản mới và áp dụng tốt cho cả màn hình thanh toán.',
+      'Gọi là Speculative Prefetching; tự động dự đoán và tải trước dữ liệu của màn hình kế tiếp nhưng vẫn bắt buộc hiện vòng tròn Loading đến khi máy chủ xác nhận.',
+      'Gọi là Deferred Commit; gom toàn bộ thao tác chạm của người dùng vào hàng đợi ngoại tuyến và chỉ cập nhật giao diện sau khi nhận đủ phản hồi HTTP 200 từ backend.',
     ],
     correctIndex: 0,
+    hint: 'Cập nhật trước với niềm tin rằng yêu cầu sẽ thành công gọi là thái độ "lạc quan" — nhưng liệu bạn có dám áp dụng nó cho giao dịch tài chính không?',
     explanation:
-      'Optimistic UI cập nhật trạng thái giao diện ngay lập tức với giả định thao tác sẽ thành công, mang lại cảm giác phản hồi tức thì (0ms) mà không cần hiện vòng tròn Loading gây gián đoạn trải nghiệm. Tuy nhiên, kỹ thuật này bắt buộc phải có cơ chế rollback trạng thái kèm Error State nhẹ nếu request thất bại, và tuyệt đối không dùng cho thao tác mang tính cam kết cao hoặc rủi ro tài chính (như thanh toán, chuyển khoản — những nơi phải chờ xác nhận chắc chắn từ server kèm Loading State rõ ràng).',
+      'Optimistic UI (Giao diện lạc quan) cập nhật trạng thái UI ngay lập tức với giả định request sẽ thành công, mang lại cảm giác phản hồi tức thì mà không cần vòng tròn Loading gây khựng trải nghiệm, kèm cơ chế rollback nếu API lỗi. Nó rất hợp cho thao tác nhẹ, dễ đảo ngược (Like, Bookmark, đánh dấu đã đọc), nhưng tuyệt đối không dùng cho giao dịch nhạy cảm như chuyển tiền hay thanh toán (nơi cần chờ xác nhận chắc chắn từ máy chủ). Các tên gọi còn lại thuộc nhóm kỹ thuật caching/prefetching hoặc cập nhật trì hoãn.',
     theory:
       'Optimistic UI cập nhật giao diện ngay lập tức trước phản hồi mạng để loại bỏ cảm giác trễ cho tác vụ nhẹ, tỷ lệ thành công cao, đi kèm cơ chế rollback an toàn khi xảy ra lỗi.',
     examTip:
@@ -569,14 +594,15 @@ if (isLandscape) {
     Text("Miễn phí vận chuyển")
 }`,
     options: [
-      'Nén 4 chuỗi văn bản thành một tệp ảnh PNG duy nhất để giảm số lần vẽ trên GPU.',
-      'Tắt hoàn toàn trình đọc màn hình TalkBack trên toàn bộ ứng dụng nhằm tăng tốc độ cuộn danh sách.',
-      'Gom các phần tử con thành một nút ngữ nghĩa (semantic node) duy nhất để người dùng TalkBack/VoiceOver chỉ cần vuốt một lần là nghe trọn vẹn thông tin cả thẻ sản phẩm thay vì phải vuốt qua từng dòng rời rạc.',
-      'Tự động dịch bốn dòng văn bản sang ngôn ngữ ký hiệu và tăng cỡ chữ của thẻ lên 200%.',
+      'Gộp bốn thành phần văn bản con thành một chuỗi duy nhất ở tầng vẽ (Layout/Draw) giúp giảm số lượt đo đạc và rút ngắn thời gian kết xuất trên GPU.',
+      'Tự động ẩn các nhãn phụ như giá tiền và trạng thái vận chuyển khỏi cây ngữ nghĩa để TalkBack chỉ đọc tên sản phẩm.',
+      'Gom các phần tử con thành một nút ngữ nghĩa duy nhất để TalkBack/VoiceOver chỉ cần vuốt một lần là nghe trọn cả thẻ thay vì từng dòng rời.',
+      'Kích hoạt sẵn hành vi nhấn chọn (clickable) kèm hiệu ứng gợn sóng cho toàn bộ thẻ Card mà không cần khai báo tham số onClick hay vùng chạm tối thiểu.',
     ],
     correctIndex: 2,
+    hint: 'Từ "semantics" chỉ cây ngữ nghĩa phục vụ trình đọc màn hình (Accessibility), còn "mergeDescendants" có nghĩa là hợp nhất các phần tử con lại với nhau.',
     explanation:
-      'Nếu không gom ngữ nghĩa (merge semantics), người dùng khiếm thị bật TalkBack sẽ phải vuốt điều hướng qua 4 điểm focus riêng lẻ cho chỉ một thẻ sản phẩm (rất mệt mỏi với danh sách hàng chục sản phẩm). Modifier.semantics(mergeDescendants = true) hợp nhất mô tả của các phần tử con vào một nhóm logic để Screen Reader đọc mạch lạc cả thẻ trong một lần chọn (lưu ý các thành phần có Modifier.clickable như nút bấm hay Card có onClick đã tự động gom nhóm sẵn, còn thẻ hiển thị thuần cần khai báo tường minh).',
+      'Nếu không gom ngữ nghĩa, người dùng khiếm thị bật TalkBack sẽ phải vuốt qua 4 điểm focus riêng lẻ cho chỉ một thẻ sản phẩm. Modifier.semantics(mergeDescendants = true) hợp nhất thông tin của các phần tử con vào một nút ngữ nghĩa duy nhất để Screen Reader đọc liền mạch cả thẻ chỉ trong một lần vuốt. Lưu ý modifier này chỉ tác động lên cây ngữ nghĩa Accessibility, không làm thay đổi tầng vẽ Layout/Draw, không ẩn thông tin con và không tự biến thẻ thành clickable.',
     theory:
       'Gom nhóm ngữ nghĩa (Semantic Merging) hợp nhất các phần tử văn bản liên quan trong cùng một khối thông tin thành một điểm focus duy nhất, giúp điều hướng bằng Screen Reader nhanh và mạch lạc hơn.',
     examTip:
@@ -590,14 +616,15 @@ if (isLandscape) {
     question:
       'Một ứng dụng danh sách sản phẩm hỗ trợ phân trang (Pagination / Infinite Scroll) và kéo làm mới (Pull-to-Refresh). Vì sao kiến trúc trạng thái giao diện cần tách biệt rõ 3 dạng Loading State (Initial Loading, Refreshing và Load-More) thay vì dùng chung một trạng thái Loading toàn màn hình?',
     options: [
-      'Vì trình biên dịch Kotlin không cho phép sử dụng cùng một biến kiểu Boolean ở hai hàm Composable khác nhau.',
-      'Vì hệ điều hành Android chỉ cho phép hiển thị tối đa một biểu tượng ProgressBar duy nhất trong suốt vòng đời ứng dụng.',
-      'Vì tách 3 trạng thái sẽ tự động tăng số lượng bản ghi trả về trong mỗi trang API từ 20 lên 200 phần tử.',
-      'Vì nếu dùng chung một Loading toàn màn hình, mỗi lần người dùng cuộn xuống cuối danh sách để tải trang tiếp theo hoặc kéo làm mới thì toàn bộ danh sách hiện tại sẽ bị ẩn đi và mất vị trí cuộn đang xem.',
+      'Vì kiến trúc StateFlow trong ViewModel không thể phát ra cùng một đối tượng Loading hai lần liên tiếp nếu trạng thái trước đó chưa chuyển qua Error hoặc Empty.',
+      'Vì phân tách ba trạng thái tải giúp lớp mạng tự động ưu tiên băng thông cho yêu cầu tải trang đầu tiên và hủy bỏ mọi yêu cầu kéo làm mới đang chờ xử lý.',
+      'Vì mỗi trạng thái tải bắt buộc phải gắn với một tầng lưu trữ riêng biệt (Room cho tải ban đầu, bộ nhớ RAM cho làm mới và mạng trực tiếp cho tải thêm).',
+      'Vì dùng chung Loading toàn màn hình sẽ che mất toàn bộ danh sách đang xem và làm mất vị trí cuộn mỗi khi người dùng kéo làm mới hoặc tải thêm trang.',
     ],
     correctIndex: 3,
+    hint: 'Hãy tưởng tượng bạn đang cuộn tới sản phẩm thứ 40 và màn hình bỗng chuyển sang vòng tròn Loading trắng xóa cả trang để tải tiếp trang 3.',
     explanation:
-      'Ba ngữ cảnh tải dữ liệu có mức độ tác động thị giác khác nhau: Initial Loading diễn ra khi chưa có dữ liệu nên cần Skeleton/Progress toàn trang; Refreshing cần giữ nguyên danh sách đang đọc kèm biểu tượng quay ở đỉnh (PullRefreshIndicator); còn Load-More (Append) chỉ hiển thị spinner nhỏ ở chân danh sách để không làm giật hay reset vị trí cuộn của người dùng. Dùng chung một màn hình Loading toàn phần sẽ liên tục xóa sạch nội dung đang xem.',
+      'Ba ngữ cảnh tải có phạm vi tác động thị giác rất khác nhau: Initial Loading chưa có dữ liệu nên hiển thị Skeleton/Progress toàn trang; Refreshing giữ nguyên danh sách đang đọc kèm chỉ báo quay ở đỉnh; còn Load-More (Append) chỉ hiển thị spinner nhỏ ở chân danh sách. Nếu dùng chung một trạng thái Loading toàn màn hình, mỗi lần kéo làm mới hoặc tải trang tiếp theo sẽ xóa khuất toàn bộ danh sách và làm mất vị trí cuộn của người dùng. Việc tách này thuần túy phục vụ trải nghiệm hiển thị UI chứ không phải ràng buộc của StateFlow hay Room.',
     theory:
       'Phân tách Initial Loading (Skeleton/full-screen), Refreshing (indicator phía trên giữ danh sách cũ) và Append/Load-More Loading (footer spinner cuối danh sách) bảo toàn ngữ cảnh và vị trí cuộn của người dùng.',
     examTip:
@@ -611,14 +638,15 @@ if (isLandscape) {
     question:
       'Khi người dùng lớn tuổi tăng cỡ chữ hệ thống (Dynamic Font Size) lên 200% trong cài đặt điện thoại, một nút bấm có chiều cao cứng height = 44.dp và một hàng ngang đặt hai nút sát nhau bị cắt mất chữ và tràn khung. Cách thiết kế đúng chuẩn Adaptive UI và Accessibility để khắc phục triệt để là gì?',
     options: [
-      'Chuyển toàn bộ kích thước chữ từ đơn vị sp sang dp để ứng dụng phớt lờ cài đặt cỡ chữ 200% của người dùng.',
-      'Tránh cố định chiều cao cứng (dùng minHeight thay vì height cố định), cho phép văn bản xuống dòng hợp lý và chuyển bố cục nút từ hàng ngang (Row) sang xếp dọc (Column) khi fontScale lớn hoặc không đủ chiều rộng.',
-      'Giới hạn độ dài mọi nhãn nút bấm trong toàn ứng dụng xuống tối đa 3 ký tự viết tắt để không bao giờ tràn màn hình.',
-      'Hiển thị hộp thoại cảnh báo yêu cầu người dùng hạ cỡ chữ hệ thống về 100% trước khi cho phép sử dụng ứng dụng.',
+      'Chuyển kích thước chữ của các nút bấm sang đơn vị dp và cố định maxLines = 1 kèm dấu ba chấm (...) để giữ nguyên chiều cao 44dp và hàng ngang hai nút.',
+      'Tránh cố định chiều cao cứng (dùng minHeight thay vì height), cho phép văn bản xuống dòng hợp lý và chuyển bố cục nút từ Row sang Column khi fontScale lớn.',
+      'Bật tính năng tự động thu nhỏ cỡ chữ (autoSizeText) xuống tối thiểu 8sp bên trong nút để toàn bộ nhãn văn bản luôn lọt vừa chiều cao 44dp không đổi bố cục.',
+      'Giữ nguyên chiều cao cứng 44dp nhưng bọc hàng chứa hai nút bấm trong vùng cuộn ngang (horizontalScroll) để người dùng tự kéo qua lại khi chữ phóng lớn.',
     ],
     correctIndex: 1,
+    hint: 'Tôn trọng lựa chọn chữ lớn của người dùng thay vì ép chữ nhỏ lại hoặc cắt cụt — bố cục nên co giãn theo chiều nào để nút luôn đọc rõ và bấm dễ?',
     explanation:
-      'Bỏ qua cài đặt cỡ chữ bằng cách đổi sp sang dp hay ép người dùng giảm cỡ chữ đều là vi phạm nghiêm trọng Accessibility. Cách xử lý chuyên nghiệp là xây dựng bố cục co giãn theo nội dung: dùng chiều cao tối thiểu (minHeight = 48.dp) kết hợp wrapContentHeight để nút tự nở theo dòng chữ, tránh cắt chữ cứng nhắc, và dùng FlowRow hoặc đổi sang Column khi hệ số phóng chữ (fontScale) lớn khiến hai nút nằm ngang không còn đủ không gian.',
+      'Các giải pháp đổi sp sang dp hay tự thu nhỏ chữ về 8sp đều vô hiệu hóa mong muốn đọc chữ to của người dùng, vi phạm nghiêm trọng Accessibility; còn cuộn ngang cho hai nút hành động gây khó khám phá và vẫn bị cắt theo chiều dọc do height = 44.dp. Cách thiết kế chuẩn là dùng minHeight (tối thiểu 48.dp) để nút tự nở theo nội dung, cho phép chữ xuống dòng hợp lý và chuyển từ hàng ngang (Row) sang xếp dọc (Column hoặc FlowRow) khi hệ số phóng chữ lớn.',
     theory:
       'Hỗ trợ Dynamic Font Scaling đòi hỏi dùng đơn vị sp, ưu tiên minHeight/wrapContent thay vì kích thước cứng và linh hoạt chuyển bố cục ngang sang dọc khi chữ phóng đại lớn.',
     examTip:
@@ -632,14 +660,15 @@ if (isLandscape) {
     question:
       'Trong mẫu bố cục chuẩn List-Detail thích ứng đa màn hình (máy tính bảng mở 2 khung song song Danh sách + Chi tiết; điện thoại chỉ hiện 1 khung tại một thời điểm), kịch bản nào sau đây thể hiện thiết kế nhất quán trạng thái và điều hướng tốt nhất khi người dùng gập thiết bị từ trạng thái mở rộng (2 khung) về màn hình ngoài nhỏ (1 khung)?',
     options: [
-      'Nếu người dùng đang xem chi tiết một mục (ví dụ Email #42), màn hình nhỏ sau khi gập phải giữ nguyên mục #42 đang xem ở khung Chi tiết và nhấn Back sẽ quay lại khung Danh sách, không tự đẩy về đầu danh sách làm mất ngữ cảnh.',
-      'Ứng dụng phải lập tức đóng toàn bộ phiên làm việc và khởi động lại từ màn hình giới thiệu (Splash Screen) mỗi khi thay đổi kích thước.',
-      'Màn hình nhỏ sau khi gập phải xóa bỏ trạng thái mục đang chọn và hiển thị Empty State cho đến khi người dùng mở lại màn hình lớn.',
-      'Ứng dụng phải tiếp tục ép hiển thị cả hai khung Danh sách và Chi tiết song song trên màn hình ngoài rộng 360dp bằng cách thu nhỏ chữ xuống 6sp.',
+      'Giữ nguyên mục #42 đang xem ở khung Chi tiết trên màn hình nhỏ và nhấn Back sẽ quay lại khung Danh sách, không tự đẩy về đầu danh sách.',
+      'Đưa người dùng quay về khung Danh sách ở trạng thái chưa chọn mục nào để khớp với màn hình khởi đầu mặc định của bố cục một khung trên điện thoại.',
+      'Lưu lại vị trí cuộn của khung Danh sách nhưng đóng khung Chi tiết hiện tại và hiện Snackbar nhắc người dùng nhấn lại vào mục #42 để đọc tiếp.',
+      'Tiếp tục duy trì song song cả hai khung Danh sách và Chi tiết với tỷ lệ chia 30/70 trên màn hình ngoài nhỏ gọn nhằm bảo toàn nguyên vẹn bố cục đa khung.',
     ],
     correctIndex: 0,
+    hint: 'Hãy nghĩ đến nguyên tắc liên tục ngữ cảnh: khi đang đọc dở Email #42 rồi gập máy lại, bạn mong thấy màn hình nào ngay lúc đó?',
     explanation:
-      'Một nguyên tắc cốt lõi của Canonical List-Detail Layout (như ListDetailPaneScaffold trong Compose Adaptive) là tính liên tục ngữ cảnh (state & navigation continuity): trạng thái mục đang chọn (selectedItemId) được giữ chung ở mức ViewModel/State holder. Khi chuyển từ 2 khung sang 1 khung trong lúc người dùng đang đọc chi tiết một mục, giao diện phải tiếp tục hiển thị đúng mục chi tiết đó và bảo đảm nút Back đưa họ trở về danh sách một cách tự nhiên.',
+      'Nguyên tắc cốt lõi của Canonical List-Detail Layout (như ListDetailPaneScaffold trong Compose Adaptive) là bảo toàn tính liên tục ngữ cảnh: trạng thái mục đang chọn (selectedItemId) được giữ ở ViewModel/state holder dùng chung. Khi gập máy từ 2 khung xuống 1 khung lúc đang xem mục #42, màn hình nhỏ phải hiển thị thẳng khung Chi tiết của mục #42 và đảm bảo nút Back đưa về khung Danh sách. Đẩy về danh sách bắt chọn lại làm gián đoạn trải nghiệm, còn ép chia 2 khung trên màn hình nhỏ gây vỡ giao diện.',
     theory:
       'Mẫu bố cục List-Detail thích ứng phải giữ tính liên tục của trạng thái mục đang chọn và hành vi nút Back khi chuyển đổi giữa chế độ 1 khung (Compact) và 2 khung (Expanded).',
     examTip:
@@ -662,14 +691,15 @@ if (state.items.isEmpty()) ShowEmptyState()
 if (state.isLoading) ShowLoading()
 if (state.errorMessage != null) ShowError(state.errorMessage)`,
     options: [
-      'Trình biên dịch Kotlin tự động chặn biên dịch vì data class không được phép chứa thuộc tính kiểu List.',
-      'Ứng dụng tự động gọi lại API vô hạn lần mỗi giây cho đến khi biến items có ít nhất một phần tử.',
-      'Vì các nhánh độc lập và items đang rỗng khi khởi tạo hoặc khi lỗi, màn hình có thể hiển thị chồng chéo đồng thời Empty State cùng với Loading State hoặc Error State (trạng thái mâu thuẫn).',
-      'Thuộc tính errorMessage sẽ tự động biến mất khỏi bộ nhớ trước khi UI kịp đọc vì kiểu String? không lưu được trong data class.',
+      'Biến items khởi tạo bằng emptyList() là danh sách bất biến nên khi API trả dữ liệu về, giao diện sẽ không cập nhật và luôn dừng ở Empty State.',
+      'Ba câu lệnh if độc lập khiến hàm Composable bị tái kết xuất (recomposition) lặp vô hạn mỗi khi errorMessage đổi từ null sang chuỗi thông báo lỗi.',
+      'Vì ba nhánh if độc lập và items đang rỗng lúc tải hoặc lỗi, màn hình có thể hiện chồng chéo Empty State cùng Loading State hoặc Error State.',
+      'Vì isLoading và errorMessage nằm chung data class với items, trạng thái lỗi sẽ tự động ghi đè xóa sạch bộ nhớ đệm của các lần tìm kiếm trước đó.',
     ],
     correctIndex: 2,
+    hint: 'Hãy thử thay giá trị thực tế vào cả ba điều kiện if cùng lúc khi lần gọi đầu tiên bị lỗi: items là rỗng, errorMessage khác null.',
     explanation:
-      'Trong đoạn mã trên, ba lệnh if độc lập cùng đánh giá: ngay lúc mới mở màn hình (isLoading = true, items = emptyList()) cả ShowEmptyState() lẫn ShowLoading() đều chạy chồng lên nhau; và khi gọi mạng thất bại (errorMessage != null, items = emptyList()) cả Empty State lẫn Error State lại cùng xuất hiện. Đó chính là lý do phải dùng cấu trúc nhánh loại trừ chặt (when với sealed interface) hoặc xác định ưu tiên/điều kiện chặt chẽ để không bao giờ hiện Empty State khi đang Loading hoặc đang Error.',
+      'Trong đoạn mã trên, cả ba câu lệnh if đều chạy độc lập thay vì loại trừ nhau (if/else if hoặc when). Khi vừa mở màn hình (isLoading = true, items = emptyList()) cả Empty State và Loading cùng hiển thị; khi API lỗi ở lần đầu (errorMessage != null, items = emptyList()) cả Empty State và Error State lại chồng đè lên nhau. Việc dùng emptyList() hoàn toàn cập nhật được qua hàm copy() của data class và không gây recomposition vô hạn hay tự xóa dữ liệu cũ.',
     theory:
       'Thiết kế trạng thái bằng nhiều cờ Boolean rời rạc ("Boolean Soup") dễ sinh tổ hợp trạng thái bất hợp lệ (như hiện đồng thời Empty và Loading/Error); nên dùng State Machine hoặc sealed type loại trừ lẫn nhau.',
     examTip:
