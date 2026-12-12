@@ -6,12 +6,13 @@ import {
   QUESTIONS_BY_TOPIC,
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../data/questions';
+import { TOPIC_THEORIES, TOPIC_THEORY_MAP } from '../data/theory';
 import { TOPICS } from '../data/topics';
 
 const LAZY_OPTION_REGEX =
   /^(tất cả (các )?(đáp án|phương án)|cả [a-d] và [a-d]|không có (đáp án|phương án) nào)/i;
 
-describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)', () => {
+describe('PTIT MAD Multi-Bank Question Integrity & Theory Completeness (600 questions)', () => {
   it('contains 600 total questions (360 PTIT curated + 240 official-sources across 12 topics)', () => {
     expect(TOPICS).toHaveLength(12);
     expect(QUESTIONS_BY_BANK['ptit-curated']).toHaveLength(360);
@@ -25,7 +26,7 @@ describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)'
     }
   });
 
-  it('has unique IDs, unique stems across both banks, valid 4 options, shuffle-safe explanations, and valid source citations on Bank 2', () => {
+  it('has unique IDs, unique stems, valid 4 options, Socratic hints, shuffle-safe explanations, and valid sources on Bank 2', () => {
     const ids = new Set<string>();
     const stems = new Set<string>();
 
@@ -47,11 +48,12 @@ describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)'
       }
 
       expect([0, 1, 2, 3]).toContain(q.correctIndex);
+      expect(q.hint?.trim().length ?? 0, `Missing/short hint in ${q.id}`).toBeGreaterThanOrEqual(35);
       expect(q.explanation.trim().length, `Short explanation in ${q.id}`).toBeGreaterThanOrEqual(80);
       expect(q.theory.trim().length, `Short theory in ${q.id}`).toBeGreaterThanOrEqual(50);
       expect(q.examTip.trim().length, `Short examTip in ${q.id}`).toBeGreaterThanOrEqual(30);
 
-      const metaText = `${q.explanation} ${q.theory} ${q.examTip}`;
+      const metaText = `${q.hint ?? ''} ${q.explanation} ${q.theory} ${q.examTip}`;
       expect(
         /(?:đáp án|phương án|lựa chọn)\s+[A-D](?![\p{L}\p{N}])/iu.test(metaText),
         `Hardcoded option letter in ${q.id}`
@@ -67,6 +69,59 @@ describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)'
         expect(q.source!.url).toMatch(/^https:\/\/[^\s]+$/i);
         expect(q.source!.license.trim().length).toBeGreaterThan(2);
       }
+    }
+  });
+
+  it('enforces psychometric anti-length-bias across every topic and both banks', () => {
+    for (const [bankName, map] of [
+      ['ptit-curated', PTIT_QUESTIONS_BY_TOPIC],
+      ['official-sources', SOURCED_QUESTIONS_BY_TOPIC],
+    ] as const) {
+      let bankLongest = 0;
+      let bankTotal = 0;
+      let bankRatioSum = 0;
+
+      for (const topic of TOPICS) {
+        const qs = map[topic.id];
+        let topicLongest = 0;
+        let topicRatioSum = 0;
+
+        for (const q of qs) {
+          bankTotal += 1;
+          const lens = q.options.map((o) => o.trim().length);
+          const corr = lens[q.correctIndex];
+          const dists = lens.filter((_, i) => i !== q.correctIndex);
+          const avgDist = dists.reduce((a, b) => a + b, 0) / 3;
+          const maxDist = Math.max(...dists);
+          const ratio = corr / avgDist;
+
+          expect(ratio, `${q.id} option length ratio too high (${ratio.toFixed(2)}x)`).toBeLessThanOrEqual(1.35);
+          expect(ratio, `${q.id} option length ratio too low (${ratio.toFixed(2)}x)`).toBeGreaterThanOrEqual(0.6);
+
+          topicRatioSum += ratio;
+          bankRatioSum += ratio;
+          if (corr > maxDist) {
+            topicLongest += 1;
+            bankLongest += 1;
+          }
+        }
+
+        const topicLongestPct = topicLongest / qs.length;
+        const topicAvgRatio = topicRatioSum / qs.length;
+        expect(
+          topicLongestPct,
+          `[${bankName}] ${topic.id} strictly-longest rate ${(topicLongestPct * 100).toFixed(1)}% > 40%`
+        ).toBeLessThanOrEqual(0.4);
+        expect(topicAvgRatio, `[${bankName}] ${topic.id} avg ratio ${topicAvgRatio.toFixed(2)}x`).toBeGreaterThanOrEqual(0.88);
+        expect(topicAvgRatio, `[${bankName}] ${topic.id} avg ratio ${topicAvgRatio.toFixed(2)}x`).toBeLessThanOrEqual(1.12);
+      }
+
+      const bankLongestPct = bankLongest / bankTotal;
+      const bankAvgRatio = bankRatioSum / bankTotal;
+      expect(bankLongestPct, `[${bankName}] bank longest rate`).toBeGreaterThanOrEqual(0.15);
+      expect(bankLongestPct, `[${bankName}] bank longest rate`).toBeLessThanOrEqual(0.35);
+      expect(bankAvgRatio, `[${bankName}] bank avg ratio`).toBeGreaterThanOrEqual(0.92);
+      expect(bankAvgRatio, `[${bankName}] bank avg ratio`).toBeLessThanOrEqual(1.08);
     }
   });
 
@@ -114,14 +169,15 @@ describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)'
       expect(pDiff).toEqual({ easy: 10, medium: 13, hard: 7 });
 
       const srcQs = SOURCED_QUESTIONS_BY_TOPIC[topic.id];
-      const sDiff = { easy: 0, medium: 0, hard: 0 };
+      const sDiff = { easy: 7, medium: 8, hard: 5 };
+      const actualSDiff = { easy: 0, medium: 0, hard: 0 };
       const topicCorrect = [0, 0, 0, 0];
       for (const q of srcQs) {
-        sDiff[q.difficulty] += 1;
+        actualSDiff[q.difficulty] += 1;
         srcCorrect[q.correctIndex] += 1;
         topicCorrect[q.correctIndex] += 1;
       }
-      expect(sDiff).toEqual({ easy: 7, medium: 8, hard: 5 });
+      expect(actualSDiff).toEqual(sDiff);
       expect(topicCorrect).toEqual([5, 5, 5, 5]);
     }
 
@@ -131,5 +187,24 @@ describe('PTIT MAD Multi-Bank Question Integrity (600 questions across 2 banks)'
       expect(ratio).toBeLessThanOrEqual(0.3);
     }
     expect(srcCorrect).toEqual([60, 60, 60, 60]);
+  });
+
+  it('provides authoritative Theory Study guides covering 100% of keywords across all 12 topics', () => {
+    expect(TOPIC_THEORIES).toHaveLength(12);
+    for (const topic of TOPICS) {
+      const guide = TOPIC_THEORY_MAP[topic.id];
+      expect(guide, `Missing theory guide for ${topic.id}`).toBeDefined();
+      expect(guide.learningObjectives.length).toBeGreaterThanOrEqual(3);
+      expect(guide.examChecklist.length).toBeGreaterThanOrEqual(4);
+      expect(guide.references.length).toBeGreaterThanOrEqual(2);
+      for (const ref of guide.references) {
+        expect(ref.url).toMatch(/^https:\/\/[^\s]+$/i);
+      }
+
+      const covered = new Set(guide.sections.flatMap((s) => [...s.keywords]));
+      for (const kw of topic.keywords) {
+        expect(covered.has(kw), `Theory ${topic.id} missing keyword "${kw}"`).toBe(true);
+      }
+    }
   });
 });

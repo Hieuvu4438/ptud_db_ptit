@@ -4,13 +4,20 @@ import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { STORAGE_KEY } from '../lib/storage';
 
-describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
+async function launchFirstTopicQuizNow(user: ReturnType<typeof userEvent.setup>) {
+  const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
+  await user.click(practiceButtons[0]);
+  const prepDialog = screen.getByRole('dialog');
+  await user.click(within(prepDialog).getByRole('button', { name: /Bắt đầu làm bài ngay/i }));
+}
+
+describe('PTIT MAD Prep — Full User Flows, Theory Study, Hints & Keyboard Ergonomics', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.scrollTo = vi.fn();
   });
 
-  it('renders dashboard with 12 MAD topics and launches practice via pure keyboard workflow', async () => {
+  it('renders dashboard with 12 MAD topics, supports hint (H), and launches practice via pure keyboard workflow', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -20,12 +27,14 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     expect(screen.getByText('MAD-MVP')).toBeInTheDocument();
     expect(screen.getByText('MAD-RELEASE')).toBeInTheDocument();
 
-    // Launch first topic practice
-    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
-    await user.click(practiceButtons[0]);
+    await launchFirstTopicQuizNow(user);
 
-    // Inside QuizView: Câu 1/30
+    // Inside QuizView: Câu 1/50
     expect(screen.getByText(/Câu 1/i)).toBeInTheDocument();
+
+    // Press 'h' to reveal Socratic hint before answering
+    fireEvent.keyDown(window, { key: 'h' });
+    expect(screen.getByText(/Gợi ý định hướng tư duy/i)).toBeInTheDocument();
 
     // Select option 1 using keyboard key '1'
     fireEvent.keyDown(window, { key: '1' });
@@ -51,12 +60,40 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     expect(screen.getByText(/Câu 1/i)).toBeInTheDocument();
   });
 
+  it('offers Pre-Quiz Theory Review choice before starting a topic quiz and persists studied status', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Click Luyện ngay on topic 1 -> TopicPrepModal appears
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
+    await user.click(practiceButtons[0]);
+
+    const prepDialog = screen.getByRole('dialog');
+    expect(within(prepDialog).getByText(/xem nhanh một lượt lý thuyết/i)).toBeInTheDocument();
+
+    // Choose "Ôn lý thuyết trước"
+    await user.click(within(prepDialog).getByRole('button', { name: /Ôn lý thuyết trước/i }));
+
+    // Guided Theory Study view opens with diagram, official references, and Start Quiz CTA
+    expect(await screen.findByText(/Ôn nhanh lý thuyết trước khi làm bài/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sơ đồ Trực quan:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Nguồn tài liệu chính thống tham khảo/i)).toBeInTheDocument();
+
+    // Click "Bắt đầu làm bài" from the guided theory banner -> marks topic studied and opens QuizView
+    const startBtns = screen.getAllByRole('button', { name: /Bắt đầu làm bài/i });
+    await user.click(startBtns[0]);
+    expect(screen.getByText(/Câu 1/i)).toBeInTheDocument();
+
+    // Return to Dashboard -> "Đã ôn LT" badge appears on MAD-MVP
+    await user.click(screen.getByRole('button', { name: /Lưu & Thoát/i }));
+    expect(screen.getByText('Đã ôn LT')).toBeInTheDocument();
+  });
+
   it('persists checkpoint across page reload (unmount + remount)', async () => {
     const user = userEvent.setup();
     const { unmount } = render(<App />);
 
-    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
-    await user.click(practiceButtons[0]);
+    await launchFirstTopicQuizNow(user);
 
     fireEvent.keyDown(window, { key: '2' });
     fireEvent.keyDown(window, { key: 'Enter' });
@@ -75,7 +112,7 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     expect(screen.getByText(/Câu 2/i)).toBeInTheDocument();
   });
 
-  it('runs a Mock Exam session and transitions to Summary with topic breakdown', async () => {
+  it('runs a Mock Exam session (without hints) and transitions to Summary with topic breakdown', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -84,6 +121,9 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     await user.click(startExamBtn);
 
     expect(screen.getByRole('timer')).toBeInTheDocument();
+    // Hints are disabled in strict exam mode
+    fireEvent.keyDown(window, { key: 'h' });
+    expect(screen.queryByText(/Gợi ý định hướng tư duy/i)).not.toBeInTheDocument();
 
     // Answer question 1 and submit exam
     fireEvent.keyDown(window, { key: '1' });
@@ -100,9 +140,7 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Enter quiz, select option 1, focus Theme button in header, press Enter -> should NOT check answer
-    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay/i });
-    await user.click(practiceButtons[0]);
+    await launchFirstTopicQuizNow(user);
     fireEvent.keyDown(window, { key: '1' });
 
     const themeBtn = screen.getByRole('button', { name: /Chuyển sang giao diện/i });
@@ -145,6 +183,8 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     expect(practiceButtons).toHaveLength(12);
 
     await user.click(practiceButtons[0]);
+    const prepDialog = screen.getByRole('dialog');
+    await user.click(within(prepDialog).getByRole('button', { name: /Bắt đầu làm bài ngay/i }));
     expect(screen.getByText('Nguồn chính thống')).toBeInTheDocument();
 
     // Select option 1 & check -> SourceCitationBox with external link renders

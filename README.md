@@ -1,24 +1,28 @@
-# PTIT MAD Prep — Ôn thi Trắc nghiệm Phát triển Ứng dụng Di động
+# PTIT MAD Prep — Ôn thi Trắc nghiệm & Lý thuyết Phát triển Ứng dụng Di động
 
 **Live Demo:** https://hieuvu4438.github.io/ptud_db_ptit/
 
-Nền tảng ôn thi trắc nghiệm chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)** với tổng cộng **600 câu hỏi** chia thành **2 bộ phân loại rõ ràng** trên 12 chủ đề chuẩn đề cương.
+Nền tảng ôn thi chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)** với **600 câu hỏi trắc nghiệm chuẩn hóa chống lộ đáp án theo độ dài**, **hệ thống gợi ý tư duy (Hint)** và **12 chuyên đề Ôn Lý thuyết trực quan kèm sơ đồ kiến trúc**.
 
-## Hai Bộ Ngân hàng Câu hỏi (600 câu · 12 chủ đề)
+## Điểm nổi bật & Chuẩn hóa Ngân hàng Câu hỏi (600 câu · 12 chủ đề)
 
-Sinh viên có thể chuyển đổi linh hoạt giữa từng bộ hoặc gộp chung cả 2 bộ khi luyện tập, tra cứu và thi thử:
+Toàn bộ 600 câu hỏi (cả Bộ 1 và Bộ 2) đã được rà soát theo chuẩn thiết kế trắc nghiệm Haladyna/Downing:
+- **Chống lộ đáp án theo độ dài (Anti-Length-Bias)**: Tỷ lệ đáp án đúng là phương án dài nhất ở mức cân bằng tự nhiên (~25% trên từng chủ đề và toàn ngân hàng, tỷ số độ dài trung bình ~1.00x); mọi phương án nhiễu (distractors) đều mang tính thực tế và phản ánh nhầm lẫn kỹ thuật thật.
+- **Gợi ý tư duy (Hint — phím `H`)**: 100% câu hỏi có gợi ý định hướng tư duy (Socratic hint) giúp sinh viên tự suy luận trong chế độ luyện tập mà không làm lộ đáp án (tự động tắt trong chế độ Thi thử nghiêm ngặt).
+- **Giải thích 3 tầng**: Giải thích chi tiết vì sao đáp án đúng và các nhiễu sai + Lý thuyết cốt lõi + Mẹo phòng thi & bẫy thường gặp.
 
+### Hai Bộ Ngân hàng Câu hỏi
 1. **Bộ 1 · Biên soạn Chuẩn đề cương PTIT (`360 câu` — 30 câu/chủ đề)**
    - Phân bổ mỗi chủ đề: **10 Dễ · 13 Trung bình · 7 Khó**.
    - Bám sát 100% từ khóa đề cương và tình huống code thực chiến Kotlin, Jetpack Compose, Retrofit/HTTP, Room/SQLite, Coroutines/WorkManager, Security, Testing & Release.
 2. **Bộ 2 · Nguồn Chính thống & Đề mẫu Quốc tế (`240 câu` — 20 câu/chủ đề)**
    - Phân bổ mỗi chủ đề: **7 Dễ · 8 Trung bình · 5 Khó**, đáp án cân bằng tuyệt đối (5A/5B/5C/5D mỗi chủ đề).
-   - Tuyển chọn, Việt hóa và đính kèm **câu gốc tiếng Anh + đường dẫn kiểm chứng trực tiếp** từ các nguồn mở chính thống:
-     - **Google Android Developers Quizzes & Official Guides** (CC BY 4.0)
-     - **freeCodeCamp Developer Quiz Site** (BSD-3-Clause)
-     - **OWASP MASVS & Mobile Top 10** (CC BY-SA 4.0)
-     - **MDN Web Docs HTTP** (CC BY-SA 2.5+)
-     - **The Scrum Guide** (CC BY-SA 4.0), **Pro Git**, **GitHub Docs**, **Kotlin Docs**, **Firebase Crashlytics & Apple Developer Docs**.
+   - Tuyển chọn, Việt hóa và đính kèm **câu gốc tiếng Anh + đường dẫn kiểm chứng trực tiếp** từ Google Android Developers (CC BY 4.0), freeCodeCamp Developer Quiz (BSD-3-Clause), OWASP MASVS, MDN Web Docs, The Scrum Guide, Pro Git & Firebase Docs.
+
+### Chuyên mục Ôn Lý thuyết Trực quan (12 Chủ đề)
+- **Tài liệu chuẩn hóa từ nguồn chính thống**: Android Developers, OWASP MASVS, MDN Web Docs, Apple HIG, Martin Fowler, Scrum Guide, Pro Git, Firebase Docs.
+- **Sơ đồ kiến trúc & khái niệm SVG thích ứng Dark/Light Mode** cho đủ 12 chủ đề, kèm bảng so sánh, code mẫu, hộp cảnh báo bẫy phòng thi và checklist ôn nhanh.
+- **Luồng Học trước – Kiểm tra sau**: Trước khi bắt đầu bài kiểm tra từng chủ đề, sinh viên được chọn **"Ôn lý thuyết trước"** (xem nhanh 1 lượt rồi bấm bắt đầu bài kiểm tra ngay) hoặc **"Bắt đầu làm bài ngay"**, kèm đánh dấu tiến độ đã ôn từng chủ đề.
 
 | STT | Mã chủ đề | Nội dung chủ đề | Bộ 1 (PTIT) | Bộ 2 (Nguồn chính thống) | Tổng |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -35,15 +39,12 @@ Sinh viên có thể chuyển đổi linh hoạt giữa từng bộ hoặc gộp
 | 11 | `MAD-TEST` | Kiểm thử Ứng dụng Di động | 30 | 20 | 50 |
 | 12 | `MAD-RELEASE` | Đóng gói, Giám sát lỗi và Phát hành | 30 | 20 | 50 |
 
-## Tính năng & Trải nghiệm Người dùng
+## Phím tắt Bàn phím (Keyboard-first)
 
-- **Phân loại Bộ câu hỏi xuyên suốt**: Chuyển đổi tức thì giữa *Tất cả (600)*, *Bộ 1 · Biên soạn PTIT (360)* và *Bộ 2 · Nguồn chính thống (240)* tại Trang chủ, Thi thử, Tra cứu và Bảng Tiến độ.
-- **Làm bài hoàn toàn bằng bàn phím (Keyboard-first)**:
-  - `1`–`4` (hoặc `A`–`D`): Chọn đáp án · `Enter`: Kiểm tra / Câu tiếp theo
-  - `←` / `→` (hoặc `P` / `N`): Câu trước / Câu sau
-  - `F`: Gắn cờ · `S`: Lưu câu hỏi · `E`: Mở/thu gọn lý thuyết · `G`: Bản đồ câu hỏi · `?`: Phím tắt · `Esc`: Đóng hộp thoại
-- **Lưu Checkpoint tự động (`localStorage`)**: Đóng trình duyệt hoặc `F5` vẫn giữ nguyên phiên làm bài, vị trí câu, thứ tự xáo trộn và đồng hồ thi thử; hỗ trợ xuất/nhập bản sao lưu JSON.
-- **Chế độ Sáng / Tối đạt chuẩn tương phản WCAG 2.1 AA** và tìm kiếm toàn văn hỗ trợ tiếng Việt không dấu.
+- `1`–`4` (hoặc `A`–`D`): Chọn đáp án · `Enter`: Kiểm tra / Câu tiếp theo
+- `H`: Hiện / ẩn Gợi ý làm bài (trong chế độ luyện tập)
+- `←` / `→` (hoặc `P` / `N`): Câu trước / Câu sau
+- `F`: Gắn cờ · `S`: Lưu câu hỏi · `E`: Mở/thu gọn lý thuyết · `G`: Bản đồ câu hỏi · `?`: Phím tắt · `Esc`: Đóng hộp thoại
 
 ## Khởi chạy & Kiểm thử
 

@@ -5,6 +5,7 @@ import {
   checkQuestionInSession,
   computeSessionMetrics,
   createQuizSession,
+  revealHintInSession,
   selectOptionInSession,
   selectQuestionsForMockExam,
   submitSession,
@@ -170,5 +171,36 @@ describe('Quiz Engine & Persistence', () => {
     expect(s.history).toHaveLength(1);
     expect(s.history[0].scoreOutOf10).toBe(0);
     expect(formatTimer(Number.NaN)).toBe('00:00');
+  });
+
+  it('tracks hint usage in practice sessions, blocks hints in exam mode, and sanitizes studiedTheoryTopics', () => {
+    const sample = ALL_QUESTIONS.slice(0, 2);
+    const practice = createQuizSession({
+      mode: 'practice',
+      title: 'Practice Hint',
+      subtitle: '2 câu',
+      questions: sample,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+    });
+    const withHint = revealHintInSession(practice, sample[0].id);
+    expect(withHint.attempts[sample[0].id].hintUsed).toBe(true);
+
+    const exam = createQuizSession({
+      mode: 'exam',
+      title: 'Strict Exam',
+      subtitle: '2 câu',
+      questions: sample,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      timeLimitSeconds: 600,
+    });
+    const blockedExam = revealHintInSession(exam, sample[0].id);
+    expect(blockedExam.attempts[sample[0].id].hintUsed).toBe(false);
+
+    const sanitized = sanitizeStore({
+      studiedTheoryTopics: ['MAD-MVP', 'INVALID-TOPIC', 'MAD-MVP', 'MAD-SEC'],
+    });
+    expect(sanitized.studiedTheoryTopics).toEqual(['MAD-MVP', 'MAD-SEC']);
   });
 });
