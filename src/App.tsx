@@ -1,12 +1,402 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
+import { ConfirmDialog } from './components/ConfirmDialog';
+import { DashboardView } from './components/DashboardView';
+import { ExamSetupView } from './components/ExamSetupView';
+import { Header, type AppView } from './components/Header';
+import { ProgressView } from './components/ProgressView';
+import { QuizView } from './components/QuizView';
+import { ShortcutsModal } from './components/ShortcutsModal';
+import { StudyHubView } from './components/StudyHubView';
+import { SummaryView } from './components/SummaryView';
+import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
+import { TOPIC_MAP } from './data/topics';
+import { useProgressStore, type StartSessionInput } from './hooks/useProgressStore';
+import {
+  selectQuestionsForMockExam,
+  selectQuestionsForPractice,
+} from './lib/quizEngine';
+import type {
+  DifficultyFilter,
+  Question,
+  QuestionStatusFilter,
+  TopicId,
+} from './types/quiz';
+
 export default function App() {
+  const {
+    store,
+    storageWarning,
+    startSession,
+    selectOption,
+    checkAnswer,
+    setCurrentIndex,
+    toggleFlag,
+    toggleBookmark,
+    tickExamTimer,
+    finishActiveSession,
+    restartActiveSession,
+    discardActiveSession,
+    updatePreferences,
+    resetAllProgress,
+    exportBackup,
+    importBackup,
+  } = useProgressStore();
+
+  const [view, setView] = useState<AppView>('dashboard');
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [studyHubKeyword, setStudyHubKeyword] = useState('');
+  const [pendingSession, setPendingSession] = useState<StartSessionInput | null>(null);
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+
+  // Auto-transition to summary view when an active exam completes (e.g., timer hits 00:00)
+  useEffect(() => {
+    if (view === 'quiz' && store.activeSession?.completed) {
+      setView('summary');
+    }
+  }, [view, store.activeSession?.completed]);
+
+  // Global '?' shortcut when outside quiz view
+  useEffect(() => {
+    if (view === 'quiz') return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        setShowShortcuts((prev) => !prev);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [view]);
+
+  const launchOrConfirmSession = useCallback(
+    (input: StartSessionInput) => {
+      if (input.questions.length === 0) return;
+      const hasUnfinished = Boolean(store.activeSession && !store.activeSession.completed);
+      if (hasUnfinished) {
+        setPendingSession(input);
+        return;
+      }
+      startSession(input);
+      setView('quiz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [store.activeSession, startSession]
+  );
+
+  const handleConfirmOverwriteSession = useCallback(() => {
+    if (!pendingSession) return;
+    startSession(pendingSession);
+    setPendingSession(null);
+    setView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pendingSession, startSession]);
+
+  const handleStartTopicPractice = useCallback(
+    (
+      topicId: TopicId,
+      difficultyFilter: DifficultyFilter = 'all',
+      statusFilter: QuestionStatusFilter = 'all'
+    ) => {
+      const topic = TOPIC_MAP[topicId];
+      const questions = selectQuestionsForPractice(ALL_QUESTIONS, {
+        topicId,
+        difficultyFilter,
+        statusFilter,
+        questionStats: store.questionStats,
+        bookmarks: store.bookmarks,
+      });
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'practice',
+        title: `${topic.id}: ${topic.title}`,
+        subtitle: `${questions.length} câu · Chế độ kiểm tra ngay kèm lý thuyết`,
+        questions,
+        topicId,
+        difficultyFilter,
+      });
+    },
+    [store.questionStats, store.bookmarks, launchOrConfirmSession]
+  );
+
+  const handleStartKeywordPractice = useCallback(
+    (keyword: string, topicId?: TopicId) => {
+      const questions = selectQuestionsForPractice(ALL_QUESTIONS, {
+        topicId,
+        keyword,
+        difficultyFilter: 'all',
+        statusFilter: 'all',
+        questionStats: store.questionStats,
+        bookmarks: store.bookmarks,
+      });
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'keyword',
+        title: `Từ khóa: ${keyword}`,
+        subtitle: `${questions.length} câu hỏi trọng tâm${topicId ? ` · ${topicId}` : ''}`,
+        questions,
+        topicId,
+        keyword,
+      });
+    },
+    [store.questionStats, store.bookmarks, launchOrConfirmSession]
+  );
+
+  const handleStartWrongReview = useCallback(() => {
+    const questions = ALL_QUESTIONS.filter((q) => store.questionStats[q.id]?.inWrongBank);
+    if (questions.length === 0) return;
+    launchOrConfirmSession({
+      mode: 'wrong-review',
+      title: 'Ôn tập Ngân hàng câu sai',
+      subtitle: `${questions.length} câu từng trả lời chưa đúng`,
+      questions,
+      shuffleQuestions: true,
+      shuffleOptions: true,
+    });
+  }, [store.questionStats, launchOrConfirmSession]);
+
+  const handleStartBookmarkReview = useCallback(() => {
+    const bookmarkSet = new Set(store.bookmarks);
+    const questions = ALL_QUESTIONS.filter((q) => bookmarkSet.has(q.id));
+    if (questions.length === 0) return;
+    launchOrConfirmSession({
+      mode: 'bookmarked',
+      title: 'Ôn tập Câu hỏi đã đánh dấu',
+      subtitle: `${questions.length} câu bạn đã lưu để xem lại`,
+      questions,
+    });
+  }, [store.bookmarks, launchOrConfirmSession]);
+
+  const handleStartExam = useCallback(
+    (config: {
+      title: string;
+      questionCount: number;
+      durationMinutes: number;
+      topicIds: TopicId[];
+    }) => {
+      const topicSet = new Set(config.topicIds);
+      const pool = ALL_QUESTIONS.filter((q) => topicSet.has(q.topicId));
+      const picked = selectQuestionsForMockExam(pool, config.questionCount);
+      if (picked.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'exam',
+        title: config.title,
+        subtitle: `${config.topicIds.length} chủ đề · ${config.durationMinutes} phút`,
+        questions: picked,
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        timeLimitSeconds: config.durationMinutes * 60,
+      });
+    },
+    [launchOrConfirmSession]
+  );
+
+  const handleStartFilteredPractice = useCallback(
+    (title: string, questions: Question[]) => {
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'practice',
+        title,
+        subtitle: `${questions.length} câu từ mục Tra cứu kiến thức`,
+        questions,
+      });
+    },
+    [launchOrConfirmSession]
+  );
+
+  const handleRetryWrongInSummary = useCallback(() => {
+    const s = store.activeSession;
+    if (!s) return;
+    const wrongQuestions = s.items
+      .filter((item) => s.attempts[item.questionId]?.isCorrect === false)
+      .map((item) => QUESTION_MAP[item.questionId])
+      .filter((q): q is Question => Boolean(q));
+    if (wrongQuestions.length === 0) return;
+
+    startSession({
+      mode: 'wrong-review',
+      title: `Làm lại câu sai · ${s.title}`,
+      subtitle: `${wrongQuestions.length} câu làm sai ở phiên trước`,
+      questions: wrongQuestions,
+      topicId: s.topicId,
+      shuffleQuestions: true,
+      shuffleOptions: true,
+    });
+    setView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [store.activeSession, startSession]);
+
+  const handleNavigate = useCallback(
+    (next: AppView) => {
+      if (next === 'quiz' && !store.activeSession) {
+        setView('dashboard');
+        return;
+      }
+      if (next === 'study-hub') {
+        setStudyHubKeyword('');
+      }
+      setView(next);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [store.activeSession]
+  );
+
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold tracking-tight">PTIT MAD Prep</h1>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Hệ thống ôn thi trắc nghiệm Phát triển Ứng dụng Di động
-        </p>
-      </div>
-    </main>
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <Header
+        currentView={view}
+        onNavigate={handleNavigate}
+        activeSession={store.activeSession}
+        theme={store.preferences.theme}
+        onToggleTheme={() =>
+          updatePreferences({
+            theme: store.preferences.theme === 'dark' ? 'light' : 'dark',
+          })
+        }
+        onOpenShortcuts={() => setShowShortcuts(true)}
+      />
+
+      {storageWarning && (
+        <div
+          role="alert"
+          className="border-b border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-2 text-center text-xs font-medium text-[var(--warning)]"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+            {storageWarning}
+          </span>
+        </div>
+      )}
+
+      <main className="flex-1">
+        {view === 'dashboard' && (
+          <DashboardView
+            store={store}
+            onStartTopicPractice={handleStartTopicPractice}
+            onStartKeywordPractice={handleStartKeywordPractice}
+            onStartWrongReview={handleStartWrongReview}
+            onStartBookmarkReview={handleStartBookmarkReview}
+            onResumeSession={() => setView('quiz')}
+            onDiscardSession={() => setShowDiscardConfirm(true)}
+            onOpenExamSetup={() => setView('exam-setup')}
+            onTogglePreference={(key) =>
+              updatePreferences({ [key]: !store.preferences[key] })
+            }
+          />
+        )}
+
+        {view === 'quiz' && store.activeSession && (
+          <QuizView
+            session={store.activeSession}
+            bookmarks={store.bookmarks}
+            autoShowExplanation={store.preferences.autoShowExplanation}
+            isModalOpen={showShortcuts || pendingSession !== null || showDiscardConfirm}
+            onSelectOption={selectOption}
+            onCheckAnswer={checkAnswer}
+            onJump={setCurrentIndex}
+            onToggleFlag={toggleFlag}
+            onToggleBookmark={toggleBookmark}
+            onFinishSession={() => {
+              finishActiveSession();
+              setView('summary');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onRestartSession={(reshuffle) => restartActiveSession(reshuffle)}
+            onExitAndSave={() => setView('dashboard')}
+            onTickExamTimer={tickExamTimer}
+            onOpenShortcuts={() => setShowShortcuts(true)}
+            onFilterByKeyword={(kw) => {
+              setStudyHubKeyword(kw);
+              setView('study-hub');
+            }}
+          />
+        )}
+
+        {view === 'summary' && store.activeSession && (
+          <SummaryView
+            session={store.activeSession}
+            onRetryWrong={handleRetryWrongInSummary}
+            onRestartReshuffle={() => {
+              restartActiveSession(true);
+              setView('quiz');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+            onBackToDashboard={() => setView('dashboard')}
+          />
+        )}
+
+        {view === 'exam-setup' && <ExamSetupView onStartExam={handleStartExam} />}
+
+        {view === 'study-hub' && (
+          <StudyHubView
+            key={studyHubKeyword}
+            initialKeyword={studyHubKeyword}
+            bookmarks={store.bookmarks}
+            onToggleBookmark={toggleBookmark}
+            onStartFilteredPractice={handleStartFilteredPractice}
+          />
+        )}
+
+        {view === 'progress' && (
+          <ProgressView
+            store={store}
+            onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+            onUpdatePreferences={updatePreferences}
+            onExportBackup={exportBackup}
+            onImportBackup={importBackup}
+            onResetAll={resetAllProgress}
+          />
+        )}
+      </main>
+
+      <footer className="mt-12 border-t border-[var(--border-default)] bg-[var(--bg-surface)] py-5">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
+          <p>
+            <strong className="font-semibold text-[var(--text-secondary)]">PTIT MAD Prep</strong> ·
+            Ngân hàng {ALL_QUESTIONS.length} câu hỏi ôn thi Phát triển Ứng dụng Di động (12 chủ đề)
+          </p>
+          <p>
+            Mẹo nhanh: Nhấn <kbd className="kbd-cap mx-0.5">?</kbd> bất cứ lúc nào để xem phím tắt
+            làm bài không cần chuột
+          </p>
+        </div>
+      </footer>
+
+      <ShortcutsModal open={showShortcuts} onClose={() => setShowShortcuts(false)} />
+
+      <ConfirmDialog
+        open={pendingSession !== null}
+        title="Bắt đầu phiên mới và thay thế checkpoint cũ?"
+        description={`Bạn đang có một phiên làm bài chưa hoàn thành ("${store.activeSession?.title ?? ''}"). Nếu bắt đầu phiên mới, checkpoint phiên cũ sẽ được thay thế (thống kê các câu bạn đã kiểm tra vẫn được giữ nguyên).`}
+        confirmLabel="Bắt đầu phiên mới"
+        onConfirm={handleConfirmOverwriteSession}
+        onCancel={() => setPendingSession(null)}
+      />
+
+      <ConfirmDialog
+        open={showDiscardConfirm}
+        title="Hủy checkpoint phiên đang dở?"
+        description="Phiên làm bài chưa hoàn thành này sẽ bị xóa khỏi danh sách tiếp tục. Các câu hỏi bạn đã kiểm tra trước đó vẫn được lưu trong thống kê tổng."
+        confirmLabel="Xóa checkpoint"
+        variant="danger"
+        onConfirm={() => {
+          discardActiveSession();
+          setShowDiscardConfirm(false);
+        }}
+        onCancel={() => setShowDiscardConfirm(false)}
+      />
+    </div>
   );
 }
