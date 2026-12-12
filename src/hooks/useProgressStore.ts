@@ -5,6 +5,7 @@ import {
   checkQuestionInSession,
   computeSessionMetrics,
   createQuizSession,
+  revealHintInSession,
   selectOptionInSession,
   submitSession,
   toggleFlagInSession,
@@ -215,6 +216,34 @@ export function useProgressStore() {
     });
   }, []);
 
+  const revealHint = useCallback((questionId: string) => {
+    setStore((prev) => {
+      if (!prev.activeSession) return prev;
+      const updated = revealHintInSession(prev.activeSession, questionId);
+      if (updated === prev.activeSession) return prev;
+      return {
+        ...prev,
+        activeSession: updated,
+      };
+    });
+  }, []);
+
+  const markTheoryStudied = useCallback((topicId: TopicId, studied: boolean = true) => {
+    setStore((prev) => {
+      const current = prev.studiedTheoryTopics ?? [];
+      const exists = current.includes(topicId);
+      if (studied && exists) return prev;
+      if (!studied && !exists) return prev;
+      const nextTopics = studied
+        ? [...current, topicId]
+        : current.filter((id) => id !== topicId);
+      return {
+        ...prev,
+        studiedTheoryTopics: nextTopics,
+      };
+    });
+  }, []);
+
   const toggleBookmark = useCallback((questionId: string) => {
     setStore((prev) => {
       const exists = prev.bookmarks.includes(questionId);
@@ -362,6 +391,8 @@ export function useProgressStore() {
     checkAnswer,
     setCurrentIndex,
     toggleFlag,
+    revealHint,
+    markTheoryStudied,
     toggleBookmark,
     tickExamTimer,
     finishActiveSession,

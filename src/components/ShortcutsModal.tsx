@@ -28,6 +28,7 @@ const SHORTCUT_GROUPS = [
   {
     title: 'Công cụ ôn luyện nhanh',
     items: [
+      { keys: ['H'], desc: 'Hiện hoặc ẩn Gợi ý làm bài (trong chế độ luyện tập)' },
       { keys: ['F'], desc: 'Gắn cờ cần xem lại trong phiên hiện tại' },
       { keys: ['S'], desc: 'Lưu / bỏ lưu câu hỏi vào danh sách Đã đánh dấu' },
       { keys: ['E'], desc: 'Mở rộng hoặc thu gọn khung Giải thích & Lý thuyết' },

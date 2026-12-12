@@ -21,6 +21,9 @@ export default defineConfig({
           if (id.includes('/src/data/questions/') || id.includes('\\src\\data\\questions\\')) {
             return 'question-bank';
           }
+          if (id.includes('/src/data/theory/') || id.includes('\\src\\data\\theory\\')) {
+            return 'theory-content';
+          }
           return undefined;
         },
       },

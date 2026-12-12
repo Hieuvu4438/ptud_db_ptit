@@ -26,6 +26,7 @@ const SEARCH_INDEX = ALL_QUESTIONS.map((q) => {
     q.topicId,
     q.question,
     q.codeSnippet ?? '',
+    q.hint ?? '',
     q.explanation,
     q.theory,
     q.examTip,

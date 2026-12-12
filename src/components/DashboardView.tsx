@@ -9,6 +9,7 @@ import {
   ChevronUp,
   ClipboardCheck,
   Flame,
+  GraduationCap,
   Play,
   RotateCcw,
   Shuffle,
@@ -43,6 +44,7 @@ interface DashboardViewProps {
   onResumeSession: () => void;
   onDiscardSession: () => void;
   onOpenExamSetup: () => void;
+  onOpenTheory: (topicId?: TopicId) => void;
   onTogglePreference: (key: 'shuffleQuestions' | 'shuffleOptions') => void;
 }
 
@@ -70,12 +72,17 @@ export function DashboardView({
   onResumeSession,
   onDiscardSession,
   onOpenExamSetup,
+  onOpenTheory,
   onTogglePreference,
 }: DashboardViewProps) {
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [statusFilter, setStatusFilter] = useState<QuestionStatusFilter>('all');
   const [expandedGuideTopic, setExpandedGuideTopic] = useState<TopicId | null>(null);
   const bookmarkSet = useMemo(() => new Set(store.bookmarks), [store.bookmarks]);
+  const studiedTheorySet = useMemo(
+    () => new Set(store.studiedTheoryTopics ?? []),
+    [store.studiedTheoryTopics]
+  );
   const selectedBank = store.preferences.selectedBank;
 
   const scopedQuestions = useMemo(() => {
@@ -151,6 +158,18 @@ export function DashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => onOpenTheory()}
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--info-border)] bg-[var(--info-soft)] px-3.5 py-2.5 text-sm font-semibold text-[var(--info)] transition-colors hover:bg-[var(--info)] hover:text-white"
+          >
+            <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            <span>Ôn lý thuyết</span>
+            <span className="rounded bg-[var(--bg-surface)]/80 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[var(--info)]">
+              {studiedTheorySet.size}/12
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenExamSetup}
@@ -467,6 +486,12 @@ export function DashboardView({
                           {topicWrong} câu sai
                         </span>
                       )}
+                      {studiedTheorySet.has(topic.id) && (
+                        <span className="inline-flex items-center gap-1 rounded bg-[var(--success-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--success)]">
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                          <span>Đã ôn LT</span>
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
                       {topicMastered}/{topicQuestions.length} vững ({masteryPct}%)
@@ -513,24 +538,35 @@ export function DashboardView({
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3.5">
-                  <button
-                    type="button"
-                    onClick={() => setExpandedGuideTopic(isGuideOpen ? null : topic.id)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    aria-expanded={isGuideOpen}
-                  >
-                    {isGuideOpen ? (
-                      <>
-                        <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Thu gọn trọng tâm</span>
-                      </>
-                    ) : (
-                      <>
-                        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Xem trọng tâm thi</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onOpenTheory(topic.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--info)] hover:underline"
+                    >
+                      <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Ôn lý thuyết</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setExpandedGuideTopic(isGuideOpen ? null : topic.id)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      aria-expanded={isGuideOpen}
+                    >
+                      {isGuideOpen ? (
+                        <>
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Thu gọn trọng tâm</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Trọng tâm thi</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
 
                   <button
                     type="button"

@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  BookOpen,
   BookOpenCheck,
   Check,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   Clock,
   Copy,
   Flag,
+  HelpCircle,
   LayoutGrid,
   Lightbulb,
   RotateCcw,
@@ -23,7 +25,7 @@ import { QUESTION_MAP } from '../data/questions';
 import { TOPIC_MAP } from '../data/topics';
 import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
 import { formatTimer, getDisplayedCorrectIndex } from '../lib/shuffle';
-import type { QuizSession } from '../types/quiz';
+import type { QuizSession, TopicId } from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
 import { QuestionNavigator } from './QuestionNavigator';
 import { BankBadge, SourceCitationBox } from './SourceCitationBox';
@@ -45,6 +47,7 @@ interface QuizViewProps {
   onCheckAnswer: (questionId: string) => void;
   onJump: (index: number) => void;
   onToggleFlag: (questionId: string) => void;
+  onRevealHint: (questionId: string) => void;
   onToggleBookmark: (questionId: string) => void;
   onFinishSession: () => void;
   onRestartSession: (reshuffle: boolean) => void;
@@ -52,6 +55,7 @@ interface QuizViewProps {
   onTickExamTimer: (elapsedSeconds?: number) => void;
   onOpenShortcuts: () => void;
   onFilterByKeyword: (keyword: string) => void;
+  onOpenTopicTheory: (topicId: TopicId) => void;
 }
 
 export function QuizView({
@@ -63,6 +67,7 @@ export function QuizView({
   onCheckAnswer,
   onJump,
   onToggleFlag,
+  onRevealHint,
   onToggleBookmark,
   onFinishSession,
   onRestartSession,
@@ -70,9 +75,11 @@ export function QuizView({
   onTickExamTimer,
   onOpenShortcuts,
   onFilterByKeyword,
+  onOpenTopicTheory,
 }: QuizViewProps) {
   const [showMobileNav, setShowMobileNav] = useState(false);
   const [explanationOpen, setExplanationOpen] = useState(autoShowExplanation);
+  const [hintOpen, setHintOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<'submit' | 'restart' | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -89,10 +96,23 @@ export function QuizView({
   const question = currentItem ? QUESTION_MAP[currentItem.questionId] : undefined;
   const attempt = currentItem ? session.attempts[currentItem.questionId] : undefined;
 
-  // Reset explanation open state when navigating to a new question
+  // Reset explanation and hint open state when navigating to a new question
   useEffect(() => {
     setExplanationOpen(autoShowExplanation);
-  }, [session.currentIndex, autoShowExplanation]);
+    setHintOpen(Boolean(attempt?.hintUsed && !attempt?.checked));
+  }, [session.currentIndex, autoShowExplanation, currentItem?.questionId]);
+
+  const canUseHint = session.mode !== 'exam' && Boolean(question?.hint);
+
+  const handleToggleHint = useCallback(() => {
+    if (!question || session.mode === 'exam' || !question.hint) return;
+    if (!hintOpen) {
+      onRevealHint(question.id);
+      setHintOpen(true);
+    } else {
+      setHintOpen(false);
+    }
+  }, [question, session.mode, hintOpen, onRevealHint]);
 
   // Wall-clock delta countdown timer for exam mode (immune to background tab throttling)
   useEffect(() => {
@@ -191,6 +211,7 @@ export function QuizView({
       onToggleBookmark: () => {
         if (question) onToggleBookmark(question.id);
       },
+      onToggleHint: handleToggleHint,
       onToggleExplanation: () => {
         if (attempt?.checked) {
           setExplanationOpen((prev) => !prev);
@@ -213,6 +234,7 @@ export function QuizView({
       onJump,
       onToggleFlag,
       onToggleBookmark,
+      handleToggleHint,
       onOpenShortcuts,
     ]
   );
@@ -566,6 +588,30 @@ export function QuizView({
               })}
             </div>
 
+            {/* Hint Reveal Box (Practice / Review modes only) */}
+            {canUseHint && hintOpen && question.hint && (
+              <div
+                role="region"
+                aria-label="Gợi ý làm bài"
+                className="animate-panel-reveal mt-5 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-soft)] p-4"
+              >
+                <div className="flex items-start gap-2.5">
+                  <Lightbulb
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--warning)]">
+                      Gợi ý định hướng tư duy
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">
+                      {question.hint}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Action Bar */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-default)] pt-5">
               <div className="flex items-center gap-2">
@@ -590,6 +636,25 @@ export function QuizView({
                   <span>Câu sau</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+
+                {canUseHint && (
+                  <button
+                    type="button"
+                    data-kb-ignore-enter="true"
+                    aria-expanded={hintOpen}
+                    onClick={handleToggleHint}
+                    title="Xem gợi ý định hướng tư duy (phím H)"
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                      hintOpen
+                        ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]'
+                        : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--warning-border)] hover:bg-[var(--warning-soft)] hover:text-[var(--warning)]'
+                    }`}
+                  >
+                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>{hintOpen ? 'Ẩn gợi ý' : 'Gợi ý'}</span>
+                    <kbd className="kbd-cap hidden sm:inline-flex">H</kbd>
+                  </button>
+                )}
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -724,19 +789,31 @@ export function QuizView({
 
                     {question.source && <SourceCitationBox source={question.source} />}
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-xs font-medium text-[var(--text-muted)]">Từ khóa:</span>
-                      {question.keywords.map((kw) => (
-                        <button
-                          key={kw}
-                          type="button"
-                          data-kb-ignore-enter="true"
-                          onClick={() => onFilterByKeyword(kw)}
-                          className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                        >
-                          {kw}
-                        </button>
-                      ))}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-medium text-[var(--text-muted)]">Từ khóa:</span>
+                        {question.keywords.map((kw) => (
+                          <button
+                            key={kw}
+                            type="button"
+                            data-kb-ignore-enter="true"
+                            onClick={() => onFilterByKeyword(kw)}
+                            className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                          >
+                            {kw}
+                          </button>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        data-kb-ignore-enter="true"
+                        onClick={() => onOpenTopicTheory(question.topicId)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--info)] hover:underline"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Ôn trọn bộ lý thuyết {question.topicId}</span>
+                      </button>
                     </div>
                   </div>
                 )}
@@ -749,6 +826,11 @@ export function QuizView({
                 Phím tắt: <kbd className="kbd-cap mx-0.5">1</kbd>–<kbd className="kbd-cap mx-0.5">4</kbd> chọn ·{' '}
                 <kbd className="kbd-cap mx-0.5">Enter</kbd>{' '}
                 {session.mode === 'exam' ? 'câu tiếp' : 'kiểm tra / tiếp'} ·{' '}
+                {session.mode !== 'exam' && (
+                  <>
+                    <kbd className="kbd-cap mx-0.5">H</kbd> gợi ý ·{' '}
+                  </>
+                )}
                 <kbd className="kbd-cap mx-0.5">←</kbd><kbd className="kbd-cap mx-0.5">→</kbd> chuyển câu ·{' '}
                 <kbd className="kbd-cap mx-0.5">F</kbd> gắn cờ
               </span>

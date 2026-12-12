@@ -9,6 +9,7 @@ export interface QuizKeyboardHandlers {
   onNext: () => void;
   onToggleFlag: () => void;
   onToggleBookmark: () => void;
+  onToggleHint?: () => void;
   onToggleExplanation: () => void;
   onToggleNavigator: () => void;
   onToggleShortcuts: () => void;
@@ -118,6 +119,12 @@ export function useQuizKeyboard(handlers: QuizKeyboardHandlers) {
         if (event.repeat) return;
         event.preventDefault();
         current.onToggleBookmark();
+        return;
+      }
+      if (key === 'h' || key === 'H') {
+        if (event.repeat) return;
+        event.preventDefault();
+        current.onToggleHint?.();
         return;
       }
       if (key === 'e' || key === 'E') {

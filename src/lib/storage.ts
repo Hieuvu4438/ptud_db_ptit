@@ -48,6 +48,7 @@ export function createEmptyStore(): UserProgressStore {
     bookmarks: [],
     history: [],
     studyDays: [],
+    studiedTheoryTopics: [],
     preferences: createDefaultPreferences(),
   };
 }
@@ -148,6 +149,7 @@ function sanitizeSession(
         checked,
         isCorrect,
         flagged: Boolean(a.flagged),
+        hintUsed: Boolean(a.hintUsed),
         checkedAt:
           checked && typeof a.checkedAt === 'number' && Number.isFinite(a.checkedAt) && a.checkedAt > 0
             ? a.checkedAt
@@ -159,6 +161,7 @@ function sanitizeSession(
         checked: false,
         isCorrect: null,
         flagged: false,
+        hintUsed: false,
       };
     }
   }
@@ -326,6 +329,10 @@ export function sanitizeStore(
       ).sort()
     : [];
 
+  const studiedTheoryTopics = Array.isArray(raw.studiedTheoryTopics)
+    ? Array.from(new Set(raw.studiedTheoryTopics.filter(isValidTopicId)))
+    : [];
+
   const defaultPrefs = createDefaultPreferences();
   const rawPrefs = isObject(raw.preferences) ? raw.preferences : {};
   const preferences: UserPreferences = {
@@ -361,6 +368,7 @@ export function sanitizeStore(
     bookmarks,
     history,
     studyDays,
+    studiedTheoryTopics,
     preferences,
   };
 }

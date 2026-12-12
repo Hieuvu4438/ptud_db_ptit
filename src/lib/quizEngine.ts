@@ -146,6 +146,7 @@ export function createQuizSession(params: CreateSessionParams): QuizSession {
       checked: false,
       isCorrect: null,
       flagged: false,
+      hintUsed: false,
     };
   }
 
@@ -245,6 +246,27 @@ export function toggleFlagInSession(
       [questionId]: {
         ...attempt,
         flagged: !attempt.flagged,
+      },
+    },
+  };
+}
+
+export function revealHintInSession(
+  session: QuizSession,
+  questionId: string,
+  now: number = Date.now()
+): QuizSession {
+  if (session.mode === 'exam' || session.completed) return session;
+  const attempt = session.attempts[questionId];
+  if (!attempt || attempt.hintUsed) return session;
+  return {
+    ...session,
+    updatedAt: now,
+    attempts: {
+      ...session.attempts,
+      [questionId]: {
+        ...attempt,
+        hintUsed: true,
       },
     },
   };

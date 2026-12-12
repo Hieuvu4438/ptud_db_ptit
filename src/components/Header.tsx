@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ClipboardCheck,
+  GraduationCap,
   History,
   Keyboard,
   LayoutGrid,
@@ -10,7 +11,14 @@ import {
 } from 'lucide-react';
 import type { QuizSession } from '../types/quiz';
 
-export type AppView = 'dashboard' | 'quiz' | 'summary' | 'exam-setup' | 'study-hub' | 'progress';
+export type AppView =
+  | 'dashboard'
+  | 'theory'
+  | 'quiz'
+  | 'summary'
+  | 'exam-setup'
+  | 'study-hub'
+  | 'progress';
 
 interface HeaderProps {
   currentView: AppView;
@@ -28,6 +36,7 @@ const NAV_ITEMS: Array<{
   icon: typeof LayoutGrid;
 }> = [
   { id: 'dashboard', label: 'Lộ trình 12 chủ đề', shortLabel: 'Chủ đề', icon: LayoutGrid },
+  { id: 'theory', label: 'Ôn lý thuyết', shortLabel: 'Lý thuyết', icon: GraduationCap },
   { id: 'exam-setup', label: 'Thi thử', shortLabel: 'Thi thử', icon: ClipboardCheck },
   { id: 'study-hub', label: 'Từ khóa & Tra cứu', shortLabel: 'Tra cứu', icon: BookOpen },
   { id: 'progress', label: 'Tiến độ', shortLabel: 'Tiến độ', icon: History },

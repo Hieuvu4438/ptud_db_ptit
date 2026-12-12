@@ -4,6 +4,8 @@ import { ConfirmDialog } from './components/ConfirmDialog';
 import { DashboardView } from './components/DashboardView';
 import { Header, type AppView } from './components/Header';
 import { QuizView } from './components/QuizView';
+import type { PendingTopicQuizContext } from './components/TheoryStudyView';
+import { TopicPrepModal } from './components/TopicPrepModal';
 import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
 import { TOPIC_MAP } from './data/topics';
 import { useProgressStore, type StartSessionInput } from './hooks/useProgressStore';
@@ -34,6 +36,9 @@ const SummaryView = lazy(() =>
 const ShortcutsModal = lazy(() =>
   import('./components/ShortcutsModal').then((m) => ({ default: m.ShortcutsModal }))
 );
+const TheoryStudyView = lazy(() =>
+  import('./components/TheoryStudyView').then((m) => ({ default: m.TheoryStudyView }))
+);
 
 function ViewLoadingFallback() {
   return (
@@ -61,6 +66,8 @@ export default function App() {
     checkAnswer,
     setCurrentIndex,
     toggleFlag,
+    revealHint,
+    markTheoryStudied,
     toggleBookmark,
     tickExamTimer,
     finishActiveSession,
@@ -75,10 +82,20 @@ export default function App() {
   const [view, setView] = useState<AppView>('dashboard');
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [studyHubKeyword, setStudyHubKeyword] = useState('');
+  const [theoryTopicId, setTheoryTopicId] = useState<TopicId>('MAD-MVP');
+  const [prepTopicInput, setPrepTopicInput] = useState<{
+    sessionInput: StartSessionInput;
+    context: PendingTopicQuizContext;
+  } | null>(null);
+  const [guidedTheoryQuiz, setGuidedTheoryQuiz] = useState<{
+    sessionInput: StartSessionInput;
+    context: PendingTopicQuizContext;
+  } | null>(null);
   const [pendingSession, setPendingSession] = useState<StartSessionInput | null>(null);
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
 
-  const hasConfirmOpen = pendingSession !== null || showDiscardConfirm;
+  const hasConfirmOpen =
+    pendingSession !== null || showDiscardConfirm || prepTopicInput !== null;
 
   // Auto-transition to summary view when an active exam completes (e.g., timer hits 00:00)
   useEffect(() => {
@@ -141,7 +158,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pendingSession, startSession]);
 
-  const handleStartTopicPractice = useCallback(
+  const buildTopicPracticePayload = useCallback(
     (
       topicId: TopicId,
       difficultyFilter: DifficultyFilter = 'all',
@@ -157,25 +174,78 @@ export default function App() {
         questionStats: store.questionStats,
         bookmarks: store.bookmarks,
       });
-      if (questions.length === 0) return;
-      const bankNote =
+      if (questions.length === 0) return null;
+      const bankLabel =
         bankFilter === 'ptit-curated'
           ? 'Bộ 1 PTIT'
           : bankFilter === 'official-sources'
             ? 'Bộ 2 Nguồn chính thống'
             : 'Tất cả 2 bộ';
-      launchOrConfirmSession({
-        mode: 'practice',
-        title: `${topic.id}: ${topic.title}`,
-        subtitle: `${questions.length} câu · ${bankNote}`,
-        questions,
-        bankFilter,
+      return {
+        sessionInput: {
+          mode: 'practice' as const,
+          title: `${topic.id}: ${topic.title}`,
+          subtitle: `${questions.length} câu · ${bankLabel}`,
+          questions,
+          bankFilter,
+          topicId,
+          difficultyFilter,
+        },
+        context: {
+          topicId,
+          questionCount: questions.length,
+          bankLabel,
+        },
+      };
+    },
+    [store.questionStats, store.bookmarks, store.preferences.selectedBank]
+  );
+
+  const handleRequestTopicPractice = useCallback(
+    (
+      topicId: TopicId,
+      difficultyFilter: DifficultyFilter = 'all',
+      statusFilter: QuestionStatusFilter = 'all',
+      bankFilter: QuestionBankFilter = store.preferences.selectedBank
+    ) => {
+      const payload = buildTopicPracticePayload(
         topicId,
         difficultyFilter,
-      });
+        statusFilter,
+        bankFilter
+      );
+      if (!payload) return;
+      setPrepTopicInput(payload);
     },
-    [store.questionStats, store.bookmarks, store.preferences.selectedBank, launchOrConfirmSession]
+    [buildTopicPracticePayload, store.preferences.selectedBank]
   );
+
+  const handleStartTopicPracticeDirect = useCallback(
+    (
+      topicId: TopicId,
+      difficultyFilter: DifficultyFilter = 'all',
+      statusFilter: QuestionStatusFilter = 'all',
+      bankFilter: QuestionBankFilter = store.preferences.selectedBank
+    ) => {
+      const payload = buildTopicPracticePayload(
+        topicId,
+        difficultyFilter,
+        statusFilter,
+        bankFilter
+      );
+      if (!payload) return;
+      setGuidedTheoryQuiz(null);
+      launchOrConfirmSession(payload.sessionInput);
+    },
+    [buildTopicPracticePayload, store.preferences.selectedBank, launchOrConfirmSession]
+  );
+
+  const handleOpenTheory = useCallback((topicId?: TopicId) => {
+    if (topicId) setTheoryTopicId(topicId);
+    setGuidedTheoryQuiz(null);
+    setView('theory');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleStartKeywordPractice = useCallback(
     (
@@ -323,6 +393,9 @@ export default function App() {
       if (next === 'study-hub') {
         setStudyHubKeyword('');
       }
+      if (next !== 'theory') {
+        setGuidedTheoryQuiz(null);
+      }
       setView(next);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -371,13 +444,14 @@ export default function App() {
           <DashboardView
             store={store}
             onSelectBank={(selectedBank) => updatePreferences({ selectedBank })}
-            onStartTopicPractice={handleStartTopicPractice}
+            onStartTopicPractice={handleRequestTopicPractice}
             onStartKeywordPractice={handleStartKeywordPractice}
             onStartWrongReview={handleStartWrongReview}
             onStartBookmarkReview={handleStartBookmarkReview}
             onResumeSession={() => setView('quiz')}
             onDiscardSession={() => setShowDiscardConfirm(true)}
             onOpenExamSetup={() => setView('exam-setup')}
+            onOpenTheory={handleOpenTheory}
             onTogglePreference={(key) =>
               updatePreferences({ [key]: !store.preferences[key] })
             }
@@ -394,6 +468,7 @@ export default function App() {
             onCheckAnswer={checkAnswer}
             onJump={setCurrentIndex}
             onToggleFlag={toggleFlag}
+            onRevealHint={revealHint}
             onToggleBookmark={toggleBookmark}
             onFinishSession={() => {
               finishActiveSession();
@@ -408,10 +483,35 @@ export default function App() {
               setStudyHubKeyword(kw);
               setView('study-hub');
             }}
+            onOpenTopicTheory={handleOpenTheory}
           />
         )}
 
         <Suspense fallback={<ViewLoadingFallback />}>
+          {resolvedView === 'theory' && (
+            <TheoryStudyView
+              key={guidedTheoryQuiz ? `guided-${guidedTheoryQuiz.context.topicId}` : theoryTopicId}
+              initialTopicId={theoryTopicId}
+              studiedTopics={store.studiedTheoryTopics ?? []}
+              pendingQuiz={guidedTheoryQuiz?.context ?? null}
+              onMarkStudied={markTheoryStudied}
+              onStartTopicQuiz={(topicId) => handleStartTopicPracticeDirect(topicId, 'all', 'all')}
+              onProceedPendingQuiz={() => {
+                if (!guidedTheoryQuiz) return;
+                const nextInput = guidedTheoryQuiz.sessionInput;
+                setGuidedTheoryQuiz(null);
+                launchOrConfirmSession(nextInput);
+              }}
+              onStartKeywordPractice={(kw, topicId) =>
+                handleStartKeywordPractice(kw, topicId, store.preferences.selectedBank)
+              }
+              onBack={() => {
+                setGuidedTheoryQuiz(null);
+                setView('dashboard');
+              }}
+            />
+          )}
+
           {resolvedView === 'summary' && store.activeSession && (
             <SummaryView
               key={store.activeSession.id}
@@ -422,7 +522,7 @@ export default function App() {
                 setView('quiz');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+              onPracticeTopic={(topicId) => handleRequestTopicPractice(topicId, 'all', 'all')}
               onBackToDashboard={() => setView('dashboard')}
             />
           )}
@@ -448,7 +548,7 @@ export default function App() {
           {resolvedView === 'progress' && (
             <ProgressView
               store={store}
-              onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+              onPracticeTopic={(topicId) => handleRequestTopicPractice(topicId, 'all', 'all')}
               onUpdatePreferences={updatePreferences}
               onExportBackup={exportBackup}
               onImportBackup={importBackup}
@@ -474,6 +574,33 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      <TopicPrepModal
+        open={prepTopicInput !== null}
+        topicId={prepTopicInput?.context.topicId ?? null}
+        questionCount={prepTopicInput?.context.questionCount ?? 0}
+        bankLabel={prepTopicInput?.context.bankLabel ?? ''}
+        alreadyStudied={Boolean(
+          prepTopicInput &&
+            (store.studiedTheoryTopics ?? []).includes(prepTopicInput.context.topicId)
+        )}
+        onReviewTheoryFirst={() => {
+          if (!prepTopicInput) return;
+          setTheoryTopicId(prepTopicInput.context.topicId);
+          setGuidedTheoryQuiz(prepTopicInput);
+          setPrepTopicInput(null);
+          setView('theory');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onStartQuizNow={() => {
+          if (!prepTopicInput) return;
+          const nextInput = prepTopicInput.sessionInput;
+          setPrepTopicInput(null);
+          setGuidedTheoryQuiz(null);
+          launchOrConfirmSession(nextInput);
+        }}
+        onClose={() => setPrepTopicInput(null)}
+      />
 
       <ConfirmDialog
         open={pendingSession !== null}
