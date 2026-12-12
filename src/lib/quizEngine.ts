@@ -13,6 +13,14 @@ import type {
 } from '../types/quiz';
 import { buildOptionOrder, getDisplayedCorrectIndex, shuffleArray } from './shuffle';
 
+export const STUDY_MODE_LABELS: Record<StudyMode, string> = {
+  practice: 'Luyện tập',
+  exam: 'Thi thử Tổng hợp',
+  'wrong-review': 'Ôn câu sai',
+  bookmarked: 'Câu đã đánh dấu',
+  keyword: 'Theo từ khóa',
+};
+
 export interface PracticeSelectionOptions {
   topicId?: TopicId;
   difficultyFilter: DifficultyFilter;

@@ -1,11 +1,25 @@
+import { TOPIC_MAP } from '../data/topics';
 import type {
   QuizSession,
   SessionHistoryEntry,
+  StudyMode,
+  TopicId,
   UserPreferences,
   UserProgressStore,
 } from '../types/quiz';
 
 export const STORAGE_KEY = 'ptit-mad-prep-store-v1';
+
+const VALID_STUDY_MODES = new Set<StudyMode>([
+  'practice',
+  'exam',
+  'wrong-review',
+  'bookmarked',
+  'keyword',
+]);
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const MAX_STRING_LEN = 200;
 
 export function detectInitialTheme(): 'light' | 'dark' {
   if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -40,40 +54,98 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function clampString(value: unknown, fallback: string, maxLen: number = MAX_STRING_LEN): string {
+  if (typeof value !== 'string') return fallback;
+  return value.trim().slice(0, maxLen);
+}
+
+function toFiniteNonNegInt(value: unknown, fallback: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.max(0, Math.floor(value));
+}
+
+function toFiniteClamped(value: unknown, min: number, max: number, fallback: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, value));
+}
+
+function isValidOptionOrder(raw: unknown): raw is readonly [number, number, number, number] {
+  if (!Array.isArray(raw) || raw.length !== 4) return false;
+  const seen = new Set<number>();
+  for (const n of raw) {
+    if (typeof n !== 'number' || !Number.isInteger(n) || n < 0 || n > 3) return false;
+    seen.add(n);
+  }
+  return seen.size === 4;
+}
+
+function isValidTopicId(value: unknown): value is TopicId {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(TOPIC_MAP, value);
+}
+
+function isValidStudyMode(value: unknown): value is StudyMode {
+  return typeof value === 'string' && VALID_STUDY_MODES.has(value as StudyMode);
+}
+
 function sanitizeSession(
   raw: unknown,
   validQuestionIds?: Set<string>
 ): QuizSession | null {
   if (!isObject(raw)) return null;
-  if (typeof raw.id !== 'string' || typeof raw.mode !== 'string' || !Array.isArray(raw.items)) {
+  if (typeof raw.id !== 'string' || !isValidStudyMode(raw.mode) || !Array.isArray(raw.items)) {
     return null;
   }
 
-  const items = raw.items.filter((item): item is QuizSession['items'][number] => {
-    if (!isObject(item) || typeof item.questionId !== 'string') return false;
-    if (validQuestionIds && !validQuestionIds.has(item.questionId)) return false;
-    if (!Array.isArray(item.optionOrder) || item.optionOrder.length !== 4) return false;
-    return item.optionOrder.every((n) => typeof n === 'number' && n >= 0 && n <= 3);
-  });
+  const seenQuestionIds = new Set<string>();
+  const items: QuizSession['items'] = [];
+  for (const item of raw.items) {
+    if (!isObject(item) || typeof item.questionId !== 'string') continue;
+    if (FORBIDDEN_KEYS.has(item.questionId)) continue;
+    if (validQuestionIds && !validQuestionIds.has(item.questionId)) continue;
+    if (seenQuestionIds.has(item.questionId)) continue;
+    if (!isValidOptionOrder(item.optionOrder)) continue;
+    seenQuestionIds.add(item.questionId);
+    items.push({
+      questionId: item.questionId,
+      optionOrder: [
+        item.optionOrder[0],
+        item.optionOrder[1],
+        item.optionOrder[2],
+        item.optionOrder[3],
+      ],
+    });
+  }
 
   if (items.length === 0) return null;
 
   const rawAttempts = isObject(raw.attempts) ? raw.attempts : {};
   const attempts: QuizSession['attempts'] = {};
   for (const item of items) {
-    const a = rawAttempts[item.questionId];
+    const a = Object.prototype.hasOwnProperty.call(rawAttempts, item.questionId)
+      ? rawAttempts[item.questionId]
+      : undefined;
     if (isObject(a)) {
+      const selectedDisplayIndex =
+        typeof a.selectedDisplayIndex === 'number' &&
+        Number.isInteger(a.selectedDisplayIndex) &&
+        a.selectedDisplayIndex >= 0 &&
+        a.selectedDisplayIndex <= 3
+          ? a.selectedDisplayIndex
+          : null;
+      const rawChecked = Boolean(a.checked);
+      const rawIsCorrect = typeof a.isCorrect === 'boolean' ? a.isCorrect : null;
+      const checked = rawChecked && rawIsCorrect !== null;
+      const isCorrect = checked ? rawIsCorrect : null;
+
       attempts[item.questionId] = {
-        selectedDisplayIndex:
-          typeof a.selectedDisplayIndex === 'number' &&
-          a.selectedDisplayIndex >= 0 &&
-          a.selectedDisplayIndex <= 3
-            ? a.selectedDisplayIndex
-            : null,
-        checked: Boolean(a.checked),
-        isCorrect: typeof a.isCorrect === 'boolean' ? a.isCorrect : null,
+        selectedDisplayIndex,
+        checked,
+        isCorrect,
         flagged: Boolean(a.flagged),
-        checkedAt: typeof a.checkedAt === 'number' ? a.checkedAt : undefined,
+        checkedAt:
+          checked && typeof a.checkedAt === 'number' && Number.isFinite(a.checkedAt) && a.checkedAt > 0
+            ? a.checkedAt
+            : undefined,
       };
     } else {
       attempts[item.questionId] = {
@@ -85,16 +157,52 @@ function sanitizeSession(
     }
   }
 
-  const rawIndex = typeof raw.currentIndex === 'number' ? raw.currentIndex : 0;
+  const rawIndex =
+    typeof raw.currentIndex === 'number' && Number.isFinite(raw.currentIndex) ? raw.currentIndex : 0;
   const currentIndex = Math.min(Math.max(0, Math.floor(rawIndex)), items.length - 1);
 
+  const now = Date.now();
+  const startedAt =
+    typeof raw.startedAt === 'number' && Number.isFinite(raw.startedAt) && raw.startedAt > 0
+      ? raw.startedAt
+      : now;
+  const updatedAt =
+    typeof raw.updatedAt === 'number' && Number.isFinite(raw.updatedAt) && raw.updatedAt >= startedAt
+      ? raw.updatedAt
+      : startedAt;
+
+  const timeLimitSeconds =
+    typeof raw.timeLimitSeconds === 'number' &&
+    Number.isFinite(raw.timeLimitSeconds) &&
+    raw.timeLimitSeconds > 0
+      ? Math.floor(raw.timeLimitSeconds)
+      : undefined;
+
+  const remainingSeconds =
+    timeLimitSeconds !== undefined &&
+    typeof raw.remainingSeconds === 'number' &&
+    Number.isFinite(raw.remainingSeconds)
+      ? Math.min(timeLimitSeconds, Math.max(0, Math.floor(raw.remainingSeconds)))
+      : timeLimitSeconds;
+
+  const completed = Boolean(raw.completed);
+  const completedAt =
+    completed &&
+    typeof raw.completedAt === 'number' &&
+    Number.isFinite(raw.completedAt) &&
+    raw.completedAt > 0
+      ? raw.completedAt
+      : completed
+        ? updatedAt
+        : undefined;
+
   return {
-    id: raw.id,
-    mode: raw.mode as QuizSession['mode'],
-    title: typeof raw.title === 'string' ? raw.title : 'Phiên ôn tập',
-    subtitle: typeof raw.subtitle === 'string' ? raw.subtitle : '',
-    topicId: typeof raw.topicId === 'string' ? (raw.topicId as QuizSession['topicId']) : undefined,
-    keyword: typeof raw.keyword === 'string' ? raw.keyword : undefined,
+    id: clampString(raw.id, `sess_${now}`, 80),
+    mode: raw.mode,
+    title: clampString(raw.title, 'Phiên ôn tập'),
+    subtitle: clampString(raw.subtitle, ''),
+    topicId: isValidTopicId(raw.topicId) ? raw.topicId : undefined,
+    keyword: typeof raw.keyword === 'string' ? clampString(raw.keyword, '', 80) || undefined : undefined,
     difficultyFilter:
       raw.difficultyFilter === 'easy' ||
       raw.difficultyFilter === 'medium' ||
@@ -104,14 +212,46 @@ function sanitizeSession(
     items,
     attempts,
     currentIndex,
-    startedAt: typeof raw.startedAt === 'number' ? raw.startedAt : Date.now(),
-    updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
-    timeLimitSeconds: typeof raw.timeLimitSeconds === 'number' ? raw.timeLimitSeconds : undefined,
-    remainingSeconds: typeof raw.remainingSeconds === 'number' ? raw.remainingSeconds : undefined,
-    completed: Boolean(raw.completed),
-    completedAt: typeof raw.completedAt === 'number' ? raw.completedAt : undefined,
+    startedAt,
+    updatedAt,
+    timeLimitSeconds,
+    remainingSeconds,
+    completed,
+    completedAt,
     shuffleQuestions: Boolean(raw.shuffleQuestions),
     shuffleOptions: typeof raw.shuffleOptions === 'boolean' ? raw.shuffleOptions : true,
+  };
+}
+
+function sanitizeHistoryEntry(raw: unknown): SessionHistoryEntry | null {
+  if (!isObject(raw)) return null;
+  if (typeof raw.id !== 'string' || !raw.id.trim()) return null;
+  if (typeof raw.title !== 'string' || !raw.title.trim()) return null;
+  if (typeof raw.completedAt !== 'number' || !Number.isFinite(raw.completedAt) || raw.completedAt <= 0) {
+    return null;
+  }
+
+  const totalQuestions = toFiniteNonNegInt(raw.totalQuestions, 0);
+  if (totalQuestions <= 0) return null;
+
+  const answeredCount = Math.min(totalQuestions, toFiniteNonNegInt(raw.answeredCount, 0));
+  const correctCount = Math.min(totalQuestions, toFiniteNonNegInt(raw.correctCount, 0));
+  const computedAccuracy = Math.round((correctCount / totalQuestions) * 100);
+  const computedScore = Math.round((correctCount / totalQuestions) * 100) / 10;
+
+  return {
+    id: clampString(raw.id, `hist_${raw.completedAt}`, 80),
+    mode: isValidStudyMode(raw.mode) ? raw.mode : 'practice',
+    title: clampString(raw.title, 'Phiên ôn tập'),
+    topicId: isValidTopicId(raw.topicId) ? raw.topicId : undefined,
+    totalQuestions,
+    answeredCount,
+    correctCount,
+    accuracyPercent: Math.round(toFiniteClamped(raw.accuracyPercent, 0, 100, computedAccuracy)),
+    scoreOutOf10:
+      Math.round(toFiniteClamped(raw.scoreOutOf10, 0, 10, computedScore) * 10) / 10,
+    durationSeconds: toFiniteNonNegInt(raw.durationSeconds, 0),
+    completedAt: raw.completedAt,
   };
 }
 
@@ -125,13 +265,20 @@ export function sanitizeStore(
   const questionStats: UserProgressStore['questionStats'] = {};
   if (isObject(raw.questionStats)) {
     for (const [qId, stat] of Object.entries(raw.questionStats)) {
+      if (FORBIDDEN_KEYS.has(qId)) continue;
       if (validQuestionIds && !validQuestionIds.has(qId)) continue;
       if (!isObject(stat)) continue;
+      const attempts = toFiniteNonNegInt(stat.attempts, 0);
+      const correct = Math.min(attempts, toFiniteNonNegInt(stat.correct, 0));
+      const lastSeenAt =
+        typeof stat.lastSeenAt === 'number' && Number.isFinite(stat.lastSeenAt) && stat.lastSeenAt > 0
+          ? stat.lastSeenAt
+          : Date.now();
       questionStats[qId] = {
-        attempts: typeof stat.attempts === 'number' && stat.attempts >= 0 ? stat.attempts : 0,
-        correct: typeof stat.correct === 'number' && stat.correct >= 0 ? stat.correct : 0,
+        attempts,
+        correct,
         lastCorrect: Boolean(stat.lastCorrect),
-        lastSeenAt: typeof stat.lastSeenAt === 'number' ? stat.lastSeenAt : Date.now(),
+        lastSeenAt,
         inWrongBank: Boolean(stat.inWrongBank),
       };
     }
@@ -142,25 +289,25 @@ export function sanitizeStore(
         new Set(
           raw.bookmarks.filter(
             (id): id is string =>
-              typeof id === 'string' && (!validQuestionIds || validQuestionIds.has(id))
+              typeof id === 'string' &&
+              !FORBIDDEN_KEYS.has(id) &&
+              (!validQuestionIds || validQuestionIds.has(id))
           )
         )
       )
     : [];
 
-  const history: SessionHistoryEntry[] = Array.isArray(raw.history)
-    ? raw.history
-        .filter((entry): entry is SessionHistoryEntry => {
-          return (
-            isObject(entry) &&
-            typeof entry.id === 'string' &&
-            typeof entry.title === 'string' &&
-            typeof entry.totalQuestions === 'number' &&
-            typeof entry.completedAt === 'number'
-          );
-        })
-        .slice(0, 50)
-    : [];
+  const history: SessionHistoryEntry[] = [];
+  if (Array.isArray(raw.history)) {
+    const seenHistoryIds = new Set<string>();
+    for (const entry of raw.history) {
+      const sanitized = sanitizeHistoryEntry(entry);
+      if (!sanitized || seenHistoryIds.has(sanitized.id)) continue;
+      seenHistoryIds.add(sanitized.id);
+      history.push(sanitized);
+      if (history.length >= 50) break;
+    }
+  }
 
   const studyDays = Array.isArray(raw.studyDays)
     ? Array.from(
@@ -175,7 +322,10 @@ export function sanitizeStore(
   const defaultPrefs = createDefaultPreferences();
   const rawPrefs = isObject(raw.preferences) ? raw.preferences : {};
   const preferences: UserPreferences = {
-    theme: rawPrefs.theme === 'dark' || rawPrefs.theme === 'light' ? rawPrefs.theme : defaultPrefs.theme,
+    theme:
+      rawPrefs.theme === 'dark' || rawPrefs.theme === 'light'
+        ? rawPrefs.theme
+        : defaultPrefs.theme,
     shuffleQuestions:
       typeof rawPrefs.shuffleQuestions === 'boolean'
         ? rawPrefs.shuffleQuestions

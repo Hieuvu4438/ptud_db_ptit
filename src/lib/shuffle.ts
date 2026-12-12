@@ -30,14 +30,14 @@ export function getDisplayedCorrectIndex(
 }
 
 export function formatTimer(totalSeconds: number): string {
-  const safe = Math.max(0, Math.floor(totalSeconds));
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 export function formatDurationVietnamese(totalSeconds: number): string {
-  const safe = Math.max(0, Math.floor(totalSeconds));
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
   if (safe < 60) {
     return `${safe} giây`;
   }
@@ -81,4 +81,12 @@ export function computeStudyStreak(
     cursor.setDate(cursor.getDate() - 1);
   }
   return streak;
+}
+
+export function foldVietnameseAccents(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
 }

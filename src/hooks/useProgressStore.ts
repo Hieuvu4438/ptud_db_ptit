@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ALL_QUESTIONS, QUESTION_MAP } from '../data/questions';
 import {
   buildHistoryEntry,
@@ -27,6 +27,8 @@ import type {
   UserPreferences,
   UserProgressStore,
 } from '../types/quiz';
+
+const VALID_QUESTION_IDS = new Set(ALL_QUESTIONS.map((q) => q.id));
 
 export interface StartSessionInput {
   mode: StudyMode;
@@ -70,18 +72,53 @@ function appendStudyDay(studyDays: string[], now: number): string[] {
 }
 
 export function useProgressStore() {
-  const validIds = useMemo(() => new Set(ALL_QUESTIONS.map((q) => q.id)), []);
-  const [store, setStore] = useState<UserProgressStore>(() => loadProgressStore(validIds));
+  const [store, setStore] = useState<UserProgressStore>(() =>
+    loadProgressStore(VALID_QUESTION_IDS)
+  );
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const storeRef = useRef(store);
+  storeRef.current = store;
+  const lastSavedAtRef = useRef(0);
+  const isTimerOnlyUpdateRef = useRef(false);
 
+  // Persist changes immediately for user actions, throttled every 5s for pure timer ticks
   useEffect(() => {
+    const now = Date.now();
+    const timerOnly = isTimerOnlyUpdateRef.current;
+    isTimerOnlyUpdateRef.current = false;
+
+    if (timerOnly && now - lastSavedAtRef.current < 5000) {
+      return;
+    }
+
+    lastSavedAtRef.current = now;
     const saved = saveProgressStore(store);
     if (!saved) {
-      setStorageWarning('Không thể lưu checkpoint vào trình duyệt (có thể bộ nhớ localStorage bị khóa hoặc đầy).');
-    } else if (storageWarning) {
-      setStorageWarning(null);
+      setStorageWarning(
+        'Không thể lưu checkpoint vào trình duyệt (có thể bộ nhớ localStorage bị khóa hoặc đầy).'
+      );
+    } else {
+      setStorageWarning((prev) => (prev ? null : prev));
     }
-  }, [store, storageWarning]);
+  }, [store]);
+
+  // Flush latest timer state when tab hides or page unloads
+  useEffect(() => {
+    function flushSave() {
+      saveProgressStore(storeRef.current);
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === 'hidden') {
+        flushSave();
+      }
+    }
+    window.addEventListener('pagehide', flushSave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', flushSave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -92,9 +129,8 @@ export function useProgressStore() {
     }
   }, [store.preferences.theme]);
 
-  const startSession = useCallback((input: StartSessionInput): QuizSession | null => {
-    if (input.questions.length === 0) return null;
-    let created: QuizSession | null = null;
+  const startSession = useCallback((input: StartSessionInput): void => {
+    if (input.questions.length === 0) return;
     setStore((prev) => {
       const session = createQuizSession({
         mode: input.mode,
@@ -108,13 +144,11 @@ export function useProgressStore() {
         shuffleOptions: input.shuffleOptions ?? prev.preferences.shuffleOptions,
         timeLimitSeconds: input.timeLimitSeconds,
       });
-      created = session;
       return {
         ...prev,
         activeSession: session,
       };
     });
-    return created;
   }, []);
 
   const selectOption = useCallback((questionId: string, displayIndex: number) => {
@@ -191,30 +225,14 @@ export function useProgressStore() {
     });
   }, []);
 
-  const removeFromWrongBank = useCallback((questionId: string) => {
-    setStore((prev) => {
-      const existing = prev.questionStats[questionId];
-      if (!existing || !existing.inWrongBank) return prev;
-      return {
-        ...prev,
-        questionStats: {
-          ...prev.questionStats,
-          [questionId]: {
-            ...existing,
-            inWrongBank: false,
-          },
-        },
-      };
-    });
-  }, []);
-
-  const tickExamTimer = useCallback(() => {
+  const tickExamTimer = useCallback((elapsedSeconds: number = 1) => {
+    const delta = Math.max(1, Math.floor(elapsedSeconds));
     setStore((prev) => {
       const s = prev.activeSession;
       if (!s || s.completed || s.mode !== 'exam' || typeof s.remainingSeconds !== 'number') {
         return prev;
       }
-      if (s.remainingSeconds <= 1) {
+      if (s.remainingSeconds <= delta) {
         const now = Date.now();
         const zeroed: QuizSession = { ...s, remainingSeconds: 0 };
         const { session: finished, gradedIds } = submitSession(zeroed, QUESTION_MAP, now);
@@ -233,11 +251,12 @@ export function useProgressStore() {
           history: [historyEntry, ...prev.history].slice(0, 50),
         };
       }
+      isTimerOnlyUpdateRef.current = true;
       return {
         ...prev,
         activeSession: {
           ...s,
-          remainingSeconds: s.remainingSeconds - 1,
+          remainingSeconds: s.remainingSeconds - delta,
         },
       };
     });
@@ -319,16 +338,16 @@ export function useProgressStore() {
     }));
   }, []);
 
-  const exportBackup = useCallback(() => exportProgressJson(store), [store]);
+  const exportBackup = useCallback(() => exportProgressJson(storeRef.current), []);
 
   const importBackup = useCallback(
     (rawJson: string): { ok: true } | { ok: false; error: string } => {
-      const parsed = parseImportedProgressJson(rawJson, validIds);
+      const parsed = parseImportedProgressJson(rawJson, VALID_QUESTION_IDS);
       if (!parsed.ok) return parsed;
       setStore(parsed.store);
       return { ok: true };
     },
-    [validIds]
+    []
   );
 
   return {
@@ -340,7 +359,6 @@ export function useProgressStore() {
     setCurrentIndex,
     toggleFlag,
     toggleBookmark,
-    removeFromWrongBank,
     tickExamTimer,
     finishActiveSession,
     restartActiveSession,
