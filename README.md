@@ -2,14 +2,14 @@
 
 **Live Demo:** https://hieuvu4438.github.io/ptud_db_ptit/
 
-Nền tảng ôn thi trắc nghiệm chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)** với tổng cộng **600 câu hỏi** chia thành **2 bộ phân loại rõ ràng** trên 12 chủ đề chuẩn đề cương.
+Nền tảng ôn thi trắc nghiệm chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)** với tổng cộng **777 câu hỏi** chia thành **2 bộ phân loại rõ ràng** trên 12 chủ đề chuẩn đề cương.
 
-## Hai Bộ Ngân hàng Câu hỏi (600 câu · 12 chủ đề)
+## Hai Bộ Ngân hàng Câu hỏi (777 câu · 12 chủ đề)
 
 Sinh viên có thể chuyển đổi linh hoạt giữa từng bộ hoặc gộp chung cả 2 bộ khi luyện tập, tra cứu và thi thử:
 
-1. **Bộ 1 · Biên soạn Chuẩn đề cương PTIT (`360 câu` — 30 câu/chủ đề)**
-   - Phân bổ mỗi chủ đề: **10 Dễ · 13 Trung bình · 7 Khó**.
+1. **Bộ 1 · Biên soạn Chuẩn đề cương PTIT (`537 câu`)**
+   - Gồm 360 câu gốc (30 câu/chủ đề) và 177 câu biên tập từ 204 ảnh đề, có giải thích, lý thuyết và nguồn kiểm chứng.
    - Bám sát 100% từ khóa đề cương và tình huống code thực chiến Kotlin, Jetpack Compose, Retrofit/HTTP, Room/SQLite, Coroutines/WorkManager, Security, Testing & Release.
 2. **Bộ 2 · Nguồn Chính thống & Đề mẫu Quốc tế (`240 câu` — 20 câu/chủ đề)**
    - Phân bổ mỗi chủ đề: **7 Dễ · 8 Trung bình · 5 Khó**, đáp án cân bằng tuyệt đối (5A/5B/5C/5D mỗi chủ đề).
@@ -22,22 +22,23 @@ Sinh viên có thể chuyển đổi linh hoạt giữa từng bộ hoặc gộp
 
 | STT | Mã chủ đề | Nội dung chủ đề | Bộ 1 (PTIT) | Bộ 2 (Nguồn chính thống) | Tổng |
 | --- | --- | --- | ---: | ---: | ---: |
-| 01 | `MAD-MVP` | Từ Ý tưởng đến Lập kế hoạch MVP | 30 | 20 | 50 |
-| 02 | `MAD-ARCH` | Lựa chọn Nền tảng và Kiến trúc Ứng dụng | 30 | 20 | 50 |
-| 03 | `MAD-TEAM` | Quy trình Nhóm, Git Workflow và CI/CD | 30 | 20 | 50 |
-| 04 | `MAD-UXUI` | UX/UI và Thiết kế Thích ứng | 30 | 20 | 50 |
-| 05 | `MAD-FLOW` | Vòng đời ứng dụng, Quản lý Trạng thái và Điều hướng | 30 | 20 | 50 |
-| 06 | `MAD-API` | Giao tiếp Mạng, REST API và Xử lý Lỗi | 30 | 20 | 50 |
-| 07 | `MAD-DATA` | Lưu trữ Cục bộ và Chiến lược Caching | 30 | 20 | 50 |
-| 08 | `MAD-ASYNC` | Xử lý Bất đồng bộ và Tác vụ ngầm (Background Jobs) | 30 | 20 | 50 |
-| 09 | `MAD-DEVICE` | Năng lực Thiết bị, Cảm biến và Quyền | 30 | 20 | 50 |
-| 10 | `MAD-SEC` | Bảo mật Di động và Quyền riêng tư | 30 | 20 | 50 |
-| 11 | `MAD-TEST` | Kiểm thử Ứng dụng Di động | 30 | 20 | 50 |
-| 12 | `MAD-RELEASE` | Đóng gói, Giám sát lỗi và Phát hành | 30 | 20 | 50 |
+| 01 | `MAD-MVP` | Từ Ý tưởng đến Lập kế hoạch MVP | 35 | 20 | 55 |
+| 02 | `MAD-ARCH` | Lựa chọn Nền tảng và Kiến trúc Ứng dụng | 38 | 20 | 58 |
+| 03 | `MAD-TEAM` | Quy trình Nhóm, Git Workflow và CI/CD | 46 | 20 | 66 |
+| 04 | `MAD-UXUI` | UX/UI và Thiết kế Thích ứng | 61 | 20 | 81 |
+| 05 | `MAD-FLOW` | Vòng đời ứng dụng, Quản lý Trạng thái và Điều hướng | 48 | 20 | 68 |
+| 06 | `MAD-API` | Giao tiếp Mạng, REST API và Xử lý Lỗi | 43 | 20 | 63 |
+| 07 | `MAD-DATA` | Lưu trữ Cục bộ và Chiến lược Caching | 47 | 20 | 67 |
+| 08 | `MAD-ASYNC` | Xử lý Bất đồng bộ và Tác vụ ngầm (Background Jobs) | 45 | 20 | 65 |
+| 09 | `MAD-DEVICE` | Năng lực Thiết bị, Cảm biến và Quyền | 50 | 20 | 70 |
+| 10 | `MAD-SEC` | Bảo mật Di động và Quyền riêng tư | 44 | 20 | 64 |
+| 11 | `MAD-TEST` | Kiểm thử Ứng dụng Di động | 42 | 20 | 62 |
+| 12 | `MAD-RELEASE` | Đóng gói, Giám sát lỗi và Phát hành | 38 | 20 | 58 |
 
 ## Tính năng & Trải nghiệm Người dùng
 
-- **Phân loại Bộ câu hỏi xuyên suốt**: Chuyển đổi tức thì giữa *Tất cả (600)*, *Bộ 1 · Biên soạn PTIT (360)* và *Bộ 2 · Nguồn chính thống (240)* tại Trang chủ, Thi thử, Tra cứu và Bảng Tiến độ.
+- **Phân loại Bộ câu hỏi xuyên suốt**: Chuyển đổi tức thì giữa *Tất cả (777)*, *Bộ 1 · Biên soạn PTIT (537)* và *Bộ 2 · Nguồn chính thống (240)* tại Trang chủ, Thi thử, Tra cứu và Bảng Tiến độ.
+- **Câu chọn nhiều đáp án** hiển thị ô chọn độc lập và tính đúng khi chọn đủ phương án đúng, không chọn thừa.
 - **Làm bài hoàn toàn bằng bàn phím (Keyboard-first)**:
   - `1`–`4` (hoặc `A`–`D`): Chọn đáp án · `Enter`: Kiểm tra / Câu tiếp theo
   - `←` / `→` (hoặc `P` / `N`): Câu trước / Câu sau
