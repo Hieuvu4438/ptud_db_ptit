@@ -14,6 +14,7 @@ import {
 import type {
   DifficultyFilter,
   Question,
+  QuestionBankFilter,
   QuestionStatusFilter,
   TopicId,
 } from './types/quiz';
@@ -144,10 +145,12 @@ export default function App() {
     (
       topicId: TopicId,
       difficultyFilter: DifficultyFilter = 'all',
-      statusFilter: QuestionStatusFilter = 'all'
+      statusFilter: QuestionStatusFilter = 'all',
+      bankFilter: QuestionBankFilter = store.preferences.selectedBank
     ) => {
       const topic = TOPIC_MAP[topicId];
       const questions = selectQuestionsForPractice(ALL_QUESTIONS, {
+        bankFilter,
         topicId,
         difficultyFilter,
         statusFilter,
@@ -155,21 +158,33 @@ export default function App() {
         bookmarks: store.bookmarks,
       });
       if (questions.length === 0) return;
+      const bankNote =
+        bankFilter === 'ptit-curated'
+          ? 'Bộ 1 PTIT'
+          : bankFilter === 'official-sources'
+            ? 'Bộ 2 Nguồn chính thống'
+            : 'Tất cả 2 bộ';
       launchOrConfirmSession({
         mode: 'practice',
         title: `${topic.id}: ${topic.title}`,
-        subtitle: `${questions.length} câu · Chế độ kiểm tra ngay kèm lý thuyết`,
+        subtitle: `${questions.length} câu · ${bankNote}`,
         questions,
+        bankFilter,
         topicId,
         difficultyFilter,
       });
     },
-    [store.questionStats, store.bookmarks, launchOrConfirmSession]
+    [store.questionStats, store.bookmarks, store.preferences.selectedBank, launchOrConfirmSession]
   );
 
   const handleStartKeywordPractice = useCallback(
-    (keyword: string, topicId?: TopicId) => {
+    (
+      keyword: string,
+      topicId?: TopicId,
+      bankFilter: QuestionBankFilter = store.preferences.selectedBank
+    ) => {
       const questions = selectQuestionsForPractice(ALL_QUESTIONS, {
+        bankFilter,
         topicId,
         keyword,
         difficultyFilter: 'all',
@@ -183,37 +198,52 @@ export default function App() {
         title: `Từ khóa: ${keyword}`,
         subtitle: `${questions.length} câu hỏi trọng tâm${topicId ? ` · ${topicId}` : ''}`,
         questions,
+        bankFilter,
         topicId,
         keyword,
       });
     },
-    [store.questionStats, store.bookmarks, launchOrConfirmSession]
+    [store.questionStats, store.bookmarks, store.preferences.selectedBank, launchOrConfirmSession]
   );
 
-  const handleStartWrongReview = useCallback(() => {
-    const questions = ALL_QUESTIONS.filter((q) => store.questionStats[q.id]?.inWrongBank);
-    if (questions.length === 0) return;
-    launchOrConfirmSession({
-      mode: 'wrong-review',
-      title: 'Ôn tập Ngân hàng câu sai',
-      subtitle: `${questions.length} câu từng trả lời chưa đúng`,
-      questions,
-      shuffleQuestions: true,
-      shuffleOptions: true,
-    });
-  }, [store.questionStats, launchOrConfirmSession]);
+  const handleStartWrongReview = useCallback(
+    (bankFilter: QuestionBankFilter = store.preferences.selectedBank) => {
+      const questions = ALL_QUESTIONS.filter(
+        (q) =>
+          store.questionStats[q.id]?.inWrongBank &&
+          (bankFilter === 'all' || q.bankId === bankFilter)
+      );
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'wrong-review',
+        title: 'Ôn tập Ngân hàng câu sai',
+        subtitle: `${questions.length} câu từng trả lời chưa đúng`,
+        questions,
+        bankFilter,
+        shuffleQuestions: true,
+        shuffleOptions: true,
+      });
+    },
+    [store.questionStats, store.preferences.selectedBank, launchOrConfirmSession]
+  );
 
-  const handleStartBookmarkReview = useCallback(() => {
-    const bookmarkSet = new Set(store.bookmarks);
-    const questions = ALL_QUESTIONS.filter((q) => bookmarkSet.has(q.id));
-    if (questions.length === 0) return;
-    launchOrConfirmSession({
-      mode: 'bookmarked',
-      title: 'Ôn tập Câu hỏi đã đánh dấu',
-      subtitle: `${questions.length} câu bạn đã lưu để xem lại`,
-      questions,
-    });
-  }, [store.bookmarks, launchOrConfirmSession]);
+  const handleStartBookmarkReview = useCallback(
+    (bankFilter: QuestionBankFilter = store.preferences.selectedBank) => {
+      const bookmarkSet = new Set(store.bookmarks);
+      const questions = ALL_QUESTIONS.filter(
+        (q) => bookmarkSet.has(q.id) && (bankFilter === 'all' || q.bankId === bankFilter)
+      );
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode: 'bookmarked',
+        title: 'Ôn tập Câu hỏi đã đánh dấu',
+        subtitle: `${questions.length} câu bạn đã lưu để xem lại`,
+        questions,
+        bankFilter,
+      });
+    },
+    [store.bookmarks, store.preferences.selectedBank, launchOrConfirmSession]
+  );
 
   const handleStartExam = useCallback(
     (config: {
@@ -221,9 +251,14 @@ export default function App() {
       questionCount: number;
       durationMinutes: number;
       topicIds: TopicId[];
+      bankFilter: QuestionBankFilter;
     }) => {
       const topicSet = new Set(config.topicIds);
-      const pool = ALL_QUESTIONS.filter((q) => topicSet.has(q.topicId));
+      const pool = ALL_QUESTIONS.filter(
+        (q) =>
+          topicSet.has(q.topicId) &&
+          (config.bankFilter === 'all' || q.bankId === config.bankFilter)
+      );
       const picked = selectQuestionsForMockExam(pool, config.questionCount);
       if (picked.length === 0) return;
       launchOrConfirmSession({
@@ -231,6 +266,7 @@ export default function App() {
         title: config.title,
         subtitle: `${config.topicIds.length} chủ đề · ${config.durationMinutes} phút`,
         questions: picked,
+        bankFilter: config.bankFilter,
         shuffleQuestions: true,
         shuffleOptions: true,
         timeLimitSeconds: config.durationMinutes * 60,
@@ -334,6 +370,7 @@ export default function App() {
         {resolvedView === 'dashboard' && (
           <DashboardView
             store={store}
+            onSelectBank={(selectedBank) => updatePreferences({ selectedBank })}
             onStartTopicPractice={handleStartTopicPractice}
             onStartKeywordPractice={handleStartKeywordPractice}
             onStartWrongReview={handleStartWrongReview}
@@ -390,12 +427,18 @@ export default function App() {
             />
           )}
 
-          {resolvedView === 'exam-setup' && <ExamSetupView onStartExam={handleStartExam} />}
+          {resolvedView === 'exam-setup' && (
+            <ExamSetupView
+              defaultBank={store.preferences.selectedBank}
+              onStartExam={handleStartExam}
+            />
+          )}
 
           {resolvedView === 'study-hub' && (
             <StudyHubView
-              key={studyHubKeyword}
+              key={`${studyHubKeyword}-${store.preferences.selectedBank}`}
               initialKeyword={studyHubKeyword}
+              defaultBank={store.preferences.selectedBank}
               bookmarks={store.bookmarks}
               onToggleBookmark={toggleBookmark}
               onStartFilteredPractice={handleStartFilteredPractice}
@@ -423,11 +466,11 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
           <p>
             <strong className="font-semibold text-[var(--text-secondary)]">PTIT MAD Prep</strong> ·
-            Ngân hàng {ALL_QUESTIONS.length} câu hỏi ôn thi Phát triển Ứng dụng Di động (12 chủ đề)
+            {` ${ALL_QUESTIONS.length} câu hỏi (2 bộ phân loại · 12 chủ đề)`} · Nguồn mở: Google
+            Android Developers (CC BY 4.0), freeCodeCamp (BSD-3-Clause), OWASP MASVS & MDN
           </p>
           <p>
-            Mẹo nhanh: Nhấn <kbd className="kbd-cap mx-0.5">?</kbd> bất cứ lúc nào để xem phím tắt
-            làm bài không cần chuột
+            Nhấn <kbd className="kbd-cap mx-0.5">?</kbd> xem phím tắt bàn phím
           </p>
         </div>
       </footer>

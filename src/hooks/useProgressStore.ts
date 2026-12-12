@@ -20,6 +20,7 @@ import {
 import type {
   DifficultyFilter,
   Question,
+  QuestionBankFilter,
   QuestionStat,
   QuizSession,
   StudyMode,
@@ -35,6 +36,7 @@ export interface StartSessionInput {
   title: string;
   subtitle: string;
   questions: readonly Question[];
+  bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
   difficultyFilter?: DifficultyFilter;
@@ -137,6 +139,7 @@ export function useProgressStore() {
         title: input.title,
         subtitle: input.subtitle,
         questions: input.questions,
+        bankFilter: input.bankFilter,
         topicId: input.topicId,
         keyword: input.keyword,
         difficultyFilter: input.difficultyFilter,
@@ -299,6 +302,7 @@ export function useProgressStore() {
         title: s.title,
         subtitle: s.subtitle,
         questions,
+        bankFilter: s.bankFilter,
         topicId: s.topicId,
         keyword: s.keyword,
         difficultyFilter: s.difficultyFilter,

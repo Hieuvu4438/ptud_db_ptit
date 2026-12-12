@@ -11,10 +11,12 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { ALL_QUESTIONS } from '../data/questions';
+import { QUESTION_BANKS } from '../data/banks';
+import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPIC_MAP, TOPICS } from '../data/topics';
 import { foldVietnameseAccents } from '../lib/shuffle';
-import type { Question, TopicId } from '../types/quiz';
+import type { Question, QuestionBankFilter, TopicId } from '../types/quiz';
+import { BankBadge, SourceCitationBox } from './SourceCitationBox';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -27,6 +29,8 @@ const SEARCH_INDEX = ALL_QUESTIONS.map((q) => {
     q.explanation,
     q.theory,
     q.examTip,
+    q.source?.name ?? '',
+    q.source?.originalQuestion ?? '',
     ...q.keywords,
     ...q.options,
   ].join(' ');
@@ -39,6 +43,7 @@ const SEARCH_INDEX = ALL_QUESTIONS.map((q) => {
 
 interface StudyHubViewProps {
   initialKeyword?: string;
+  defaultBank?: QuestionBankFilter;
   bookmarks: readonly string[];
   onToggleBookmark: (questionId: string) => void;
   onStartFilteredPractice: (title: string, questions: Question[]) => void;
@@ -46,12 +51,14 @@ interface StudyHubViewProps {
 
 export function StudyHubView({
   initialKeyword = '',
+  defaultBank = 'all',
   bookmarks,
   onToggleBookmark,
   onStartFilteredPractice,
 }: StudyHubViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const deferredQuery = useDeferredValue(searchQuery);
+  const [selectedBank, setSelectedBank] = useState<QuestionBankFilter>(defaultBank);
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'ALL'>('ALL');
   const [selectedKeyword, setSelectedKeyword] = useState<string | null>(
     initialKeyword || null
@@ -62,13 +69,14 @@ export function StudyHubView({
   const keywordCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const q of ALL_QUESTIONS) {
+      if (selectedBank !== 'all' && q.bankId !== selectedBank) continue;
       if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) continue;
       for (const kw of q.keywords) {
         map.set(kw, (map.get(kw) ?? 0) + 1);
       }
     }
     return map;
-  }, [selectedTopic]);
+  }, [selectedBank, selectedTopic]);
 
   const availableKeywords = useMemo(() => {
     if (selectedTopic === 'ALL') {
@@ -83,6 +91,7 @@ export function StudyHubView({
     const matched: Question[] = [];
     for (const entry of SEARCH_INDEX) {
       const q = entry.question;
+      if (selectedBank !== 'all' && q.bankId !== selectedBank) continue;
       if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) continue;
       if (selectedKeyword && !q.keywords.includes(selectedKeyword)) continue;
       if (rawNeedle) {
@@ -93,7 +102,7 @@ export function StudyHubView({
       matched.push(q);
     }
     return matched;
-  }, [deferredQuery, selectedTopic, selectedKeyword]);
+  }, [deferredQuery, selectedBank, selectedTopic, selectedKeyword]);
 
   const activeTopicInfo = selectedTopic === 'ALL' ? null : TOPIC_MAP[selectedTopic];
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
@@ -149,6 +158,23 @@ export function StudyHubView({
           </div>
 
           <select
+            aria-label="Lọc theo bộ câu hỏi"
+            value={selectedBank}
+            onChange={(e) => {
+              setSelectedBank(e.target.value as QuestionBankFilter);
+              setVisibleLimit(30);
+            }}
+            className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+          >
+            <option value="all">Tất cả 2 bộ ({ALL_QUESTIONS.length} câu)</option>
+            {QUESTION_BANKS.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.shortLabel} ({QUESTIONS_BY_BANK[b.id]?.length ?? 0} câu)
+              </option>
+            ))}
+          </select>
+
+          <select
             aria-label="Lọc theo chủ đề"
             value={selectedTopic}
             onChange={(e) => {
@@ -158,7 +184,7 @@ export function StudyHubView({
             }}
             className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
           >
-            <option value="ALL">Tất cả 12 chủ đề ({ALL_QUESTIONS.length} câu)</option>
+            <option value="ALL">Tất cả 12 chủ đề</option>
             {TOPICS.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.id} — {t.title}
@@ -274,6 +300,7 @@ export function StudyHubView({
             type="button"
             onClick={() => {
               setSearchQuery('');
+              setSelectedBank('all');
               setSelectedTopic('ALL');
               setSelectedKeyword(null);
               setVisibleLimit(30);
@@ -298,6 +325,7 @@ export function StudyHubView({
                     <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]">
                       {q.id}
                     </span>
+                    <BankBadge bankId={q.bankId} />
                     {q.keywords.map((kw) => (
                       <span
                         key={kw}
@@ -408,6 +436,7 @@ export function StudyHubView({
                         {q.examTip}
                       </span>
                     </p>
+                    {q.source && <SourceCitationBox source={q.source} />}
                   </div>
                 )}
               </article>

@@ -26,6 +26,7 @@ import { formatTimer, getDisplayedCorrectIndex } from '../lib/shuffle';
 import type { QuizSession } from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
 import { QuestionNavigator } from './QuestionNavigator';
+import { BankBadge, SourceCitationBox } from './SourceCitationBox';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -391,6 +392,7 @@ export function QuizView({
                 <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
                   {question.id}
                 </span>
+                <BankBadge bankId={question.bankId} />
                 <span
                   className={`rounded border px-2 py-0.5 text-xs font-medium ${diffMeta.classes}`}
                 >
@@ -719,6 +721,8 @@ export function QuizView({
                         {question.examTip}
                       </p>
                     </div>
+
+                    {question.source && <SourceCitationBox source={question.source} />}
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       <span className="text-xs font-medium text-[var(--text-muted)]">Từ khóa:</span>

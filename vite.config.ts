@@ -15,6 +15,9 @@ export default defineConfig({
           if (id.includes('node_modules/lucide-react')) {
             return 'vendor-icons';
           }
+          if (id.includes('/src/data/sourcedQuestions/') || id.includes('\\src\\data\\sourcedQuestions\\')) {
+            return 'sourced-bank';
+          }
           if (id.includes('/src/data/questions/') || id.includes('\\src\\data\\questions\\')) {
             return 'question-bank';
           }

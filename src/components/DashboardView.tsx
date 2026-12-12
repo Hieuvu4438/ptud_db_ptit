@@ -15,11 +15,13 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
-import { ALL_QUESTIONS, QUESTIONS_BY_TOPIC } from '../data/questions';
+import { QUESTION_BANK_MAP, QUESTION_BANKS } from '../data/banks';
+import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import { computeStudyStreak, formatDurationVietnamese } from '../lib/shuffle';
 import type {
   DifficultyFilter,
+  QuestionBankFilter,
   QuestionStatusFilter,
   QuizSession,
   TopicId,
@@ -28,14 +30,16 @@ import type {
 
 interface DashboardViewProps {
   store: UserProgressStore;
+  onSelectBank: (bank: QuestionBankFilter) => void;
   onStartTopicPractice: (
     topicId: TopicId,
     difficulty: DifficultyFilter,
-    status: QuestionStatusFilter
+    status: QuestionStatusFilter,
+    bankFilter: QuestionBankFilter
   ) => void;
-  onStartKeywordPractice: (keyword: string, topicId: TopicId) => void;
-  onStartWrongReview: () => void;
-  onStartBookmarkReview: () => void;
+  onStartKeywordPractice: (keyword: string, topicId: TopicId, bankFilter: QuestionBankFilter) => void;
+  onStartWrongReview: (bankFilter: QuestionBankFilter) => void;
+  onStartBookmarkReview: (bankFilter: QuestionBankFilter) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
   onOpenExamSetup: () => void;
@@ -58,6 +62,7 @@ const STATUS_OPTIONS: Array<{ value: QuestionStatusFilter; label: string }> = [
 
 export function DashboardView({
   store,
+  onSelectBank,
   onStartTopicPractice,
   onStartKeywordPractice,
   onStartWrongReview,
@@ -71,16 +76,24 @@ export function DashboardView({
   const [statusFilter, setStatusFilter] = useState<QuestionStatusFilter>('all');
   const [expandedGuideTopic, setExpandedGuideTopic] = useState<TopicId | null>(null);
   const bookmarkSet = useMemo(() => new Set(store.bookmarks), [store.bookmarks]);
+  const selectedBank = store.preferences.selectedBank;
+
+  const scopedQuestions = useMemo(() => {
+    if (selectedBank === 'all') return ALL_QUESTIONS;
+    return QUESTIONS_BY_BANK[selectedBank] ?? [];
+  }, [selectedBank]);
 
   const overview = useMemo(() => {
-    const total = ALL_QUESTIONS.length;
+    const total = scopedQuestions.length;
     let seen = 0;
     let mastered = 0;
     let wrongCount = 0;
+    let bookmarkCount = 0;
     let totalAttempts = 0;
     let totalCorrect = 0;
 
-    for (const q of ALL_QUESTIONS) {
+    for (const q of scopedQuestions) {
+      if (bookmarkSet.has(q.id)) bookmarkCount += 1;
       const stat = store.questionStats[q.id];
       if (!stat) continue;
       seen += 1;
@@ -98,11 +111,11 @@ export function DashboardView({
       seen,
       mastered,
       wrongCount,
-      bookmarkCount: store.bookmarks.length,
+      bookmarkCount,
       accuracy,
       streak,
     };
-  }, [store.questionStats, store.bookmarks, store.studyDays]);
+  }, [scopedQuestions, store.questionStats, bookmarkSet, store.studyDays]);
 
   const activeSession = store.activeSession && !store.activeSession.completed ? store.activeSession : null;
   const activeProgress = useMemo(() => {
@@ -131,8 +144,9 @@ export function DashboardView({
             Ôn thi Phát triển Ứng dụng Di động
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {overview.total} câu hỏi trắc nghiệm bao phủ trọn vẹn 12 chủ đề chuẩn đề cương PTIT. Mỗi
-            câu kèm giải thích chi tiết, lý thuyết cốt lõi và mẹo nhận diện nhanh trong phòng thi.
+            {ALL_QUESTIONS.length} câu hỏi trắc nghiệm bao phủ trọn vẹn 12 chủ đề chuẩn đề cương PTIT,
+            phân tách rõ giữa Bộ biên soạn chuyên sâu và Bộ tham chiếu nguồn chính thống có link kiểm
+            chứng.
           </p>
         </div>
 
@@ -148,7 +162,7 @@ export function DashboardView({
 
           <button
             type="button"
-            onClick={onStartWrongReview}
+            onClick={() => onStartWrongReview(selectedBank)}
             disabled={overview.wrongCount === 0}
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--danger-border)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -161,7 +175,7 @@ export function DashboardView({
 
           <button
             type="button"
-            onClick={onStartBookmarkReview}
+            onClick={() => onStartBookmarkReview(selectedBank)}
             disabled={overview.bookmarkCount === 0}
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--warning-border)] hover:bg-[var(--warning-soft)] hover:text-[var(--warning)] disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -172,6 +186,69 @@ export function DashboardView({
             </span>
           </button>
         </div>
+      </section>
+
+      {/* Question Bank Categorization Selector */}
+      <section aria-label="Phân loại bộ câu hỏi" className="mt-5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {(
+            [
+              {
+                id: 'all' as const,
+                label: 'Tất cả 2 bộ câu hỏi',
+                count: ALL_QUESTIONS.length,
+                desc: 'Tổng hợp trọn bộ biên soạn PTIT và nguồn mở chính thống quốc tế.',
+              },
+              ...QUESTION_BANKS.map((b) => ({
+                id: b.id,
+                label: b.shortLabel,
+                count: QUESTIONS_BY_BANK[b.id]?.length ?? 0,
+                desc: b.description,
+              })),
+            ] as const
+          ).map((tab) => {
+            const active = selectedBank === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onSelectBank(tab.id)}
+                className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                  active
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-[var(--text-primary)]">{tab.label}</span>
+                  <span
+                    className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold tabular-nums ${
+                      active
+                        ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                        : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {tab.count} câu
+                  </span>
+                </div>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {tab.desc}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedBank !== 'all' && (
+          <p className="mt-2 text-xs text-[var(--text-muted)]">
+            Đang hiển thị:{' '}
+            <strong className="text-[var(--text-secondary)]">
+              {QUESTION_BANK_MAP[selectedBank].title}
+            </strong>{' '}
+            — {QUESTION_BANK_MAP[selectedBank].attribution}.
+          </p>
+        )}
       </section>
 
       {/* Active Checkpoint Resume Banner */}
@@ -345,7 +422,11 @@ export function DashboardView({
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {TOPICS.map((topic) => {
-            const topicQuestions = QUESTIONS_BY_TOPIC[topic.id] ?? [];
+            const allTopicQuestions = QUESTIONS_BY_TOPIC[topic.id] ?? [];
+            const topicQuestions =
+              selectedBank === 'all'
+                ? allTopicQuestions
+                : allTopicQuestions.filter((q) => q.bankId === selectedBank);
             const matchingCount = topicQuestions.filter((q) => {
               if (difficultyFilter !== 'all' && q.difficulty !== difficultyFilter) return false;
               if (statusFilter === 'unseen') return !store.questionStats[q.id];
@@ -413,7 +494,7 @@ export function DashboardView({
                       <button
                         key={kw}
                         type="button"
-                        onClick={() => onStartKeywordPractice(kw, topic.id)}
+                        onClick={() => onStartKeywordPractice(kw, topic.id, selectedBank)}
                         title={`Luyện các câu hỏi chứa từ khóa "${kw}"`}
                         className="rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                       >
@@ -454,7 +535,9 @@ export function DashboardView({
                   <button
                     type="button"
                     disabled={matchingCount === 0}
-                    onClick={() => onStartTopicPractice(topic.id, difficultyFilter, statusFilter)}
+                    onClick={() =>
+                      onStartTopicPractice(topic.id, difficultyFilter, statusFilter, selectedBank)
+                    }
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>

@@ -8,10 +8,11 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { ALL_QUESTIONS, QUESTIONS_BY_TOPIC } from '../data/questions';
+import { QUESTION_BANKS } from '../data/banks';
+import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import { formatDurationVietnamese } from '../lib/shuffle';
-import type { TopicId, UserPreferences, UserProgressStore } from '../types/quiz';
+import type { QuestionBankFilter, TopicId, UserPreferences, UserProgressStore } from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface ProgressViewProps {
@@ -37,6 +38,7 @@ export function ProgressView({
     message: string;
   } | null>(null);
   const [showResetDialog, setShowResetDialog] = useState(false);
+  const [matrixBank, setMatrixBank] = useState<QuestionBankFilter>('all');
 
   function handleDownloadBackup() {
     const json = onExportBackup();
@@ -93,11 +95,80 @@ export function ProgressView({
         </p>
       </div>
 
+      {/* 2-Bank Mastery Summary */}
+      <section aria-label="Tiến độ theo từng bộ câu hỏi" className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {QUESTION_BANKS.map((bank) => {
+          const qs = QUESTIONS_BY_BANK[bank.id] ?? [];
+          let mastered = 0;
+          let seen = 0;
+          let wrong = 0;
+          for (const q of qs) {
+            const st = store.questionStats[q.id];
+            if (!st) continue;
+            seen += 1;
+            if (st.lastCorrect && !st.inWrongBank) mastered += 1;
+            if (st.inWrongBank) wrong += 1;
+          }
+          const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
+          return (
+            <div
+              key={bank.id}
+              className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">{bank.shortLabel}</h2>
+                <span className="font-mono text-xs font-semibold tabular-nums text-[var(--success)]">
+                  {mastered}/{qs.length} vững ({pct}%)
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Đã tiếp cận {seen} câu · Câu sai tồn đọng: {wrong}
+              </p>
+              <div
+                role="progressbar"
+                aria-label={`Tiến độ ${bank.shortLabel}`}
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
+              >
+                <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${pct}%` }} />
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
       {/* 12-Topic Mastery Matrix */}
       <section className="mt-6 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]">
-        <h2 className="text-base font-bold text-[var(--text-primary)]">
-          Mức độ thành thạo theo 12 chủ đề
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            Mức độ thành thạo theo 12 chủ đề
+          </h2>
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Lọc bảng thành thạo theo bộ">
+            {(
+              [
+                { id: 'all' as const, label: 'Tất cả' },
+                { id: 'ptit-curated' as const, label: 'Bộ 1 · PTIT' },
+                { id: 'official-sources' as const, label: 'Bộ 2 · Nguồn chính thống' },
+              ] as const
+            ).map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                aria-pressed={matrixBank === btn.id}
+                onClick={() => setMatrixBank(btn.id)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  matrixBank === btn.id
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead>
@@ -112,7 +183,11 @@ export function ProgressView({
             </thead>
             <tbody className="divide-y divide-[var(--border-default)]">
               {TOPICS.map((topic) => {
-                const list = QUESTIONS_BY_TOPIC[topic.id] ?? [];
+                const rawList = QUESTIONS_BY_TOPIC[topic.id] ?? [];
+                const list =
+                  matrixBank === 'all'
+                    ? rawList
+                    : rawList.filter((q) => q.bankId === matrixBank);
                 let seen = 0;
                 let mastered = 0;
                 let wrong = 0;

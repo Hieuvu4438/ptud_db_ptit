@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Check, ClipboardCheck, Clock, Play, ShieldCheck } from 'lucide-react';
-import { ALL_QUESTIONS } from '../data/questions';
+import { QUESTION_BANKS } from '../data/banks';
+import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPICS } from '../data/topics';
-import type { TopicId } from '../types/quiz';
+import type { QuestionBankFilter, TopicId } from '../types/quiz';
 
 interface ExamPreset {
   id: string;
@@ -39,15 +40,18 @@ const EXAM_PRESETS: readonly ExamPreset[] = [
 ];
 
 interface ExamSetupViewProps {
+  defaultBank: QuestionBankFilter;
   onStartExam: (config: {
     title: string;
     questionCount: number;
     durationMinutes: number;
     topicIds: TopicId[];
+    bankFilter: QuestionBankFilter;
   }) => void;
 }
 
-export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
+export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) {
+  const [bankFilter, setBankFilter] = useState<QuestionBankFilter>(defaultBank);
   const [selectedPreset, setSelectedPreset] = useState<string>('standard-50');
   const [customCount, setCustomCount] = useState<number>(40);
   const [customMinutes, setCustomMinutes] = useState<number>(35);
@@ -55,8 +59,10 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
 
   const availablePoolCount = useMemo(() => {
     const topicSet = new Set(selectedTopics);
-    return ALL_QUESTIONS.filter((q) => topicSet.has(q.topicId)).length;
-  }, [selectedTopics]);
+    return ALL_QUESTIONS.filter(
+      (q) => topicSet.has(q.topicId) && (bankFilter === 'all' || q.bankId === bankFilter)
+    ).length;
+  }, [selectedTopics, bankFilter]);
 
   const activeConfig = useMemo(() => {
     const preset = EXAM_PRESETS.find((p) => p.id === selectedPreset);
@@ -92,10 +98,49 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
         </p>
       </div>
 
+      {/* Bank Scope Selector */}
+      <section className="mt-6" aria-label="Chọn bộ nguồn câu hỏi cho đề thi">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          1. Chọn bộ câu hỏi nguồn
+        </h2>
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {(
+            [
+              { id: 'all' as const, label: 'Tất cả 2 bộ câu hỏi', count: ALL_QUESTIONS.length },
+              ...QUESTION_BANKS.map((b) => ({
+                id: b.id,
+                label: b.shortLabel,
+                count: QUESTIONS_BY_BANK[b.id]?.length ?? 0,
+              })),
+            ] as const
+          ).map((item) => {
+            const active = bankFilter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBankFilter(item.id)}
+                className={`flex items-center justify-between rounded-lg border px-4 py-3 text-left text-sm font-semibold transition-all ${
+                  active
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-[var(--accent)]'
+                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span className="font-mono text-xs tabular-nums text-[var(--accent)]">
+                  {item.count} câu
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Presets */}
       <section className="mt-6" aria-label="Chọn cấu trúc đề thi">
         <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-          1. Chọn định dạng đề thi
+          2. Chọn định dạng đề thi
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {EXAM_PRESETS.map((preset) => {
@@ -210,7 +255,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
       <section className="mt-7" aria-label="Chọn phạm vi chủ đề thi thử">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-            2. Phạm vi chủ đề ({selectedTopics.length}/12 chủ đề · {availablePoolCount} câu khả dụng)
+            3. Phạm vi chủ đề ({selectedTopics.length}/12 chủ đề · {availablePoolCount} câu khả dụng)
           </h2>
           <div className="flex items-center gap-2">
             <button
@@ -298,6 +343,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
               questionCount: activeConfig.questionCount,
               durationMinutes: activeConfig.durationMinutes,
               topicIds: selectedTopics,
+              bankFilter,
             })
           }
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent-solid)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"

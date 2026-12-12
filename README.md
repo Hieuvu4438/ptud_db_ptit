@@ -2,64 +2,56 @@
 
 **Live Demo:** https://hieuvu4438.github.io/ptud_db_ptit/
 
-Nền tảng ôn thi trắc nghiệm chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)**.
+Nền tảng ôn thi trắc nghiệm chuyên sâu dành cho sinh viên PTIT môn **Phát triển Ứng dụng Di động (Mobile Application Development — MAD)** với tổng cộng **600 câu hỏi** chia thành **2 bộ phân loại rõ ràng** trên 12 chủ đề chuẩn đề cương.
 
-## Nội dung Ngân hàng Câu hỏi (360 câu hỏi · 12 chủ đề chuẩn đề cương)
+## Hai Bộ Ngân hàng Câu hỏi (600 câu · 12 chủ đề)
 
-Mỗi chủ đề gồm **30 câu hỏi** phân bổ chuẩn mực (**10 Dễ · 13 Trung bình · 7 Khó**), bao phủ **100% từ khóa đề cương** và đều đi kèm:
-- **Giải thích chi tiết**: phân tích vì sao đáp án đúng và các phương án nhiễu sai (an toàn hoàn toàn khi xáo trộn A–D).
-- **Lý thuyết cốt lõi**: tóm tắt kiến thức nền tảng giúp sinh viên hiểu bản chất sau khi làm câu hỏi.
-- **Mẹo phòng thi & bẫy thường gặp**: nhận diện nhanh các tình huống dễ ra thi.
-- **Đoạn mã minh họa thực tế** (Kotlin, Jetpack Compose, Retrofit/HTTP, SQLite/Room, Coroutines/WorkManager, Gradle, Git/CI).
+Sinh viên có thể chuyển đổi linh hoạt giữa từng bộ hoặc gộp chung cả 2 bộ khi luyện tập, tra cứu và thi thử:
 
-| STT | Mã chủ đề | Nội dung chủ đề | Số câu |
-| --- | --- | --- | --- |
-| 01 | `MAD-MVP` | Từ Ý tưởng đến Lập kế hoạch MVP | 30 |
-| 02 | `MAD-ARCH` | Lựa chọn Nền tảng và Kiến trúc Ứng dụng | 30 |
-| 03 | `MAD-TEAM` | Quy trình Nhóm, Git Workflow và CI/CD | 30 |
-| 04 | `MAD-UXUI` | UX/UI và Thiết kế Thích ứng | 30 |
-| 05 | `MAD-FLOW` | Vòng đời ứng dụng, Quản lý Trạng thái và Điều hướng | 30 |
-| 06 | `MAD-API` | Giao tiếp Mạng, REST API và Xử lý Lỗi | 30 |
-| 07 | `MAD-DATA` | Lưu trữ Cục bộ và Chiến lược Caching | 30 |
-| 08 | `MAD-ASYNC` | Xử lý Bất đồng bộ và Tác vụ ngầm (Background Jobs) | 30 |
-| 09 | `MAD-DEVICE` | Năng lực Thiết bị, Cảm biến và Quyền | 30 |
-| 10 | `MAD-SEC` | Bảo mật Di động và Quyền riêng tư | 30 |
-| 11 | `MAD-TEST` | Kiểm thử Ứng dụng Di động | 30 |
-| 12 | `MAD-RELEASE` | Đóng gói, Giám sát lỗi và Phát hành | 30 |
+1. **Bộ 1 · Biên soạn Chuẩn đề cương PTIT (`360 câu` — 30 câu/chủ đề)**
+   - Phân bổ mỗi chủ đề: **10 Dễ · 13 Trung bình · 7 Khó**.
+   - Bám sát 100% từ khóa đề cương và tình huống code thực chiến Kotlin, Jetpack Compose, Retrofit/HTTP, Room/SQLite, Coroutines/WorkManager, Security, Testing & Release.
+2. **Bộ 2 · Nguồn Chính thống & Đề mẫu Quốc tế (`240 câu` — 20 câu/chủ đề)**
+   - Phân bổ mỗi chủ đề: **7 Dễ · 8 Trung bình · 5 Khó**, đáp án cân bằng tuyệt đối (5A/5B/5C/5D mỗi chủ đề).
+   - Tuyển chọn, Việt hóa và đính kèm **câu gốc tiếng Anh + đường dẫn kiểm chứng trực tiếp** từ các nguồn mở chính thống:
+     - **Google Android Developers Quizzes & Official Guides** (CC BY 4.0)
+     - **freeCodeCamp Developer Quiz Site** (BSD-3-Clause)
+     - **OWASP MASVS & Mobile Top 10** (CC BY-SA 4.0)
+     - **MDN Web Docs HTTP** (CC BY-SA 2.5+)
+     - **The Scrum Guide** (CC BY-SA 4.0), **Pro Git**, **GitHub Docs**, **Kotlin Docs**, **Firebase Crashlytics & Apple Developer Docs**.
+
+| STT | Mã chủ đề | Nội dung chủ đề | Bộ 1 (PTIT) | Bộ 2 (Nguồn chính thống) | Tổng |
+| --- | --- | --- | ---: | ---: | ---: |
+| 01 | `MAD-MVP` | Từ Ý tưởng đến Lập kế hoạch MVP | 30 | 20 | 50 |
+| 02 | `MAD-ARCH` | Lựa chọn Nền tảng và Kiến trúc Ứng dụng | 30 | 20 | 50 |
+| 03 | `MAD-TEAM` | Quy trình Nhóm, Git Workflow và CI/CD | 30 | 20 | 50 |
+| 04 | `MAD-UXUI` | UX/UI và Thiết kế Thích ứng | 30 | 20 | 50 |
+| 05 | `MAD-FLOW` | Vòng đời ứng dụng, Quản lý Trạng thái và Điều hướng | 30 | 20 | 50 |
+| 06 | `MAD-API` | Giao tiếp Mạng, REST API và Xử lý Lỗi | 30 | 20 | 50 |
+| 07 | `MAD-DATA` | Lưu trữ Cục bộ và Chiến lược Caching | 30 | 20 | 50 |
+| 08 | `MAD-ASYNC` | Xử lý Bất đồng bộ và Tác vụ ngầm (Background Jobs) | 30 | 20 | 50 |
+| 09 | `MAD-DEVICE` | Năng lực Thiết bị, Cảm biến và Quyền | 30 | 20 | 50 |
+| 10 | `MAD-SEC` | Bảo mật Di động và Quyền riêng tư | 30 | 20 | 50 |
+| 11 | `MAD-TEST` | Kiểm thử Ứng dụng Di động | 30 | 20 | 50 |
+| 12 | `MAD-RELEASE` | Đóng gói, Giám sát lỗi và Phát hành | 30 | 20 | 50 |
 
 ## Tính năng & Trải nghiệm Người dùng
 
+- **Phân loại Bộ câu hỏi xuyên suốt**: Chuyển đổi tức thì giữa *Tất cả (600)*, *Bộ 1 · Biên soạn PTIT (360)* và *Bộ 2 · Nguồn chính thống (240)* tại Trang chủ, Thi thử, Tra cứu và Bảng Tiến độ.
 - **Làm bài hoàn toàn bằng bàn phím (Keyboard-first)**:
-  - `1`–`4` (hoặc `A`–`D`): Chọn đáp án
-  - `Enter`: Kiểm tra đáp án / Chuyển sang câu tiếp theo
+  - `1`–`4` (hoặc `A`–`D`): Chọn đáp án · `Enter`: Kiểm tra / Câu tiếp theo
   - `←` / `→` (hoặc `P` / `N`): Câu trước / Câu sau
-  - `F`: Gắn cờ câu hỏi cần xem lại trong phiên
-  - `S`: Lưu / bỏ lưu câu hỏi vào danh sách Đã đánh dấu
-  - `E`: Mở / thu gọn khung Giải thích & Lý thuyết
-  - `G`: Mở / đóng Bản đồ câu hỏi
-  - `?`: Mở hướng dẫn phím tắt · `Esc`: Đóng hộp thoại
-- **Lưu Checkpoint tự động (`localStorage`)**: Đóng trình duyệt hoặc tải lại trang (`F5`) vẫn giữ nguyên vị trí câu, đáp án đã chọn, thứ tự xáo trộn và đồng hồ thi thử.
-- **Đầy đủ chế độ ôn luyện**: Luyện tập theo chủ đề (lọc độ khó & trạng thái), Thi thử tổng hợp phân tầng đều 12 chủ đề có đồng hồ đếm ngược, Ngân hàng câu sai, Câu đã đánh dấu, và Tra cứu toàn văn (hỗ trợ gõ không dấu tiếng Việt).
-- **Sao lưu & Khôi phục**: Xuất / nhập tiến độ ôn tập dạng JSON; giao diện Sáng / Tối đạt chuẩn tương phản WCAG 2.1 AA.
+  - `F`: Gắn cờ · `S`: Lưu câu hỏi · `E`: Mở/thu gọn lý thuyết · `G`: Bản đồ câu hỏi · `?`: Phím tắt · `Esc`: Đóng hộp thoại
+- **Lưu Checkpoint tự động (`localStorage`)**: Đóng trình duyệt hoặc `F5` vẫn giữ nguyên phiên làm bài, vị trí câu, thứ tự xáo trộn và đồng hồ thi thử; hỗ trợ xuất/nhập bản sao lưu JSON.
+- **Chế độ Sáng / Tối đạt chuẩn tương phản WCAG 2.1 AA** và tìm kiếm toàn văn hỗ trợ tiếng Việt không dấu.
 
 ## Khởi chạy & Kiểm thử
 
 ```bash
-# Cài đặt thư viện
 npm install
-
-# Chạy môi trường phát triển
 npm run dev
-
-# Kiểm tra kiểu TypeScript
 npm run typecheck
-
-# Kiểm định toàn vẹn 360 câu hỏi và độ phủ 100% từ khóa
 npm run validate:bank
-
-# Chạy toàn bộ unit test, bank integrity test và integration test
 npm test
-
-# Đóng gói bản production
 npm run build
 ```

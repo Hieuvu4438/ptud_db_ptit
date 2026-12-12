@@ -1,6 +1,6 @@
-import type { Question } from '../../types/quiz';
+import type { RawQuestion } from '../../types/quiz';
 
-export const MAD_ARCH_QUESTIONS: readonly Question[] = [
+export const MAD_ARCH_QUESTIONS: readonly RawQuestion[] = [
   {
     id: 'MAD-ARCH-01',
     topicId: 'MAD-ARCH',

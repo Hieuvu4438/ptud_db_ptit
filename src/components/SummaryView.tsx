@@ -16,6 +16,7 @@ import { QUESTION_MAP } from '../data/questions';
 import { computeSessionMetrics, STUDY_MODE_LABELS } from '../lib/quizEngine';
 import { formatDurationVietnamese, getDisplayedCorrectIndex } from '../lib/shuffle';
 import type { QuizSession, TopicId } from '../types/quiz';
+import { BankBadge, SourceCitationBox } from './SourceCitationBox';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -304,6 +305,7 @@ export function SummaryView({
                       <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
                         {question.id}
                       </span>
+                      <BankBadge bankId={question.bankId} />
                       {attempt.flagged && (
                         <span className="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-xs font-medium text-[var(--warning)]">
                           <Flag className="h-3 w-3 fill-current" aria-hidden="true" />
@@ -413,6 +415,11 @@ export function SummaryView({
                         {question.examTip}
                       </p>
                     </div>
+                    {question.source && (
+                      <div className="border-t border-[var(--border-default)] pt-3">
+                        <SourceCitationBox source={question.source} />
+                      </div>
+                    )}
                   </div>
                 </article>
               );

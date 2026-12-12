@@ -130,4 +130,30 @@ describe('PTIT MAD Prep — Full User Flows & Keyboard Ergonomics', () => {
     await user.click(revealButtons[0]);
     expect(screen.getByText(/Giải thích:/i)).toBeInTheDocument();
   });
+
+  it('switches to the Official Sources bank (240 questions) and renders a source citation link', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Select Bộ 2 · Nguồn chính thống
+    const bankBtn = screen.getByRole('button', { name: /Bộ 2 · Nguồn chính thống/i });
+    await user.click(bankBtn);
+    expect(bankBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // Topic cards should now show 20 câu for Bộ 2
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay \(20 câu\)/i });
+    expect(practiceButtons).toHaveLength(12);
+
+    await user.click(practiceButtons[0]);
+    expect(screen.getByText('Nguồn chính thống')).toBeInTheDocument();
+
+    // Select option 1 & check -> SourceCitationBox with external link renders
+    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { key: 'Enter' });
+
+    expect(screen.getByText(/Nguồn kiểm chứng/i)).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /Mở tài liệu gốc/i });
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.getAttribute('href')).toMatch(/^https:\/\//);
+  });
 });

@@ -3,6 +3,7 @@ import type {
   DifficultyFilter,
   Question,
   QuestionAttempt,
+  QuestionBankFilter,
   QuestionStat,
   QuestionStatusFilter,
   QuizSession,
@@ -22,6 +23,7 @@ export const STUDY_MODE_LABELS: Record<StudyMode, string> = {
 };
 
 export interface PracticeSelectionOptions {
+  bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   difficultyFilter: DifficultyFilter;
   statusFilter: QuestionStatusFilter;
@@ -36,6 +38,9 @@ export function selectQuestionsForPractice(
 ): Question[] {
   const bookmarkSet = new Set(options.bookmarks);
   return allQuestions.filter((q) => {
+    if (options.bankFilter && options.bankFilter !== 'all' && q.bankId !== options.bankFilter) {
+      return false;
+    }
     if (options.topicId && q.topicId !== options.topicId) {
       return false;
     }
@@ -111,6 +116,7 @@ export interface CreateSessionParams {
   title: string;
   subtitle: string;
   questions: readonly Question[];
+  bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
   difficultyFilter?: DifficultyFilter;
@@ -148,6 +154,7 @@ export function createQuizSession(params: CreateSessionParams): QuizSession {
     mode: params.mode,
     title: params.title,
     subtitle: params.subtitle,
+    bankFilter: params.bankFilter,
     topicId: params.topicId,
     keyword: params.keyword,
     difficultyFilter: params.difficultyFilter ?? 'all',

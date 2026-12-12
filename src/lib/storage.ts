@@ -1,5 +1,6 @@
 import { TOPIC_MAP } from '../data/topics';
 import type {
+  QuestionBankFilter,
   QuizSession,
   SessionHistoryEntry,
   StudyMode,
@@ -31,6 +32,7 @@ export function detectInitialTheme(): 'light' | 'dark' {
 export function createDefaultPreferences(): UserPreferences {
   return {
     theme: detectInitialTheme(),
+    selectedBank: 'all',
     shuffleQuestions: false,
     shuffleOptions: true,
     autoShowExplanation: true,
@@ -85,6 +87,10 @@ function isValidTopicId(value: unknown): value is TopicId {
 
 function isValidStudyMode(value: unknown): value is StudyMode {
   return typeof value === 'string' && VALID_STUDY_MODES.has(value as StudyMode);
+}
+
+function isValidBankFilter(value: unknown): value is QuestionBankFilter {
+  return value === 'all' || value === 'ptit-curated' || value === 'official-sources';
 }
 
 function sanitizeSession(
@@ -201,6 +207,7 @@ function sanitizeSession(
     mode: raw.mode,
     title: clampString(raw.title, 'Phiên ôn tập'),
     subtitle: clampString(raw.subtitle, ''),
+    bankFilter: isValidBankFilter(raw.bankFilter) ? raw.bankFilter : undefined,
     topicId: isValidTopicId(raw.topicId) ? raw.topicId : undefined,
     keyword: typeof raw.keyword === 'string' ? clampString(raw.keyword, '', 80) || undefined : undefined,
     difficultyFilter:
@@ -326,6 +333,9 @@ export function sanitizeStore(
       rawPrefs.theme === 'dark' || rawPrefs.theme === 'light'
         ? rawPrefs.theme
         : defaultPrefs.theme,
+    selectedBank: isValidBankFilter(rawPrefs.selectedBank)
+      ? rawPrefs.selectedBank
+      : defaultPrefs.selectedBank,
     shuffleQuestions:
       typeof rawPrefs.shuffleQuestions === 'boolean'
         ? rawPrefs.shuffleQuestions

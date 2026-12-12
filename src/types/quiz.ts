@@ -14,6 +14,25 @@ export type TopicId =
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
+export type QuestionBankId = 'ptit-curated' | 'official-sources';
+
+export type QuestionBankFilter = 'all' | QuestionBankId;
+
+export interface QuestionBankInfo {
+  id: QuestionBankId;
+  shortLabel: string;
+  title: string;
+  description: string;
+  attribution: string;
+}
+
+export interface QuestionSource {
+  name: string;
+  url: string;
+  license: string;
+  originalQuestion?: string;
+}
+
 export interface Topic {
   id: TopicId;
   order: number;
@@ -24,7 +43,7 @@ export interface Topic {
   studyGuide: string;
 }
 
-export interface Question {
+export interface RawQuestion {
   id: string;
   topicId: TopicId;
   difficulty: Difficulty;
@@ -36,6 +55,11 @@ export interface Question {
   explanation: string;
   theory: string;
   examTip: string;
+  source?: QuestionSource;
+}
+
+export interface Question extends RawQuestion {
+  bankId: QuestionBankId;
 }
 
 export type StudyMode = 'practice' | 'exam' | 'wrong-review' | 'bookmarked' | 'keyword';
@@ -67,6 +91,7 @@ export interface QuizSession {
   mode: StudyMode;
   title: string;
   subtitle: string;
+  bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
   difficultyFilter: DifficultyFilter;
@@ -109,6 +134,7 @@ export interface SessionHistoryEntry {
 
 export interface UserPreferences {
   theme: 'light' | 'dark';
+  selectedBank: QuestionBankFilter;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   autoShowExplanation: boolean;
