@@ -10,22 +10,26 @@
 
   --text-primary: #14181f;
   --text-secondary: #4a5260;
-  --text-muted: #667080;
+  --text-muted: #596270;
 
   --border-default: #e4e3dd;
   --border-strong: #cbc9c0;
 
   --accent: #c81e2b;
   --accent-hover: #a91823;
+  --accent-solid: #c81e2b;
+  --accent-solid-hover: #a91823;
   --accent-soft: #fdf2f3;
   --accent-border: #f5c2c7;
   --accent-contrast: #ffffff;
 
   --success: #157347;
+  --success-solid: #157347;
   --success-soft: #eef8f2;
   --success-border: #a3d9b8;
 
   --danger: #be123c;
+  --danger-solid: #be123c;
   --danger-soft: #fff1f2;
   --danger-border: #fda4af;
 
@@ -52,22 +56,28 @@
 
   --text-primary: #f1f3f7;
   --text-secondary: #b6bfce;
-  --text-muted: #8a95a8;
+  --text-muted: #939fb3;
 
   --border-default: #293245;
   --border-strong: #3b4760;
 
-  --accent: #f0525e;
-  --accent-hover: #f66f79;
+  /* Text/icon semantic colors optimized for >= 4.5:1 on dark surfaces */
+  --accent: #f46671;
+  --accent-hover: #f8858e;
+  /* Solid fill colors optimized for >= 5.5:1 with #ffffff foreground */
+  --accent-solid: #c81e2b;
+  --accent-solid-hover: #b31925;
   --accent-soft: #2e1920;
   --accent-border: #682834;
   --accent-contrast: #ffffff;
 
   --success: #34d399;
+  --success-solid: #157347;
   --success-soft: #122822;
   --success-border: #1e5a47;
 
   --danger: #fb7185;
+  --danger-solid: #be123c;
   --danger-soft: #2f1720;
   --danger-border: #6d2436;
 

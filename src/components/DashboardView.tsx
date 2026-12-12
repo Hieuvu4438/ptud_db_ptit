@@ -70,6 +70,7 @@ export function DashboardView({
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [statusFilter, setStatusFilter] = useState<QuestionStatusFilter>('all');
   const [expandedGuideTopic, setExpandedGuideTopic] = useState<TopicId | null>(null);
+  const bookmarkSet = useMemo(() => new Set(store.bookmarks), [store.bookmarks]);
 
   const overview = useMemo(() => {
     const total = ALL_QUESTIONS.length;
@@ -139,7 +140,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={onOpenExamSetup}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
           >
             <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
             <span>Thi thử Tổng hợp</span>
@@ -200,7 +201,14 @@ export function DashboardView({
             {overview.mastered}
             <span className="text-sm font-normal text-[var(--text-muted)]">/{overview.total}</span>
           </p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+          <div
+            role="progressbar"
+            aria-label="Tiến độ nắm vững toàn bộ ngân hàng câu hỏi"
+            aria-valuenow={overview.total > 0 ? Math.round((overview.mastered / overview.total) * 100) : 0}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
+          >
             <div
               className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
               style={{
@@ -267,6 +275,7 @@ export function DashboardView({
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={difficultyFilter === opt.value}
                 onClick={() => setDifficultyFilter(opt.value)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   difficultyFilter === opt.value
@@ -286,10 +295,11 @@ export function DashboardView({
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={statusFilter === opt.value}
                 onClick={() => setStatusFilter(opt.value)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   statusFilter === opt.value
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -336,7 +346,6 @@ export function DashboardView({
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {TOPICS.map((topic) => {
             const topicQuestions = QUESTIONS_BY_TOPIC[topic.id] ?? [];
-            const bookmarkSet = new Set(store.bookmarks);
             const matchingCount = topicQuestions.filter((q) => {
               if (difficultyFilter !== 'all' && q.difficulty !== difficultyFilter) return false;
               if (statusFilter === 'unseen') return !store.questionStats[q.id];
@@ -446,7 +455,7 @@ export function DashboardView({
                     type="button"
                     disabled={matchingCount === 0}
                     onClick={() => onStartTopicPractice(topic.id, difficultyFilter, statusFilter)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>
                       {matchingCount > 0 ? `Luyện ngay (${matchingCount} câu)` : 'Không có câu khớp lọc'}
@@ -500,7 +509,7 @@ function ActiveCheckpointBanner({
     >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-contrast)]">
+          <span className="rounded bg-[var(--accent-solid)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-contrast)]">
             Checkpoint đã lưu · {modeLabel}
           </span>
           {session.mode === 'exam' && typeof session.remainingSeconds === 'number' && (
@@ -532,7 +541,7 @@ function ActiveCheckpointBanner({
         <button
           type="button"
           onClick={onResume}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
         >
           <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
           <span>Tiếp tục làm bài</span>

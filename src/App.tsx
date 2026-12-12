@@ -1,14 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DashboardView } from './components/DashboardView';
-import { ExamSetupView } from './components/ExamSetupView';
 import { Header, type AppView } from './components/Header';
-import { ProgressView } from './components/ProgressView';
 import { QuizView } from './components/QuizView';
-import { ShortcutsModal } from './components/ShortcutsModal';
-import { StudyHubView } from './components/StudyHubView';
-import { SummaryView } from './components/SummaryView';
 import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
 import { TOPIC_MAP } from './data/topics';
 import { useProgressStore, type StartSessionInput } from './hooks/useProgressStore';
@@ -22,6 +17,39 @@ import type {
   QuestionStatusFilter,
   TopicId,
 } from './types/quiz';
+
+const ExamSetupView = lazy(() =>
+  import('./components/ExamSetupView').then((m) => ({ default: m.ExamSetupView }))
+);
+const StudyHubView = lazy(() =>
+  import('./components/StudyHubView').then((m) => ({ default: m.StudyHubView }))
+);
+const ProgressView = lazy(() =>
+  import('./components/ProgressView').then((m) => ({ default: m.ProgressView }))
+);
+const SummaryView = lazy(() =>
+  import('./components/SummaryView').then((m) => ({ default: m.SummaryView }))
+);
+const ShortcutsModal = lazy(() =>
+  import('./components/ShortcutsModal').then((m) => ({ default: m.ShortcutsModal }))
+);
+
+function ViewLoadingFallback() {
+  return (
+    <div
+      className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6"
+      aria-busy="true"
+      aria-label="Đang tải nội dung"
+    >
+      <div className="h-8 w-64 animate-pulse rounded-lg bg-[var(--bg-subtle)]" />
+      <div className="h-4 w-96 max-w-full animate-pulse rounded bg-[var(--bg-subtle)]" />
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="h-36 animate-pulse rounded-xl bg-[var(--bg-subtle)]" />
+        <div className="h-36 animate-pulse rounded-xl bg-[var(--bg-subtle)]" />
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const {
@@ -49,6 +77,8 @@ export default function App() {
   const [pendingSession, setPendingSession] = useState<StartSessionInput | null>(null);
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
 
+  const hasConfirmOpen = pendingSession !== null || showDiscardConfirm;
+
   // Auto-transition to summary view when an active exam completes (e.g., timer hits 00:00)
   useEffect(() => {
     if (view === 'quiz' && store.activeSession?.completed) {
@@ -56,11 +86,18 @@ export default function App() {
     }
   }, [view, store.activeSession?.completed]);
 
-  // Global '?' shortcut when outside quiz view
+  // Redirect safely to dashboard if activeSession disappears while on quiz/summary
   useEffect(() => {
-    if (view === 'quiz') return;
+    if ((view === 'quiz' || view === 'summary') && !store.activeSession) {
+      setView('dashboard');
+    }
+  }, [view, store.activeSession]);
+
+  // Global '?' shortcut when outside quiz view and no confirm modal is open
+  useEffect(() => {
+    if (view === 'quiz' || hasConfirmOpen) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -78,7 +115,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [view]);
+  }, [view, hasConfirmOpen]);
 
   const launchOrConfirmSession = useCallback(
     (input: StartSessionInput) => {
@@ -218,17 +255,21 @@ export default function App() {
   const handleRetryWrongInSummary = useCallback(() => {
     const s = store.activeSession;
     if (!s) return;
-    const wrongQuestions = s.items
-      .filter((item) => s.attempts[item.questionId]?.isCorrect === false)
+    const retryQuestions = s.items
+      .filter((item) => {
+        const a = s.attempts[item.questionId];
+        if (!a) return false;
+        return a.isCorrect === false || a.selectedDisplayIndex === null;
+      })
       .map((item) => QUESTION_MAP[item.questionId])
       .filter((q): q is Question => Boolean(q));
-    if (wrongQuestions.length === 0) return;
+    if (retryQuestions.length === 0) return;
 
     startSession({
       mode: 'wrong-review',
-      title: `Làm lại câu sai · ${s.title}`,
-      subtitle: `${wrongQuestions.length} câu làm sai ở phiên trước`,
-      questions: wrongQuestions,
+      title: `Làm lại câu chưa đúng · ${s.title}`,
+      subtitle: `${retryQuestions.length} câu sai hoặc bỏ trống ở phiên trước`,
+      questions: retryQuestions,
       topicId: s.topicId,
       shuffleQuestions: true,
       shuffleOptions: true,
@@ -252,10 +293,20 @@ export default function App() {
     [store.activeSession]
   );
 
+  const resolvedView: AppView =
+    (view === 'quiz' || view === 'summary') && !store.activeSession ? 'dashboard' : view;
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Chuyển đến nội dung chính
+      </a>
+
       <Header
-        currentView={view}
+        currentView={resolvedView}
         onNavigate={handleNavigate}
         activeSession={store.activeSession}
         theme={store.preferences.theme}
@@ -279,8 +330,8 @@ export default function App() {
         </div>
       )}
 
-      <main className="flex-1">
-        {view === 'dashboard' && (
+      <main id="main-content" className="flex-1">
+        {resolvedView === 'dashboard' && (
           <DashboardView
             store={store}
             onStartTopicPractice={handleStartTopicPractice}
@@ -296,12 +347,12 @@ export default function App() {
           />
         )}
 
-        {view === 'quiz' && store.activeSession && (
+        {resolvedView === 'quiz' && store.activeSession && (
           <QuizView
             session={store.activeSession}
             bookmarks={store.bookmarks}
             autoShowExplanation={store.preferences.autoShowExplanation}
-            isModalOpen={showShortcuts || pendingSession !== null || showDiscardConfirm}
+            isModalOpen={showShortcuts || hasConfirmOpen}
             onSelectOption={selectOption}
             onCheckAnswer={checkAnswer}
             onJump={setCurrentIndex}
@@ -323,42 +374,49 @@ export default function App() {
           />
         )}
 
-        {view === 'summary' && store.activeSession && (
-          <SummaryView
-            session={store.activeSession}
-            onRetryWrong={handleRetryWrongInSummary}
-            onRestartReshuffle={() => {
-              restartActiveSession(true);
-              setView('quiz');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
-            onBackToDashboard={() => setView('dashboard')}
-          />
-        )}
+        <Suspense fallback={<ViewLoadingFallback />}>
+          {resolvedView === 'summary' && store.activeSession && (
+            <SummaryView
+              key={store.activeSession.id}
+              session={store.activeSession}
+              onRetryWrong={handleRetryWrongInSummary}
+              onRestartReshuffle={() => {
+                restartActiveSession(true);
+                setView('quiz');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+              onBackToDashboard={() => setView('dashboard')}
+            />
+          )}
 
-        {view === 'exam-setup' && <ExamSetupView onStartExam={handleStartExam} />}
+          {resolvedView === 'exam-setup' && <ExamSetupView onStartExam={handleStartExam} />}
 
-        {view === 'study-hub' && (
-          <StudyHubView
-            key={studyHubKeyword}
-            initialKeyword={studyHubKeyword}
-            bookmarks={store.bookmarks}
-            onToggleBookmark={toggleBookmark}
-            onStartFilteredPractice={handleStartFilteredPractice}
-          />
-        )}
+          {resolvedView === 'study-hub' && (
+            <StudyHubView
+              key={studyHubKeyword}
+              initialKeyword={studyHubKeyword}
+              bookmarks={store.bookmarks}
+              onToggleBookmark={toggleBookmark}
+              onStartFilteredPractice={handleStartFilteredPractice}
+            />
+          )}
 
-        {view === 'progress' && (
-          <ProgressView
-            store={store}
-            onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
-            onUpdatePreferences={updatePreferences}
-            onExportBackup={exportBackup}
-            onImportBackup={importBackup}
-            onResetAll={resetAllProgress}
-          />
-        )}
+          {resolvedView === 'progress' && (
+            <ProgressView
+              store={store}
+              onPracticeTopic={(topicId) => handleStartTopicPractice(topicId, 'all', 'all')}
+              onUpdatePreferences={updatePreferences}
+              onExportBackup={exportBackup}
+              onImportBackup={importBackup}
+              onResetAll={resetAllProgress}
+            />
+          )}
+
+          {showShortcuts && (
+            <ShortcutsModal open={showShortcuts} onClose={() => setShowShortcuts(false)} />
+          )}
+        </Suspense>
       </main>
 
       <footer className="mt-12 border-t border-[var(--border-default)] bg-[var(--bg-surface)] py-5">
@@ -373,8 +431,6 @@ export default function App() {
           </p>
         </div>
       </footer>
-
-      <ShortcutsModal open={showShortcuts} onClose={() => setShowShortcuts(false)} />
 
       <ConfirmDialog
         open={pendingSession !== null}

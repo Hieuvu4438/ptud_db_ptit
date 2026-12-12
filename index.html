@@ -8,6 +8,24 @@
       content="Nền tảng ôn thi trắc nghiệm môn Phát triển Ứng dụng Di động (MAD) PTIT — 360 câu hỏi bám sát 12 chủ đề, giải thích lý thuyết chi tiết, phím tắt bàn phím, lưu checkpoint và thi thử."
     />
     <title>PTIT MAD Prep — Ôn thi Trắc nghiệm Phát triển Ứng dụng Di động</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ptit-mad-prep-store-v1');
+          var theme = null;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.preferences && (parsed.preferences.theme === 'dark' || parsed.preferences.theme === 'light')) {
+              theme = parsed.preferences.theme;
+            }
+          }
+          if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

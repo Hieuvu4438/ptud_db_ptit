@@ -8,7 +8,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { QUESTIONS_BY_TOPIC } from '../data/questions';
+import { ALL_QUESTIONS, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import { formatDurationVietnamese } from '../lib/shuffle';
 import type { TopicId, UserPreferences, UserProgressStore } from '../types/quiz';
@@ -46,12 +46,20 @@ export function ProgressView({
     a.href = url;
     a.download = `ptit-mad-prep-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function handleFileImport(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      setImportFeedback({
+        type: 'error',
+        message: 'Tệp sao lưu quá lớn (tối đa 2 MB). Vui lòng kiểm tra lại tệp JSON.',
+      });
+      e.target.value = '';
+      return;
+    }
     try {
       const text = await file.text();
       const res = onImportBackup(text);
@@ -344,7 +352,7 @@ export function ProgressView({
       <ConfirmDialog
         open={showResetDialog}
         title="Xóa toàn bộ tiến độ ôn tập?"
-        description="Hành động này sẽ xóa sạch thống kê 360 câu hỏi, ngân hàng câu sai, câu đã đánh dấu, lịch sử phiên và checkpoint đang lưu. Bạn nên Xuất JSON trước khi đặt lại."
+        description={`Hành động này sẽ xóa sạch thống kê ${ALL_QUESTIONS.length} câu hỏi, ngân hàng câu sai, câu đã đánh dấu, lịch sử phiên và checkpoint đang lưu. Bạn nên Xuất JSON trước khi đặt lại.`}
         confirmLabel="Xóa sạch tiến độ"
         variant="danger"
         onConfirm={() => {

@@ -104,6 +104,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedPreset(preset.id)}
                 className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
                   active
@@ -117,7 +118,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
                       {preset.title}
                     </span>
                     {preset.recommended && (
-                      <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-contrast)]">
+                      <span className="rounded bg-[var(--accent-solid)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-contrast)]">
                         Chuẩn
                       </span>
                     )}
@@ -135,6 +136,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
 
           <button
             type="button"
+            aria-pressed={selectedPreset === 'custom'}
             onClick={() => setSelectedPreset('custom')}
             className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
               selectedPreset === 'custom'
@@ -145,7 +147,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
             <div>
               <span className="text-sm font-bold text-[var(--text-primary)]">Đề tùy chỉnh</span>
               <p className="mt-2 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
-                {customCount} câu · {customMinutes} phút
+                {Math.min(customCount, availablePoolCount)} câu · {customMinutes} phút
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Tự chọn số lượng câu hỏi và thời gian làm bài theo lịch ôn tập cá nhân.
@@ -172,9 +174,10 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
                 min={10}
                 max={Math.max(10, Math.min(120, availablePoolCount))}
                 step={5}
+                disabled={availablePoolCount < 10}
                 value={Math.min(customCount, Math.max(10, availablePoolCount))}
                 onChange={(e) => setCustomCount(Number(e.target.value))}
-                className="mt-2 w-full accent-[var(--accent)]"
+                className="mt-2 w-full accent-[var(--accent)] disabled:opacity-45"
               />
             </div>
 
@@ -247,7 +250,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
                 <span
                   className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                     checked
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                      ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-white'
                       : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
                   }`}
                 >
@@ -297,7 +300,7 @@ export function ExamSetupView({ onStartExam }: ExamSetupViewProps) {
               topicIds: selectedTopics,
             })
           }
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent-solid)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <Play className="h-4 w-4 fill-current" aria-hidden="true" />
           <span>Bắt đầu làm bài thi</span>

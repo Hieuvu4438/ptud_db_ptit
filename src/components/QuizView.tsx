@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -48,7 +48,7 @@ interface QuizViewProps {
   onFinishSession: () => void;
   onRestartSession: (reshuffle: boolean) => void;
   onExitAndSave: () => void;
-  onTickExamTimer: () => void;
+  onTickExamTimer: (elapsedSeconds?: number) => void;
   onOpenShortcuts: () => void;
   onFilterByKeyword: (keyword: string) => void;
 }
@@ -74,6 +74,15 @@ export function QuizView({
   const [explanationOpen, setExplanationOpen] = useState(autoShowExplanation);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<'submit' | 'restart' | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const currentItem = session.items[session.currentIndex];
   const question = currentItem ? QUESTION_MAP[currentItem.questionId] : undefined;
@@ -84,12 +93,18 @@ export function QuizView({
     setExplanationOpen(autoShowExplanation);
   }, [session.currentIndex, autoShowExplanation]);
 
-  // Countdown timer for exam mode
+  // Wall-clock delta countdown timer for exam mode (immune to background tab throttling)
   useEffect(() => {
     if (session.mode !== 'exam' || session.completed) return;
+    let lastTick = Date.now();
     const interval = window.setInterval(() => {
-      onTickExamTimer();
-    }, 1000);
+      const now = Date.now();
+      const elapsed = Math.floor((now - lastTick) / 1000);
+      if (elapsed >= 1) {
+        lastTick += elapsed * 1000;
+        onTickExamTimer(elapsed);
+      }
+    }, 500);
     return () => window.clearInterval(interval);
   }, [session.mode, session.completed, onTickExamTimer]);
 
@@ -157,6 +172,7 @@ export function QuizView({
   const keyboardHandlers = useMemo(
     () => ({
       enabled: !isModalOpen && confirmAction === null && Boolean(question),
+      drawerOpen: showMobileNav,
       onSelectOption: (displayIdx: number) => {
         if (!question) return;
         onSelectOption(question.id, displayIdx);
@@ -186,6 +202,7 @@ export function QuizView({
     [
       isModalOpen,
       confirmAction,
+      showMobileNav,
       question,
       attempt?.checked,
       onSelectOption,
@@ -244,7 +261,13 @@ export function QuizView({
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
       setCopiedId(question.id);
-      window.setTimeout(() => setCopiedId(null), 1800);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId(null);
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       // Clipboard API unavailable in restricted contexts
     }
@@ -321,7 +344,6 @@ export function QuizView({
 
           <button
             type="button"
-            data-kb-ignore-enter="true"
             onClick={() => {
               if (session.mode === 'exam' || stats.unanswered > 0) {
                 setConfirmAction('submit');
@@ -329,7 +351,7 @@ export function QuizView({
                 onFinishSession();
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{session.mode === 'exam' ? 'Nộp bài thi' : 'Kết thúc phiên'}</span>
@@ -338,7 +360,14 @@ export function QuizView({
       </div>
 
       {/* Progress Bar */}
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+      <div
+        role="progressbar"
+        aria-label="Tiến độ phiên làm bài"
+        aria-valuenow={stats.total > 0 ? Math.round(((session.currentIndex + 1) / stats.total) * 100) : 0}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
+      >
         <div
           className="h-full rounded-full bg-[var(--accent)] transition-all duration-200"
           style={{
@@ -471,13 +500,13 @@ export function QuizView({
                     containerStyle =
                       'border-[var(--success-border)] bg-[var(--success-soft)]';
                     badgeStyle =
-                      'border-[var(--success)] bg-[var(--success)] text-white';
+                      'border-[var(--success-solid)] bg-[var(--success-solid)] text-white';
                     statusTag = { text: 'Đáp án đúng', type: 'correct' };
                   } else if (isSelected && !isCorrectOption) {
                     containerStyle =
                       'border-[var(--danger-border)] bg-[var(--danger-soft)]';
                     badgeStyle =
-                      'border-[var(--danger)] bg-[var(--danger)] text-white';
+                      'border-[var(--danger-solid)] bg-[var(--danger-solid)] text-white';
                     statusTag = { text: 'Bạn đã chọn', type: 'wrong' };
                   } else {
                     containerStyle =
@@ -487,14 +516,15 @@ export function QuizView({
                   containerStyle =
                     'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]';
                   badgeStyle =
-                    'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]';
+                    'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]';
                 }
 
                 return (
                   <button
-                    key={originalIdx}
+                    key={`${question.id}-${originalIdx}`}
                     type="button"
                     role="radio"
+                    data-kb-option="true"
                     aria-checked={isSelected}
                     disabled={isLocked}
                     onClick={() => onSelectOption(question.id, displayIdx)}
@@ -564,7 +594,7 @@ export function QuizView({
                 {session.mode !== 'exam' && attempt.checked && (
                   <button
                     type="button"
-                    data-kb-ignore-enter="true"
+                    aria-expanded={explanationOpen}
                     onClick={() => setExplanationOpen((prev) => !prev)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   >
@@ -586,10 +616,9 @@ export function QuizView({
                   !attempt.checked ? (
                     <button
                       type="button"
-                      data-kb-ignore-enter="true"
                       disabled={attempt.selectedDisplayIndex === null}
                       onClick={() => onCheckAnswer(question.id)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <span>Kiểm tra đáp án</span>
                       <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">
@@ -599,9 +628,8 @@ export function QuizView({
                   ) : (
                     <button
                       type="button"
-                      data-kb-ignore-enter="true"
                       onClick={handlePrimaryAction}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
                     >
                       <span>{isLastQuestion ? 'Xem bảng tổng kết' : 'Câu tiếp theo'}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -610,9 +638,8 @@ export function QuizView({
                 ) : (
                   <button
                     type="button"
-                    data-kb-ignore-enter="true"
                     onClick={handlePrimaryAction}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
                   >
                     <span>{isLastQuestion ? 'Nộp bài thi' : 'Lưu & Câu tiếp'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -628,6 +655,8 @@ export function QuizView({
                 className="animate-panel-reveal mt-6 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]"
               >
                 <div
+                  role="status"
+                  aria-live="polite"
                   className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 ${
                     attempt.isCorrect
                       ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]'

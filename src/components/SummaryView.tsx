@@ -13,13 +13,13 @@ import {
   XCircle,
 } from 'lucide-react';
 import { QUESTION_MAP } from '../data/questions';
-import { computeSessionMetrics } from '../lib/quizEngine';
+import { computeSessionMetrics, STUDY_MODE_LABELS } from '../lib/quizEngine';
 import { formatDurationVietnamese, getDisplayedCorrectIndex } from '../lib/shuffle';
 import type { QuizSession, TopicId } from '../types/quiz';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-type ReviewFilter = 'all' | 'wrong' | 'correct' | 'flagged';
+type ReviewFilter = 'all' | 'wrong' | 'unanswered' | 'correct' | 'flagged';
 
 interface SummaryViewProps {
   session: QuizSession;
@@ -36,11 +36,12 @@ export function SummaryView({
   onPracticeTopic,
   onBackToDashboard,
 }: SummaryViewProps) {
-  const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('wrong');
   const metrics = useMemo(() => computeSessionMetrics(session, QUESTION_MAP), [session]);
+  const [reviewFilter, setReviewFilter] = useState<ReviewFilter>(() =>
+    metrics.wrong > 0 ? 'wrong' : 'all'
+  );
 
-  const effectiveFilter: ReviewFilter =
-    reviewFilter === 'wrong' && metrics.wrong === 0 ? 'all' : reviewFilter;
+  const unansweredOrWrongCount = metrics.wrong + (session.mode === 'exam' ? 0 : metrics.unanswered);
 
   const filteredItems = useMemo(() => {
     return session.items
@@ -52,12 +53,13 @@ export function SummaryView({
       }))
       .filter((entry) => {
         if (!entry.question || !entry.attempt) return false;
-        if (effectiveFilter === 'wrong') return entry.attempt.isCorrect === false;
-        if (effectiveFilter === 'correct') return entry.attempt.isCorrect === true;
-        if (effectiveFilter === 'flagged') return entry.attempt.flagged;
+        if (reviewFilter === 'wrong') return entry.attempt.isCorrect === false;
+        if (reviewFilter === 'unanswered') return entry.attempt.selectedDisplayIndex === null;
+        if (reviewFilter === 'correct') return entry.attempt.isCorrect === true;
+        if (reviewFilter === 'flagged') return entry.attempt.flagged;
         return true;
       });
-  }, [session, effectiveFilter]);
+  }, [session, reviewFilter]);
 
   const weakTopics = useMemo(
     () => metrics.topicBreakdown.filter((t) => t.accuracyPercent < 70),
@@ -80,7 +82,7 @@ export function SummaryView({
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Tổng kết phiên · {session.mode === 'exam' ? 'Thi thử Tổng hợp' : 'Luyện tập'}
+              Tổng kết phiên · {STUDY_MODE_LABELS[session.mode]}
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               {session.title}
@@ -91,14 +93,20 @@ export function SummaryView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {metrics.wrong > 0 && (
+            {unansweredOrWrongCount > 0 && (
               <button
                 type="button"
                 onClick={onRetryWrong}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Làm lại {metrics.wrong} câu sai</span>
+                <span>
+                  {metrics.wrong > 0 && session.mode !== 'exam' && metrics.unanswered > 0
+                    ? `Làm lại ${unansweredOrWrongCount} câu sai / bỏ trống`
+                    : metrics.wrong > 0
+                      ? `Làm lại ${metrics.wrong} câu sai`
+                      : `Làm nốt ${metrics.unanswered} câu bỏ trống`}
+                </span>
               </button>
             )}
 
@@ -123,7 +131,7 @@ export function SummaryView({
         </div>
 
         {/* Score Breakdown Strip */}
-        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--border-default)] pt-5 sm:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--border-default)] pt-5 sm:grid-cols-6">
           <div className="rounded-lg bg-[var(--bg-subtle)] p-3.5">
             <p className="text-xs text-[var(--text-muted)]">Điểm hệ 10 PTIT</p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
@@ -147,13 +155,20 @@ export function SummaryView({
           </div>
 
           <div className="rounded-lg bg-[var(--danger-soft)] p-3.5">
-            <p className="text-xs text-[var(--danger)]">Sai / Chưa đúng</p>
+            <p className="text-xs text-[var(--danger)]">Trả lời sai</p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--danger)]">
               {metrics.wrong}
             </p>
           </div>
 
-          <div className="col-span-2 rounded-lg bg-[var(--bg-subtle)] p-3.5 sm:col-span-1">
+          <div className="rounded-lg bg-[var(--warning-soft)] p-3.5">
+            <p className="text-xs text-[var(--warning)]">Bỏ trống</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--warning)]">
+              {metrics.unanswered}
+            </p>
+          </div>
+
+          <div className="rounded-lg bg-[var(--bg-subtle)] p-3.5">
             <p className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Thời gian</span>
@@ -244,6 +259,7 @@ export function SummaryView({
               [
                 { id: 'all', label: `Tất cả (${metrics.total})` },
                 { id: 'wrong', label: `Câu sai (${metrics.wrong})` },
+                { id: 'unanswered', label: `Bỏ trống (${metrics.unanswered})` },
                 { id: 'correct', label: `Câu đúng (${metrics.correct})` },
                 { id: 'flagged', label: `Đã gắn cờ (${metrics.flagged})` },
               ] as const
@@ -251,10 +267,11 @@ export function SummaryView({
               <button
                 key={tab.id}
                 type="button"
+                aria-pressed={reviewFilter === tab.id}
                 onClick={() => setReviewFilter(tab.id)}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
-                  effectiveFilter === tab.id
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                  reviewFilter === tab.id
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-default)] hover:text-[var(--text-primary)]'
                 }`}
               >

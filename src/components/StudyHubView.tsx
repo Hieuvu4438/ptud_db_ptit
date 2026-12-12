@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -13,9 +13,29 @@ import {
 } from 'lucide-react';
 import { ALL_QUESTIONS } from '../data/questions';
 import { TOPIC_MAP, TOPICS } from '../data/topics';
+import { foldVietnameseAccents } from '../lib/shuffle';
 import type { Question, TopicId } from '../types/quiz';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+const SEARCH_INDEX = ALL_QUESTIONS.map((q) => {
+  const combined = [
+    q.id,
+    q.topicId,
+    q.question,
+    q.codeSnippet ?? '',
+    q.explanation,
+    q.theory,
+    q.examTip,
+    ...q.keywords,
+    ...q.options,
+  ].join(' ');
+  return {
+    question: q,
+    lower: combined.toLowerCase(),
+    folded: foldVietnameseAccents(combined),
+  };
+});
 
 interface StudyHubViewProps {
   initialKeyword?: string;
@@ -30,7 +50,8 @@ export function StudyHubView({
   onToggleBookmark,
   onStartFilteredPractice,
 }: StudyHubViewProps) {
-  const [searchQuery, setSearchQuery] = useState(initialKeyword);
+  const [searchQuery, setSearchQuery] = useState('');
+  const deferredQuery = useDeferredValue(searchQuery);
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'ALL'>('ALL');
   const [selectedKeyword, setSelectedKeyword] = useState<string | null>(
     initialKeyword || null
@@ -57,29 +78,22 @@ export function StudyHubView({
   }, [selectedTopic]);
 
   const filteredQuestions = useMemo(() => {
-    const needle = searchQuery.trim().toLowerCase();
-    return ALL_QUESTIONS.filter((q) => {
-      if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) return false;
-      if (selectedKeyword && !q.keywords.includes(selectedKeyword)) return false;
-      if (needle) {
-        const haystack = [
-          q.id,
-          q.topicId,
-          q.question,
-          q.codeSnippet ?? '',
-          q.explanation,
-          q.theory,
-          q.examTip,
-          ...q.keywords,
-          ...q.options,
-        ]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(needle);
+    const rawNeedle = deferredQuery.trim().toLowerCase();
+    const foldedNeedle = rawNeedle ? foldVietnameseAccents(rawNeedle) : '';
+    const matched: Question[] = [];
+    for (const entry of SEARCH_INDEX) {
+      const q = entry.question;
+      if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) continue;
+      if (selectedKeyword && !q.keywords.includes(selectedKeyword)) continue;
+      if (rawNeedle) {
+        if (!entry.lower.includes(rawNeedle) && !entry.folded.includes(foldedNeedle)) {
+          continue;
+        }
       }
-      return true;
-    });
-  }, [searchQuery, selectedTopic, selectedKeyword]);
+      matched.push(q);
+    }
+    return matched;
+  }, [deferredQuery, selectedTopic, selectedKeyword]);
 
   const activeTopicInfo = selectedTopic === 'ALL' ? null : TOPIC_MAP[selectedTopic];
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
@@ -122,7 +136,10 @@ export function StudyHubView({
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  setVisibleLimit(30);
+                }}
                 aria-label="Xóa từ khóa tìm kiếm"
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
@@ -159,7 +176,10 @@ export function StudyHubView({
             {selectedKeyword && (
               <button
                 type="button"
-                onClick={() => setSelectedKeyword(null)}
+                onClick={() => {
+                  setSelectedKeyword(null);
+                  setVisibleLimit(30);
+                }}
                 className="text-xs font-semibold text-[var(--accent)] hover:underline"
               >
                 Xóa lọc "{selectedKeyword}"
@@ -174,13 +194,14 @@ export function StudyHubView({
                 <button
                   key={kw}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setSelectedKeyword(active ? null : kw);
                     setVisibleLimit(30);
                   }}
                   className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
+                      ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                       : 'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
                   }`}
                 >
@@ -232,7 +253,7 @@ export function StudyHubView({
                     : 'Luyện tập danh sách đã lọc';
               onStartFilteredPractice(label, filteredQuestions);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
           >
             <span>Luyện ngay {filteredQuestions.length} câu này</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,6 +276,7 @@ export function StudyHubView({
               setSearchQuery('');
               setSelectedTopic('ALL');
               setSelectedKeyword(null);
+              setVisibleLimit(30);
             }}
             className="mt-4 rounded-lg border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
           >
@@ -306,6 +328,7 @@ export function StudyHubView({
 
                     <button
                       type="button"
+                      aria-expanded={revealed}
                       onClick={() => toggleReveal(q.id)}
                       className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                     >

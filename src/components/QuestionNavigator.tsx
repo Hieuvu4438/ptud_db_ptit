@@ -97,10 +97,11 @@ export function QuestionNavigator({
               <button
                 key={btn.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setFilter(btn.id)}
                 className={`rounded-md px-2 py-1 text-xs font-medium tabular-nums transition-colors ${
                   active
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                    ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >

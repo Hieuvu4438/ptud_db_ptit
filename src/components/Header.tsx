@@ -21,11 +21,16 @@ interface HeaderProps {
   onOpenShortcuts: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: Exclude<AppView, 'quiz' | 'summary'>; label: string; icon: typeof LayoutGrid }> = [
-  { id: 'dashboard', label: 'Lộ trình 12 chủ đề', icon: LayoutGrid },
-  { id: 'exam-setup', label: 'Thi thử', icon: ClipboardCheck },
-  { id: 'study-hub', label: 'Từ khóa & Tra cứu', icon: BookOpen },
-  { id: 'progress', label: 'Tiến độ', icon: History },
+const NAV_ITEMS: Array<{
+  id: Exclude<AppView, 'quiz' | 'summary'>;
+  label: string;
+  shortLabel: string;
+  icon: typeof LayoutGrid;
+}> = [
+  { id: 'dashboard', label: 'Lộ trình 12 chủ đề', shortLabel: 'Chủ đề', icon: LayoutGrid },
+  { id: 'exam-setup', label: 'Thi thử', shortLabel: 'Thi thử', icon: ClipboardCheck },
+  { id: 'study-hub', label: 'Từ khóa & Tra cứu', shortLabel: 'Tra cứu', icon: BookOpen },
+  { id: 'progress', label: 'Tiến độ', shortLabel: 'Tiến độ', icon: History },
 ];
 
 export function Header({
@@ -48,7 +53,7 @@ export function Header({
             className="group flex items-center gap-2.5 text-left focus-visible:outline-2"
             aria-label="Về trang chủ PTIT MAD Prep"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] font-mono text-xs font-semibold tracking-tight text-[var(--accent-contrast)] transition-colors group-hover:bg-[var(--accent-hover)]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--accent-solid)] font-mono text-xs font-semibold tracking-tight text-[var(--accent-contrast)] transition-colors group-hover:bg-[var(--accent-solid-hover)]">
               MAD
             </span>
             <span className="flex flex-col leading-tight">
@@ -90,7 +95,7 @@ export function Header({
             <button
               type="button"
               onClick={() => onNavigate('quiz')}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
             >
               <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Tiếp tục phiên đang dở</span>
@@ -147,7 +152,7 @@ export function Header({
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
-              <span className="truncate">{item.label.split(' ')[0]}</span>
+              <span className="truncate">{item.shortLabel}</span>
             </button>
           );
         })}

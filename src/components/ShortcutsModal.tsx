@@ -1,10 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { Keyboard, X } from 'lucide-react';
 
 interface ShortcutsModalProps {
   open: boolean;
   onClose: () => void;
 }
+
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const SHORTCUT_GROUPS = [
   {
@@ -28,27 +31,54 @@ const SHORTCUT_GROUPS = [
       { keys: ['F'], desc: 'Gắn cờ cần xem lại trong phiên hiện tại' },
       { keys: ['S'], desc: 'Lưu / bỏ lưu câu hỏi vào danh sách Đã đánh dấu' },
       { keys: ['E'], desc: 'Mở rộng hoặc thu gọn khung Giải thích & Lý thuyết' },
-      { keys: ['?'], desc: 'Mở bảng hướng dẫn phím tắt này' },
+      { keys: ['?'], desc: 'Mở hoặc đóng bảng hướng dẫn phím tắt này' },
       { keys: ['Esc'], desc: 'Đóng hộp thoại hoặc ngăn kéo đang mở' },
     ],
   },
 ];
 
 export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
 
     function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' || e.key === '?') {
         e.preventDefault();
         onClose();
+        return;
+      }
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusables = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     }
+
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -58,17 +88,18 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="shortcuts-modal-title"
+      aria-labelledby={titleId}
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="animate-panel-reveal max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-lg)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-4">
           <div className="flex items-center gap-2.5">
             <Keyboard className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <h2 id="shortcuts-modal-title" className="text-base font-bold text-[var(--text-primary)]">
+            <h2 id={titleId} className="text-base font-bold text-[var(--text-primary)]">
               Phím tắt làm bài không cần chuột
             </h2>
           </div>
