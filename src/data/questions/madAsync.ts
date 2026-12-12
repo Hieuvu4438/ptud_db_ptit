@@ -37,7 +37,7 @@ export const MAD_ASYNC_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Bộ công cụ UI của cả Android View/Compose và iOS UIKit/SwiftUI không an toàn đa luồng (not thread-safe) nhằm tránh chi phí khóa đồng bộ trên mọi lần vẽ. Vì vậy mọi cập nhật trạng thái UI bắt buộc phải chuyển về Main Thread; sửa View trực tiếp từ Worker Thread sẽ ném `CalledFromWrongThreadException` trên Android hoặc gây lỗi hiển thị/crash trên iOS.',
+      'Bộ công cụ UI truyền thống như Android View và iOS UIKit không an toàn đa luồng (not thread-safe) nhằm tránh chi phí khóa đồng bộ trên mọi lần vẽ. Vì vậy mọi cập nhật trực tiếp thành phần giao diện bắt buộc phải chuyển về Main Thread; sửa View trực tiếp từ Worker Thread sẽ ném `CalledFromWrongThreadException` trên Android hoặc gây lỗi hiển thị/crash trên iOS.',
     theory:
       'Bộ công cụ UI di động hoạt động theo mô hình đơn luồng: tác vụ nặng chạy trên Worker Thread, nhưng mọi cập nhật giao diện bắt buộc phải điều phối quay về Main Thread.',
     examTip:
@@ -483,7 +483,7 @@ WorkManager.getInstance(context).enqueue(request)`,
     theory:
       'Dùng `OneTimeWorkRequest` cho công việc chạy một lần hoặc chuỗi phụ thuộc (`beginWith().then()`); dùng `PeriodicWorkRequest` cho tác vụ lặp định kỳ với chu kỳ tối thiểu 15 phút.',
     examTip:
-      'Con số hay ra thi về WorkManager: chu kỳ tối thiểu của `PeriodicWorkRequest` là **15 phút** (và không chain trực tiếp được).',
+      'Con số hay ra thi về WorkManager: chu kỳ tối thiểu của `PeriodicWorkRequest` là 15 phút (và không chain trực tiếp được).',
   },
   {
     id: 'MAD-ASYNC-22',
@@ -521,11 +521,11 @@ WorkManager.getInstance(context).enqueue(request)`,
     ],
     correctIndex: 0,
     explanation:
-      'Hủy coroutine là cơ chế hợp tác (Cooperative Cancellation): gọi `job.cancel()` chỉ đổi trạng thái của Job sang *Cancelling*. Các hàm `suspend` trong `kotlinx.coroutines` (như `delay`, `withContext`, `yield`) tự kiểm tra trạng thái này và ném `CancellationException`, nhưng một vòng lặp tính toán thuần CPU sẽ chạy hết nếu không kiểm tra `while (isActive)` hoặc gọi `ensureActive()` bên trong.',
+      'Hủy coroutine là cơ chế hợp tác (Cooperative Cancellation): gọi `job.cancel()` chỉ đổi trạng thái của Job sang Cancelling. Các hàm `suspend` trong `kotlinx.coroutines` (như `delay`, `withContext`, `yield`) tự kiểm tra trạng thái này và ném `CancellationException`, nhưng một vòng lặp tính toán thuần CPU sẽ chạy hết nếu không kiểm tra `while (isActive)` hoặc gọi `ensureActive()` bên trong.',
     theory:
       'Coroutine Cancellation mang tính hợp tác (cooperative): mã nguồn chạy vòng lặp tính toán dài phải kiểm tra `isActive` hoặc gọi `ensureActive()` / `yield()` để phản hồi yêu cầu hủy ngay lập tức.',
     examTip:
-      'Gặp câu hỏi "đã gọi `job.cancel()` mà vòng lặp CPU vẫn chạy mãi" -> nhớ từ khóa **Cooperative Cancellation** (`isActive` / `ensureActive()`).',
+      'Gặp câu hỏi "đã gọi `job.cancel()` mà vòng lặp CPU vẫn chạy mãi" -> nhớ từ khóa Cooperative Cancellation (`isActive` / `ensureActive()`).',
   },
   {
     id: 'MAD-ASYNC-24',
@@ -569,7 +569,11 @@ WorkManager.getInstance(context).enqueue(request)`,
     val adDeferred = async { fetchBannerAd() }
 
     val feed = feedDeferred.await()
-    val ad = runCatching { adDeferred.await() }.getOrNull()
+    val ad = try {
+        adDeferred.await()
+    } catch (e: IOException) {
+        null
+    }
     HomeUi(feed = feed, bannerAd = ad)
 }`,
     options: [
@@ -646,16 +650,16 @@ WorkManager.getInstance(context).enqueue(request)`,
     options: [
       'Gọi `WorkManager.cancelAllWork()` ở mỗi lần chuyển màn hình để xóa mọi tác vụ của toàn bộ ứng dụng',
       'Giảm chu kỳ lặp của `PeriodicWorkRequest` xuống dưới 5 phút để hệ điều hành tự loại bỏ bản trùng',
-      'Sử dụng `enqueueUniqueWork()` hoặc `enqueueUniquePeriodicWork()` kèm tên định danh duy nhất và chính sách `ExistingWorkPolicy` (như `KEEP` hoặc `UPDATE`/`REPLACE`)',
+      'Sử dụng `enqueueUniqueWork()` hoặc `enqueueUniquePeriodicWork()` kèm tên định danh duy nhất và chính sách `ExistingWorkPolicy` / `ExistingPeriodicWorkPolicy` (như `KEEP`, `UPDATE` hoặc `REPLACE`)',
       'Chuyển Worker sang kế thừa `Thread` thuần và lưu cờ trạng thái vào biến tĩnh trên bộ nhớ RAM',
     ],
     correctIndex: 2,
     explanation:
-      'Gọi `enqueue()` thông thường luôn tạo một công việc mới với UUID riêng biệt mỗi lần chạy. `enqueueUniqueWork(uniqueName, policy, request)` và `enqueueUniquePeriodicWork(uniqueName, policy, request)` bảo đảm chỉ có một chuỗi/lịch công việc mang tên đó tồn tại theo chính sách chọn trước (`KEEP` giữ nguyên công việc đang chờ, `REPLACE`/`UPDATE` thay thế bằng cấu hình mới), tránh nhân bản vô kiểm soát.',
+      'Gọi `enqueue()` thông thường luôn tạo một công việc mới với UUID riêng biệt mỗi lần chạy. `enqueueUniqueWork(uniqueName, existingWorkPolicy, request)` và `enqueueUniquePeriodicWork(uniqueName, existingPeriodicWorkPolicy, request)` bảo đảm chỉ có một chuỗi/lịch công việc mang tên đó tồn tại theo chính sách chọn trước (`KEEP` giữ nguyên công việc đang chờ, `UPDATE`/`REPLACE` cập nhật hoặc thay thế bằng cấu hình mới), tránh nhân bản vô kiểm soát.',
     theory:
-      'Luôn dùng `enqueueUniqueWork` / `enqueueUniquePeriodicWork` kèm `ExistingWorkPolicy` cho các tác vụ đồng bộ lặp lại hoặc kích hoạt từ vòng đời ứng dụng để tránh xếp hàng trùng lặp.',
+      'Luôn dùng `enqueueUniqueWork` / `enqueueUniquePeriodicWork` kèm `ExistingWorkPolicy` / `ExistingPeriodicWorkPolicy` cho các tác vụ đồng bộ lặp lại hoặc kích hoạt từ vòng đời ứng dụng để tránh xếp hàng trùng lặp.',
     examTip:
-      'Tránh nhân bản Worker khi app mở nhiều lần -> nhớ cặp `enqueueUniqueWork` / `enqueueUniquePeriodicWork` + `ExistingWorkPolicy.KEEP`.',
+      'Tránh nhân bản Worker khi app mở nhiều lần -> nhớ cặp `enqueueUniqueWork` / `enqueueUniquePeriodicWork` + chính sách `KEEP` (hoặc `UPDATE`).',
   },
   {
     id: 'MAD-ASYNC-29',
@@ -697,6 +701,6 @@ WorkManager.getInstance(context).enqueue(request)`,
     theory:
       'Chuyển việc nặng sang Worker Thread chưa đủ để loại bỏ ANR nếu vẫn tồn tại tranh chấp khóa (Lock Contention) khiến Main Thread phải chờ khóa đang bị Worker Thread nắm giữ quá lâu.',
     examTip:
-      'ANR vẫn xảy ra dù việc nặng đã chạy ở Worker Thread -> nghi ngờ ngay **Lock Contention** (Main Thread phải chờ khóa mà Worker Thread đang giữ).',
+      'ANR vẫn xảy ra dù việc nặng đã chạy ở Worker Thread -> nghi ngờ ngay Lock Contention (Main Thread phải chờ khóa mà Worker Thread đang giữ).',
   },
 ];

@@ -40,6 +40,16 @@ describe('PTIT MAD Question Bank Integrity (360 questions)', () => {
       expect(q.explanation.trim().length, `Short explanation in ${q.id}`).toBeGreaterThanOrEqual(80);
       expect(q.theory.trim().length, `Short theory in ${q.id}`).toBeGreaterThanOrEqual(50);
       expect(q.examTip.trim().length, `Short examTip in ${q.id}`).toBeGreaterThanOrEqual(30);
+
+      const metaText = `${q.explanation} ${q.theory} ${q.examTip}`;
+      expect(
+        /(?:đáp án|phương án|lựa chọn)\s+[A-D](?![\p{L}\p{N}])/iu.test(metaText),
+        `Hardcoded option letter in ${q.id}`
+      ).toBe(false);
+      expect(
+        /\*\*[^*]+\*\*/.test(`${q.question} ${metaText} ${q.options.join(' ')}`),
+        `Raw markdown bold in ${q.id}`
+      ).toBe(false);
     }
   });
 

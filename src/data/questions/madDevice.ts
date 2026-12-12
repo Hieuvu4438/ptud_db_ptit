@@ -19,7 +19,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      'Thuộc tính `android:required="false"` báo với Google Play rằng camera không phải điều kiện bắt buộc để cài đặt ứng dụng, nhờ đó máy không có camera vẫn tải được và ứng dụng sẽ kiểm tra runtime qua `PackageManager`. Phương án A sai vì `<uses-feature>` không liên quan đến việc cấp quyền; phương án B sai vì thẻ này chỉ khai báo tính năng chứ không tắt phần cứng; phương án D là hành vi của `required="true"`.',
+      'Thuộc tính `android:required="false"` báo với Google Play rằng camera không phải điều kiện bắt buộc để cài đặt ứng dụng, nhờ đó máy không có camera vẫn tải được và ứng dụng sẽ kiểm tra runtime qua `PackageManager`. Thẻ `<uses-feature>` không liên quan đến việc cấp quyền runtime và cũng không tắt phần cứng camera; còn việc ẩn ứng dụng khỏi thiết bị không có camera là hành vi của `android:required="true"`.',
     theory:
       'Thẻ `<uses-feature>` giúp Google Play lọc thiết bị tương thích theo năng lực phần cứng (Device Capability); đặt `required="false"` khi tính năng là tùy chọn và kiểm tra lại bằng `hasSystemFeature()` lúc chạy.',
     examTip:
@@ -61,7 +61,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 3,
     explanation:
-      'Ủy quyền qua System Intent (`ACTION_IMAGE_CAPTURE` / `TakePicture`) hoặc Android Photo Picker cho phép ứng dụng hệ thống xử lý chụp/chọn ảnh và trả về URI kết quả mà ứng dụng của bạn không cần xin trực tiếp quyền `CAMERA` hay quyền đọc toàn bộ thư viện ảnh. Camera2 API (A) quá phức tạp cho nhu cầu đơn giản; xin quyền toàn bộ bộ nhớ (B) hay đọc trực tiếp `/DCIM` (C) vi phạm nguyên tắc đặc quyền tối thiểu và bị hạn chế bởi Scoped Storage.',
+      'Ủy quyền qua System Intent (`ACTION_IMAGE_CAPTURE` / `TakePicture`) hoặc Android Photo Picker cho phép ứng dụng hệ thống xử lý chụp/chọn ảnh và trả về URI kết quả mà ứng dụng của bạn không cần xin trực tiếp quyền `CAMERA` hay quyền đọc toàn bộ thư viện ảnh. Camera2 API quá phức tạp cho nhu cầu đơn giản; còn xin quyền toàn bộ bộ nhớ hay đọc trực tiếp `/DCIM` vi phạm nguyên tắc đặc quyền tối thiểu và bị hạn chế bởi Scoped Storage.',
     theory:
       'Khi không cần giao diện chụp tùy biến hay xử lý khung hình thời gian thực, ủy quyền qua System Intent hoặc Photo Picker là thực hành chuẩn giúp giảm quyền cần xin và tăng độ tin cậy với người dùng.',
     examTip:
@@ -82,7 +82,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      'GPS nhận tín hiệu trực tiếp từ các vệ tinh nên cho độ chính xác cao (thường vài mét) khi ở ngoài trời, nhưng cần thời gian chốt tín hiệu (TTFF), dễ bị suy hao trong nhà/tầng hầm và tiêu tốn pin cao hơn Wi-Fi/Cell. Phương án A mô tả ngược thực tế; phương án C sai vì phần cứng GPS nhận sóng vệ tinh độc lập với 4G/5G; phương án D là đặc điểm của định vị theo Cell Tower.',
+      'GPS nhận tín hiệu trực tiếp từ các vệ tinh nên cho độ chính xác cao (thường vài mét) khi ở ngoài trời, nhưng cần thời gian chốt tín hiệu (TTFF), dễ bị suy hao trong nhà/tầng hầm và tiêu tốn pin cao hơn Wi-Fi/Cell. Do đó mô tả GPS tốn pin cực thấp hay định vị tốt trong tầng hầm là ngược thực tế, phần cứng GPS nhận sóng vệ tinh độc lập không phụ thuộc 4G/5G, còn sai số vài kilômét chỉ xác định cấp thành phố là đặc điểm của định vị theo Cell Tower.',
     theory:
       'GPS cho độ chính xác cao ngoài trời nhưng hao pin và yếu trong nhà; Wi-Fi và Cell triangulation nhanh hơn, ít hao pin hơn và hoạt động tốt trong đô thị/trong nhà nhưng độ chính xác thấp hơn.',
     examTip:
@@ -103,7 +103,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      'Accelerometer đo gia tốc tuyến tính tác động lên thiết bị theo 3 trục tọa độ X, Y, Z (đơn vị m/s²), bao gồm cả gia tốc trọng trường (~9.81 m/s²), nên rất phù hợp cho tính năng phát hiện lắc máy (shake detection), đếm bước hoặc nhận diện tư thế nghiêng. Phương án A là Magnetometer; phương án B là Proximity Sensor; phương án D là Barometer.',
+      'Accelerometer đo gia tốc tuyến tính tác động lên thiết bị theo 3 trục tọa độ X, Y, Z (đơn vị m/s²), bao gồm cả gia tốc trọng trường (~9.81 m/s²), nên rất phù hợp cho tính năng phát hiện lắc máy (shake detection), đếm bước hoặc nhận diện tư thế nghiêng. Ngược lại, đo từ trường là nhiệm vụ của Magnetometer, đo khoảng cách khuôn mặt là Proximity Sensor, còn đo áp suất khí quyển là Barometer.',
     theory:
       'Accelerometer là cảm biến chuyển động đo gia tốc tuyến tính 3 trục (X, Y, Z) cộng thành phần trọng lực; nền tảng cho shake detection, step counting và nhận biết hướng đặt thiết bị.',
     examTip:
@@ -124,7 +124,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Gyroscope đo tốc độ quay (vận tốc góc, rad/s) quanh ba trục X, Y, Z nên phản hồi rất mượt với chuyển động xoay trong game, AR/VR hay chống rung camera; trong khi Accelerometer đo gia tốc thẳng (m/s²) chịu ảnh hưởng bởi trọng lực. Các phương án B, C, D đều mô tả sai nguyên lý vật lý vì cả hai đều là cảm biến MEMS 3 trục hoạt động hoàn toàn cục bộ không dùng GPS.',
+      'Gyroscope đo tốc độ quay (vận tốc góc, rad/s) quanh ba trục X, Y, Z nên phản hồi rất mượt với chuyển động xoay trong game, AR/VR hay chống rung camera; trong khi Accelerometer đo gia tốc thẳng (m/s²) chịu ảnh hưởng bởi trọng lực. Các phương án nhiễu còn lại đều mô tả sai nguyên lý vật lý vì cả hai đều là cảm biến MEMS 3 trục hoạt động hoàn toàn cục bộ, không dùng GPS và không đo tọa độ địa lý.',
     theory:
       'Gyroscope đo vận tốc góc (angular velocity — rad/s) quanh 3 trục, tối ưu cho theo dõi chuyển động xoay tức thời; Accelerometer đo gia tốc tuyến tính (m/s²) theo 3 trục.',
     examTip:
@@ -145,7 +145,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 3,
     explanation:
-      'Xin quyền đúng ngữ cảnh (Just-in-time) khi người dùng bấm nút ghi âm giúp họ hiểu ngay lý do ứng dụng cần Microphone, từ đó tăng tỷ lệ đồng ý và tránh gây nghi ngờ về quyền riêng tư. Xin đồng loạt lúc mở app (A, C) khiến người dùng khó hiểu và dễ từ chối; còn Background Service (B) không thể hiển thị hộp thoại xin Runtime Permission chuẩn theo UX.',
+      'Xin quyền đúng ngữ cảnh (Just-in-time) khi người dùng bấm nút ghi âm giúp họ hiểu ngay lý do ứng dụng cần Microphone, từ đó tăng tỷ lệ đồng ý và tránh gây nghi ngờ về quyền riêng tư. Xin đồng loạt lúc mở Splash Screen hoặc trước khi đăng nhập khiến người dùng khó hiểu và dễ từ chối; còn Background Service không thể hiển thị hộp thoại xin Runtime Permission trực tiếp theo chuẩn UX.',
     theory:
       'Nguyên tắc Least Privilege & Just-in-time Permission: chỉ khai báo quyền thật sự cần thiết và chỉ yêu cầu Runtime Permission tại đúng thời điểm người dùng tương tác với tính năng tương ứng.',
     examTip:
@@ -166,7 +166,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      'Cảm biến phần cứng như Accelerometer và Gyroscope không tự động tắt khi Activity mất tiêu điểm; nếu không hủy đăng ký listener trong `onPause()`/`onStop()`, luồng sự kiện tiếp tục chạy ngầm làm tiêu hao pin nghiêm trọng và rò rỉ tham chiếu Activity. Các phương án A, C, D đều sai vì `unregisterListener` chỉ ngừng nhận callback cảm biến chứ không xóa bộ nhớ, không thu hồi quyền hay chuyển sang GPS.',
+      'Cảm biến phần cứng như Accelerometer và Gyroscope không tự động tắt khi Activity mất tiêu điểm; nếu không hủy đăng ký listener trong `onPause()`/`onStop()`, luồng sự kiện tiếp tục chạy ngầm làm tiêu hao pin nghiêm trọng và rò rỉ tham chiếu Activity. Các phương án nhiễu còn lại đều sai vì `unregisterListener` chỉ ngừng nhận callback cảm biến chứ không xóa bộ nhớ, không thu hồi quyền hay chuyển sang GPS.',
     theory:
       'Mọi tài nguyên phần cứng (Sensor listener, Camera, Location updates) phải được gắn chặt với vòng đời UI: đăng ký khi cần hiển thị (`onResume`/`onStart`) và giải phóng ngay khi rời màn hình (`onPause`/`onStop`) để tối ưu pin.',
     examTip:
@@ -187,7 +187,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Từ Android 12+, hộp thoại quyền vị trí cho phép người dùng gạt chọn giữa "Precise" (vị trí chính xác vài mét) và "Approximate" (vị trí gần đúng bán kính khoảng vài trăm mét đến ~3km). Phương án B sai vì quyền chạy nền luôn phải xin tách biệt; phương án C mô tả sai cơ chế One-time permission (theo phiên sử dụng, không phải 1 lần trọn đời); phương án D không hợp lý về mặt kỹ thuật.',
+      'Từ Android 12+, hộp thoại quyền vị trí cho phép người dùng gạt chọn giữa "Precise" (vị trí chính xác vài mét) và "Approximate" (vị trí gần đúng bán kính khoảng vài trăm mét đến ~3km). Quyền vị trí chạy nền (`ACCESS_BACKGROUND_LOCATION`) luôn phải xin tách biệt chứ không tự cấp kèm, cơ chế One-time permission chỉ cấp tạm theo phiên sử dụng chứ không giới hạn một lần trọn đời, còn con quay hồi chuyển không thể thay thế định vị địa lý.',
     theory:
       'Android phân biệt `ACCESS_COARSE_LOCATION` (vị trí gần đúng theo mạng/Wi-Fi) và `ACCESS_FINE_LOCATION` (vị trí chính xác theo GPS + cảm biến); từ Android 12+ người dùng có quyền hạ xuống Approximate dù app xin Fine.',
     examTip:
@@ -208,7 +208,7 @@ export const MAD_DEVICE_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      'Graceful Degradation (suy giảm nhẹ nhàng) nghĩa là khi một quyền bị từ chối, chỉ tính năng phụ thuộc quyền đó bị vô hiệu hóa kèm phương án thay thế (như nhập mã/tìm bằng chữ) hoặc thông báo giải thích, còn phần còn lại của ứng dụng vẫn dùng bình thường. Đóng app (A) hay spam hộp thoại (B) gây trải nghiệm rất tệ và vi phạm hướng dẫn của Google Play/App Store; phương án D là bất khả thi do cơ chế sandbox của OS.',
+      'Graceful Degradation (suy giảm nhẹ nhàng) nghĩa là khi một quyền bị từ chối, chỉ tính năng phụ thuộc quyền đó bị vô hiệu hóa kèm phương án thay thế (như nhập mã/tìm bằng chữ) hoặc thông báo giải thích, còn phần còn lại của ứng dụng vẫn dùng bình thường. Đóng đột ngột ứng dụng hay spam hộp thoại xin quyền liên tục gây trải nghiệm rất tệ và vi phạm hướng dẫn của Google Play/App Store; còn việc gọi API ẩn mở camera không cần đồng ý là bất khả thi do cơ chế sandbox của hệ điều hành.',
     theory:
       'Khi Runtime Permission bị Denied, ứng dụng phải áp dụng Graceful Degradation: không crash, không ép thoát app, giải thích rõ giá trị của quyền và cung cấp luồng dự phòng nếu có.',
     examTip:
@@ -235,7 +235,7 @@ if (!hasCamera) {
     ],
     correctIndex: 3,
     explanation:
-      '`PackageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)` kiểm tra năng lực phần cứng thiết bị (có camera trước, sau hoặc camera ngoài hay không) tại thời điểm chạy; nếu không có, ứng dụng chuyển sang luồng nhập mã thủ công. Phương án A sai vì kiểm tra quyền dùng `ContextCompat.checkSelfPermission()`; phương án B và C không liên quan đến `FEATURE_CAMERA_ANY`.',
+      '`PackageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)` kiểm tra năng lực phần cứng thiết bị (có camera trước, sau hoặc camera ngoài hay không) tại thời điểm chạy; nếu không có, ứng dụng chuyển sang luồng nhập mã thủ công. Việc kiểm tra trạng thái quyền `CAMERA` phải dùng `ContextCompat.checkSelfPermission()`, còn trạng thái ứng dụng Camera mặc định hay cảm biến ánh sáng đều không liên quan đến `FEATURE_CAMERA_ANY`.',
     theory:
       'Kiểm tra Device Capability tại runtime bằng `PackageManager.hasSystemFeature()` giúp ứng dụng thích nghi linh hoạt trên các thiết bị thiếu phần cứng đặc thù (như máy tính bảng không camera sau, Chromebook, Android TV).',
     examTip:
@@ -256,7 +256,7 @@ if (!hasCamera) {
     ],
     correctIndex: 1,
     explanation:
-      'CameraX (Android) và AVFoundation (iOS) là lựa chọn bắt buộc khi cần kiểm soát luồng preview nhúng trực tiếp trong UI, vẽ khung ngắm overlay (scan QR, eKYC, AR) hoặc nhận từng frame qua `ImageAnalysis` theo thời gian thực — và điều này đòi hỏi xin Runtime Permission `CAMERA`. Các nhu cầu chụp tĩnh (A), giảm quyền (C) hay chọn ảnh sẵn (D) nên dùng System Intent hoặc Photo Picker.',
+      'CameraX (Android) và AVFoundation (iOS) là lựa chọn bắt buộc khi cần kiểm soát luồng preview nhúng trực tiếp trong UI, vẽ khung ngắm overlay (scan QR, eKYC, AR) hoặc nhận từng frame qua `ImageAnalysis` theo thời gian thực — và điều này đòi hỏi xin Runtime Permission `CAMERA`. Ngược lại, các nhu cầu chụp ảnh tĩnh đơn giản, hạn chế hộp thoại xin quyền hay chỉ chọn ảnh có sẵn trong thư viện đều nên dùng System Intent hoặc Photo Picker.',
     theory:
       'Chọn chiến lược Camera theo yêu cầu nghiệp vụ: System Intent/Photo Picker cho tác vụ chụp/chọn đơn giản (không cần quyền `CAMERA`); CameraX/AVFoundation cho custom preview, real-time image analysis và điều khiển sâu.',
     examTip:
@@ -277,7 +277,7 @@ if (!hasCamera) {
     ],
     correctIndex: 2,
     explanation:
-      '`FusedLocationProviderClient` (thuộc Google Play Services) cung cấp một API thống nhất, tự động kết hợp nhiều nguồn tín hiệu (GPS, Wi-Fi, mạng di động, cảm biến chuyển động) theo mức ưu tiên (`Priority`) mà ứng dụng yêu cầu để vừa chính xác vừa tiết kiệm pin. Nó vẫn bắt buộc xin quyền Location (A sai), không chỉ dùng GPS (B sai) và không phải dịch vụ tải bản đồ (D sai).',
+      '`FusedLocationProviderClient` (thuộc Google Play Services) cung cấp một API thống nhất, tự động kết hợp nhiều nguồn tín hiệu (GPS, Wi-Fi, mạng di động, cảm biến chuyển động) theo mức ưu tiên (`Priority`) mà ứng dụng yêu cầu để vừa chính xác vừa tiết kiệm pin. API này vẫn bắt buộc xin quyền Location, không chỉ dùng duy nhất GPS và không phải dịch vụ lưu trữ bản đồ ngoại tuyến.',
     theory:
       'Fused Location Provider là giải pháp khuyến nghị chuẩn trên Android: trừu tượng hóa việc chọn provider (GPS/Network) và tự động tối ưu pin bằng cách chia sẻ/hợp nhất dữ liệu vị trí cấp hệ thống.',
     examTip:
@@ -374,7 +374,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 2,
     explanation:
-      'Gia tốc kế thô luôn bao gồm gia tốc trọng trường `g ≈ 9.81 m/s²` phân bố trên 3 trục tùy theo góc nghiêng của máy. Để đo gia tốc chuyển động thực sự khi người dùng lắc máy, cần trừ thành phần trọng lực bằng bộ lọc thông cao (high-pass filter) hoặc sử dụng trực tiếp cảm biến ảo `TYPE_LINEAR_ACCELERATION` (vốn đã được hệ thống tách trọng lực sẵn). Phương án B sai vì khi cầm máy nghiêng, trọng lực chiếu lên cả 3 trục.',
+      'Gia tốc kế thô luôn bao gồm gia tốc trọng trường `g ≈ 9.81 m/s²` phân bố trên 3 trục tùy theo góc nghiêng của máy. Để đo gia tốc chuyển động thực sự khi người dùng lắc máy, cần trừ thành phần trọng lực bằng bộ lọc thông cao (high-pass filter) hoặc sử dụng trực tiếp cảm biến ảo `TYPE_LINEAR_ACCELERATION` (vốn đã được hệ thống tách trọng lực sẵn). Việc chỉ đọc trục X cũng sai vì khi cầm máy nghiêng, trọng lực chiếu lên cả 3 trục, còn chia cho 100 hay dùng Proximity Sensor đều sai về nguyên lý.',
     theory:
       'Công thức cơ bản: `Linear Acceleration = Raw Accelerometer - Gravity`. Có thể tách trọng lực bằng low-pass/high-pass filter hoặc dùng `Sensor.TYPE_LINEAR_ACCELERATION`.',
     examTip:
@@ -465,7 +465,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 0,
     explanation:
-      '`PRIORITY_BALANCED_POWER_ACCURACY` cho độ chính xác cấp khu phố (~100m), chủ yếu dựa vào Wi-Fi và Cell Tower nên tiết kiệm pin hơn rất nhiều so với `PRIORITY_HIGH_ACCURACY` (GPS). Kết hợp chu kỳ 60 giây và khoảng cách tối thiểu 100m giúp loại bỏ các lần đánh thức không cần thiết — lý tưởng cho tìm quán ăn/thời tiết lân cận, không phù hợp cho dẫn đường turn-by-turn thời gian thực (B).',
+      '`PRIORITY_BALANCED_POWER_ACCURACY` cho độ chính xác cấp khu phố (~100m), chủ yếu dựa vào Wi-Fi và Cell Tower nên tiết kiệm pin hơn rất nhiều so với `PRIORITY_HIGH_ACCURACY` (GPS). Kết hợp chu kỳ 60 giây và khoảng cách tối thiểu 100m giúp loại bỏ các lần đánh thức không cần thiết — lý tưởng cho tìm quán ăn/thời tiết lân cận, không phù hợp cho dẫn đường turn-by-turn thời gian thực, đồng thời cũng không tắt Wi-Fi hay chặn cập nhật khi cắm sạc.',
     theory:
       'Tối ưu pin với LocationRequest bằng 3 đòn bẩy: chọn `Priority` phù hợp (Balanced thay vì High Accuracy khi không cần từng mét), kéo dài interval cập nhật và đặt `minUpdateDistanceMeters`.',
     examTip:
@@ -486,7 +486,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 2,
     explanation:
-      'Geofencing API cho phép ứng dụng đăng ký vùng địa lý (tọa độ tâm + bán kính) với hệ điều hành/Google Play Services; hệ thống sẽ tự điều chỉnh tần suất kiểm tra theo khoảng cách và trạng thái di chuyển (chỉ đánh thức ứng dụng qua PendingIntent khi thực sự đi vào/ra vùng), nhờ đó tiết kiệm pin vượt trội so với việc app tự polling GPS mỗi 5 giây. Geofencing vẫn cần quyền Location (A sai) và hoạt động dựa trên kết hợp tọa độ mạng/GPS (B, D sai).',
+      'Geofencing API cho phép ứng dụng đăng ký vùng địa lý (tọa độ tâm + bán kính) với hệ điều hành/Google Play Services; hệ thống sẽ tự điều chỉnh tần suất kiểm tra theo khoảng cách và trạng thái di chuyển (chỉ đánh thức ứng dụng qua PendingIntent khi thực sự đi vào/ra vùng), nhờ đó tiết kiệm pin vượt trội so với việc app tự polling GPS mỗi 5 giây. Geofencing vẫn bắt buộc xin quyền Location, hoạt động dựa trên kết hợp tọa độ mạng/GPS chứ không chỉ dùng Bluetooth, và GPS hoàn toàn đo được khoảng cách chính xác tới vài mét.',
     theory:
       'Geofencing là cơ chế hướng sự kiện (event-driven) ở cấp hệ thống để phát hiện vào/ra khu vực địa lý, thay thế hiệu quả cho GPS polling liên tục nhằm bảo vệ thời lượng pin.',
     examTip:
@@ -507,7 +507,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 0,
     explanation:
-      'Điểm mạnh cốt lõi của CameraX là khả năng nhận thức vòng đời (Lifecycle-aware): khi gắn các use case (`Preview`, `ImageCapture`, `ImageAnalysis`) qua `bindToLifecycle()`, CameraX tự khởi chạy camera lúc màn hình active và tự động giải phóng phần cứng ngay khi màn hình dừng/hủy, đồng thời xử lý sẵn nhiều lỗi tương thích phần cứng giữa các hãng máy. Các phương án B, C, D đều sai với chức năng của CameraX.',
+      'Điểm mạnh cốt lõi của CameraX là khả năng nhận thức vòng đời (Lifecycle-aware): khi gắn các use case (`Preview`, `ImageCapture`, `ImageAnalysis`) qua `bindToLifecycle()`, CameraX tự khởi chạy camera lúc màn hình active và tự động giải phóng phần cứng ngay khi màn hình dừng/hủy, đồng thời xử lý sẵn nhiều lỗi tương thích phần cứng giữa các hãng máy. Các phương án nhiễu còn lại đều sai vì CameraX vẫn yêu cầu quyền `CAMERA`, không cho phép nhiều app cùng chiếm độc quyền ống kính/flash và không tự động tải ảnh lên đám mây.',
     theory:
       'CameraX xây dựng trên nền Camera2 nhưng cung cấp API Lifecycle-aware (`bindToLifecycle`) và xử lý nhất quán sự phân mảnh phần cứng thiết bị, giúp giảm rò rỉ tài nguyên và hao pin.',
     examTip:
@@ -562,7 +562,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 1,
     explanation:
-      'Doze Mode và giới hạn Background Location (Android 8+) hạn chế rất chặt việc lấy vị trí ở chế độ nền (chỉ vài lần mỗi giờ). Đối với tác vụ người dùng chủ động khởi tạo và nhận biết rõ như ghi lộ trình chạy bộ, giải pháp chuẩn là dùng Foreground Service với `foregroundServiceType="location"` kèm Notification hiển thị rõ ràng, và phải gọi `stopSelf()` ngay khi buổi tập kết thúc để không lãng phí pin. Các cách A, C bị OS chặn/hủy hoặc hao pin cực độ; cách D vi phạm chính sách Google Play về miễn trừ tối ưu pin.',
+      'Doze Mode và giới hạn Background Location (Android 8+) hạn chế rất chặt việc lấy vị trí ở chế độ nền (chỉ vài lần mỗi giờ). Đối với tác vụ người dùng chủ động khởi tạo và nhận biết rõ như ghi lộ trình chạy bộ, giải pháp chuẩn là dùng Foreground Service với `foregroundServiceType="location"` kèm Notification hiển thị rõ ràng, và phải gọi `stopSelf()` ngay khi buổi tập kết thúc để không lãng phí pin. Dùng Background Service ẩn kèm WakeLock vĩnh viễn hay gọi `Activity.recreate()` liên tục đều bị OS chặn/hủy hoặc hao pin cực độ; còn ép người dùng tắt hoàn toàn chế độ tiết kiệm pin vi phạm chính sách Google Play về miễn trừ tối ưu pin.',
     theory:
       'Doze Mode trì hoãn wakelock, alarm và GPS nền để bảo vệ pin; tác vụ theo dõi vị trí liên tục do người dùng chủ động bật phải chạy trong Foreground Service (`foregroundServiceType="location"`) có Notification minh bạch.',
     examTip:
@@ -667,7 +667,7 @@ sensorManager.registerListener(
     ],
     correctIndex: 1,
     explanation:
-      'Ba lỗi trong phương án B tạo thành "thảm họa tiêu hao pin" điển hình trên di động: (1) ép chip GPS chạy `PRIORITY_HIGH_ACCURACY` mỗi 1 giây liên tục kể cả lúc tài xế dừng chờ, (2) giữ `PARTIAL_WAKE_LOCK` ngăn CPU vào trạng thái ngủ sâu, và (3) đăng ký Accelerometer ở tần suất `FASTEST` không gắn vòng đời hủy ở `onPause()`. Ngược lại, các phương án A, C và D đều là những thực hành tốt giúp tiết kiệm pin.',
+      'Tổ hợp ba lỗi trong phương án đúng tạo thành "thảm họa tiêu hao pin" điển hình trên di động: (1) ép chip GPS chạy `PRIORITY_HIGH_ACCURACY` mỗi 1 giây liên tục kể cả lúc tài xế dừng chờ, (2) giữ `PARTIAL_WAKE_LOCK` ngăn CPU vào trạng thái ngủ sâu, và (3) đăng ký Accelerometer ở tần suất `FASTEST` không gắn vòng đời hủy ở `onPause()`. Ngược lại, các phương án nhiễu còn lại (dùng `PRIORITY_BALANCED_POWER_ACCURACY`, Geofencing, CameraX `bindToLifecycle()`, hay batching với `maxReportLatencyUs`) đều là những thực hành tốt giúp tiết kiệm pin.',
     theory:
       'Ba nguồn hao pin lớn nhất liên quan phần cứng di động là: GPS tần suất cao liên tục, WakeLock không được giải phóng ngăn CPU ngủ, và Sensor/Camera không hủy đăng ký theo vòng đời.',
     examTip:

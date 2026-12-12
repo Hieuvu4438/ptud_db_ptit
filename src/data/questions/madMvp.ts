@@ -208,7 +208,7 @@ so that [tôi không bị quên giờ thi và có thời gian chuẩn bị tài 
     ],
     correctIndex: 2,
     explanation:
-      'Vòng lặp Build – Measure – Learn nhấn mạnh tốc độ học hỏi có kiểm chứng (Validated Learning): xây dựng nhanh phiên bản đủ dùng (MVP), đo lường phản ứng thực của người dùng (Measure) và rút ra quyết định giữ nguyên hướng hay chuyển hướng (Learn). Mục tiêu không phải viết thật nhiều code, xây sẵn mọi hệ thống nội bộ hay chau chuốt hiệu ứng phức tạp khi giả thuyết cốt lõi chưa được xác thực.',
+      'Vòng lặp Build – Measure – Learn nhấn mạnh tốc độ học hỏi có kiểm chứng (Validated Learning): xây dựng nhanh phiên bản đủ dùng (MVP), đo lường phản ứng thực của người dùng (Measure) và rút ra quyết định giữ nguyên hướng hay chuyển hướng (Learn). Mục tiêu không phải viết thật nhiều code, xây sẵn mọi hệ thống nội bộ hay trau chuốt hiệu ứng phức tạp khi giả thuyết cốt lõi chưa được xác thực.',
     theory:
       'Trong Lean Startup, thành công của MVP được đo bằng tốc độ và chất lượng bài học kiểm chứng thu được qua chu trình Build – Measure – Learn.',
     examTip:
@@ -335,20 +335,20 @@ US-04: Là chủ quán, tôi muốn xuất báo cáo doanh thu ngày ra tệp CS
     keywords: ['Priority', 'Feature', 'MVP'],
     question:
       'Nhóm phát triển áp dụng mô hình tính điểm RICE = (Reach × Impact × Confidence) / Effort để sắp xếp thứ tự ưu tiên cho 4 tính năng ứng viên của MVP như bảng sau. Tính năng nào có điểm RICE cao nhất và nên được ưu tiên làm trước?',
-    codeSnippet: `Tính năng                | Reach | Impact | Confidence | Effort (tuần-người)
-A. Đăng nhập nhanh OTP   | 1000  |   3    |    90%     |        2
-B. Đổi giao diện 5 màu   |  800  |   1    |    80%     |        2
-C. Đặt lịch khám 1 chạm  | 1200  |   3    |    80%     |        1.5
-D. Trợ lý AI tư vấn bệnh |  500  |   3    |    40%     |        6`,
+    codeSnippet: `Tính năng                 | Reach | Impact | Confidence | Effort (tuần-người)
+F1. Đăng nhập nhanh OTP   | 1000  |   3    |    90%     |        2
+F2. Đổi giao diện 5 màu   |  800  |   1    |    80%     |        2
+F3. Đặt lịch khám 1 chạm  | 1200  |   3    |    80%     |        1.5
+F4. Trợ lý AI tư vấn bệnh |  500  |   3    |    40%     |        6`,
     options: [
-      'Tính năng A (Đăng nhập nhanh OTP) với điểm RICE = 1350',
-      'Tính năng B (Đổi giao diện 5 màu) với điểm RICE = 320',
-      'Tính năng D (Trợ lý AI tư vấn bệnh) với điểm RICE = 100',
-      'Tính năng C (Đặt lịch khám 1 chạm) với điểm RICE = 1920',
+      'Tính năng F1 (Đăng nhập nhanh OTP) với điểm RICE = 1350',
+      'Tính năng F2 (Đổi giao diện 5 màu) với điểm RICE = 320',
+      'Tính năng F4 (Trợ lý AI tư vấn bệnh) với điểm RICE = 100',
+      'Tính năng F3 (Đặt lịch khám 1 chạm) với điểm RICE = 1920',
     ],
     correctIndex: 3,
     explanation:
-      'Áp dụng công thức RICE = (Reach × Impact × Confidence) / Effort: A = (1000 × 3 × 0.9) / 2 = 1350; B = (800 × 1 × 0.8) / 2 = 320; C = (1200 × 3 × 0.8) / 1.5 = 2880 / 1.5 = 1920; D = (500 × 3 × 0.4) / 6 = 100. Tính năng C đạt điểm cao nhất (1920) nhờ lượng người tiếp cận lớn, tác động cao, độ tự tin tốt và công sức triển khai thấp, rất phù hợp để ưu tiên trong MVP.',
+      'Áp dụng công thức RICE = (Reach × Impact × Confidence) / Effort: F1 = (1000 × 3 × 0.9) / 2 = 1350; F2 = (800 × 1 × 0.8) / 2 = 320; F3 = (1200 × 3 × 0.8) / 1.5 = 2880 / 1.5 = 1920; F4 = (500 × 3 × 0.4) / 6 = 100. Tính năng F3 (Đặt lịch khám 1 chạm) đạt điểm cao nhất (1920) nhờ lượng người tiếp cận lớn, tác động cao, độ tự tin tốt và công sức triển khai thấp, rất phù hợp để ưu tiên trong MVP.',
     theory:
       'Mô hình RICE giúp định lượng Priority khách quan bằng cách cân bằng giữa giá trị kỳ vọng (Reach × Impact × Confidence) với chi phí triển khai (Effort).',
     examTip:
@@ -574,25 +574,25 @@ D. Trợ lý AI tư vấn bệnh |  500  |   3    |    40%     |        6`,
     difficulty: 'hard',
     keywords: ['User Story', 'Backlog', 'Priority'],
     question:
-      'Một Epic trong Backlog là "Quản lý tìm kiếm và lọc khóa học trực tuyến" quá lớn để hoàn thành trong một Sprint. Dựa vào hai phương án tách nhỏ dưới đây, tại sao Phương án B được ưu tiên hơn trong Agile?',
-    codeSnippet: `Phương án A (Tách ngang theo tầng kỹ thuật):
+      'Một Epic trong Backlog là "Quản lý tìm kiếm và lọc khóa học trực tuyến" quá lớn để hoàn thành trong một Sprint. Dựa vào hai cách tách nhỏ dưới đây, tại sao Cách 2 được ưu tiên hơn trong Agile?',
+    codeSnippet: `Cách 1 (Tách ngang theo tầng kỹ thuật):
 - Story 1: Thiết kế bảng Database và đánh chỉ mục tìm kiếm
 - Story 2: Viết toàn bộ REST API tìm kiếm và lọc
 - Story 3: Thiết kế giao diện màn hình tìm kiếm trên Android/iOS
 
-Phương án B (Tách dọc theo lát cắt giá trị - Vertical Slice):
+Cách 2 (Tách dọc theo lát cắt giá trị - Vertical Slice):
 - Story 1: Người dùng tìm khóa học theo từ khóa tiêu đề (gồm đủ UI + API + DB)
 - Story 2: Người dùng lọc kết quả theo danh mục môn học (gồm đủ UI + API + DB)
 - Story 3: Người dùng sắp xếp kết quả theo mức độ phổ biến (gồm đủ UI + API + DB)`,
     options: [
-      'Vì Phương án B giúp lập trình viên backend và lập trình viên mobile không cần giao tiếp với nhau trong suốt Sprint',
-      'Vì Phương án B giảm tổng số dòng mã cần viết xuống chỉ còn một phần ba so với Phương án A',
-      'Vì Phương án B chỉ yêu cầu kiểm thử ở tầng giao diện mà không cần kiểm thử cơ sở dữ liệu hay API',
-      'Vì mỗi Story trong Phương án B đều tạo ra một phần tính năng hoàn chỉnh có thể demo, kiểm thử end-to-end và mang lại giá trị độc lập cho người dùng (đạt tiêu chí Valuable của INVEST)',
+      'Vì Cách 2 giúp lập trình viên backend và lập trình viên mobile không cần giao tiếp với nhau trong suốt Sprint',
+      'Vì Cách 2 giảm tổng số dòng mã cần viết xuống chỉ còn một phần ba so với Cách 1',
+      'Vì Cách 2 chỉ yêu cầu kiểm thử ở tầng giao diện mà không cần kiểm thử cơ sở dữ liệu hay API',
+      'Vì mỗi Story trong Cách 2 đều tạo ra một phần tính năng hoàn chỉnh có thể demo, kiểm thử end-to-end và mang lại giá trị độc lập cho người dùng (đạt tiêu chí Valuable của INVEST)',
     ],
     correctIndex: 3,
     explanation:
-      'Tách dọc (Vertical Slicing) như Phương án B đảm bảo sau mỗi Story hoàn thành, người dùng hoặc Product Owner đã có thể trải nghiệm trực tiếp một giá trị thực (ví dụ tìm theo từ khóa chạy thông suốt từ UI xuống DB), dễ dàng phát hiện lỗi tích hợp sớm và linh hoạt ưu tiên/dừng lại ở phạm vi MVP. Ngược lại, tách ngang (Horizontal Slicing) theo tầng kỹ thuật khiến các Story riêng lẻ không mang lại giá trị sử dụng nào cho đến khi tất cả hoàn thành, tăng rủi ro tích hợp vào phút chót.',
+      'Tách dọc (Vertical Slicing) như Cách 2 đảm bảo sau mỗi Story hoàn thành, người dùng hoặc Product Owner đã có thể trải nghiệm trực tiếp một giá trị thực (ví dụ tìm theo từ khóa chạy thông suốt từ UI xuống DB), dễ dàng phát hiện lỗi tích hợp sớm và linh hoạt ưu tiên/dừng lại ở phạm vi MVP. Ngược lại, tách ngang (Horizontal Slicing) theo tầng kỹ thuật khiến các Story riêng lẻ không mang lại giá trị sử dụng nào cho đến khi tất cả hoàn thành, tăng rủi ro tích hợp vào phút chót.',
     theory:
       'Story Splitting chuẩn Agile luôn ưu tiên Vertical Slice (đi xuyên các tầng UI – Logic – Data cho một kịch bản hẹp) để mỗi User Story giữ trọn tiêu chí Valuable và Testable trong INVEST.',
     examTip:

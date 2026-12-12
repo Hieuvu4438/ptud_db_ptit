@@ -41,7 +41,7 @@ export const MAD_FLOW_QUESTIONS: readonly Question[] = [
     theory:
       'Chuyển ứng dụng sang Background kích hoạt onPause() -> onStop(); Activity chuyển sang trạng thái Stopped nhưng tiến trình vẫn có thể tồn tại trong RAM.',
     examTip:
-      'Nhấn Home KHÔNG gọi onDestroy() ngay lập tức — chỉ nhấn Back (hoặc finish()) mới kết thúc Activity.',
+      'Nhấn Home KHÔNG gọi onDestroy() ngay lập tức — chỉ khi Activity kết thúc (gọi finish() hoặc nhấn Back ở màn hình con; từ Android 12+ nhấn Back ở root Activity cũng đưa ứng dụng xuống nền) mới đi tới onDestroy().',
   },
   {
     id: 'MAD-FLOW-03',
@@ -231,11 +231,11 @@ override fun onStop() {
       'Camera sẽ không bao giờ khởi động được vì phải khởi tạo bắt buộc trong onCreate()',
       'Hệ thống luôn ném ngoại lệ IllegalStateException vì onStop() không được phép giải phóng phần cứng',
       'Khi ứng dụng xuống nền, onStop() không được gọi nên camera vẫn hoạt động vĩnh viễn',
-      'Việc khởi động ở onResume() nhưng giải phóng ở onStop() là bất đối xứng; khi mất focus trong Multi-Window (chỉ gọi onPause()), ứng dụng vẫn giữ khóa Camera khiến ứng dụng khác không dùng được',
+      'Việc khởi động ở onResume() nhưng giải phóng ở onStop() là bất đối xứng; khi màn hình bị hộp thoại che một phần hoặc rơi vào trạng thái Paused (chỉ gọi onPause() mà chưa gọi onStop()), ứng dụng vẫn giữ khóa Camera và dễ gọi khởi động lặp khi quay lại onResume()',
     ],
     correctIndex: 3,
     explanation:
-      'Nguyên tắc chuẩn của Android Lifecycle là khởi tạo và giải phóng tài nguyên theo cặp đối xứng: mở ở onResume() thì đóng ở onPause(), hoặc mở ở onStart() thì đóng ở onStop(). Với tài nguyên độc quyền như Camera, nếu chỉ giải phóng ở onStop() thì khi ứng dụng ở chế độ Multi-Window mất focus (chỉ vào onPause() mà vẫn hiển thị nên chưa vào onStop()), camera bị chiếm giữ bất hợp lý và nếu mở lại từ onPause() -> onResume() có thể gọi startCameraPreview() hai lần.',
+      'Nguyên tắc chuẩn của Android Lifecycle là khởi tạo và giải phóng tài nguyên theo cặp đối xứng: mở ở onResume() thì đóng ở onPause(), hoặc mở ở onStart() thì đóng ở onStop(). Với tài nguyên độc quyền như Camera, nếu chỉ giải phóng ở onStop() thì khi hộp thoại bán trong suốt che một phần màn hình hoặc Activity bị Paused trong Multi-Window (chỉ vào onPause() mà vẫn hiển thị nên chưa vào onStop()), camera vẫn bị chiếm giữ bất hợp lý và khi quay lại onResume() có thể gọi startCameraPreview() hai lần. (Trên Android 10+ Multi-Resume, cần theo dõi thêm onTopResumedActivityChanged() cho tài nguyên độc quyền như Camera.)',
     theory:
       'Luôn ghép cặp khởi tạo/giải phóng tài nguyên đối xứng theo vòng đời (onResume/onPause cho tài nguyên cần focus độc quyền, onStart/onStop cho tài nguyên hiển thị).',
     examTip:
@@ -625,7 +625,7 @@ fun SearchBar(
     difficulty: 'hard',
     keywords: ['Lifecycle', 'Background', 'State Management'],
     question:
-      'Trong đoạn mã Activity/Fragment Android dưới đây, lý do kỹ thuật cốt lõi khiến ta phải bọc `collect` bên trong `repeatOnLifecycle(Lifecycle.State.STARTED)` thay vì gọi trực tiếp `lifecycleScope.launch { viewModel.uiState.collect { ... } }` là gì?',
+      'Trong đoạn mã Activity Android dưới đây, lý do kỹ thuật cốt lõi khiến ta phải bọc `collect` bên trong `repeatOnLifecycle(Lifecycle.State.STARTED)` thay vì gọi trực tiếp `lifecycleScope.launch { viewModel.uiState.collect { ... } }` là gì?',
     codeSnippet: `lifecycleScope.launch {
     repeatOnLifecycle(Lifecycle.State.STARTED) {
         viewModel.uiState.collect { state ->
@@ -645,7 +645,7 @@ fun SearchBar(
     theory:
       'Sử dụng `repeatOnLifecycle(Lifecycle.State.STARTED)` (hoặc `collectAsStateWithLifecycle()` trong Compose) để chỉ thu thập Flow khi giao diện đang hiển thị ở Foreground và tự động ngừng khi xuống Background.',
     examTip:
-      'Collect StateFlow an toàn vòng đời: View dùng `repeatOnLifecycle(STARTED)`, Compose dùng `collectAsStateWithLifecycle()`.',
+      'Collect StateFlow an toàn vòng đời: Activity dùng `lifecycleScope` + `repeatOnLifecycle(STARTED)`, Fragment dùng `viewLifecycleOwner.lifecycleScope`, Compose dùng `collectAsStateWithLifecycle()`.',
   },
   {
     id: 'MAD-FLOW-29',

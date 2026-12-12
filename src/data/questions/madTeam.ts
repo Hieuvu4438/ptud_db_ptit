@@ -566,7 +566,7 @@ git push --force-with-lease origin feature/payment`,
     difficulty: 'hard',
     keywords: ['Merge', 'Conflict', 'Test', 'CI/CD'],
     question:
-      'Nhánh A đổi tên tham số và chữ ký hàm calculateDiscount(price, tier) trong tệp Pricing.kt, còn nhánh B ở tệp CheckoutViewModel.kt vừa thêm lệnh gọi mới tới hàm calculateDiscount(price) cũ. Khi gộp hai nhánh, Git báo Merge thành công không có Conflict văn bản nhưng ứng dụng lại hỏng. Hiện tượng này gọi là gì và cơ chế nào phát hiện hiệu quả nhất?',
+      'Nhánh feature/pricing thay đổi chữ ký hàm calculateDiscount(price) thành calculateDiscount(price, tier) trong tệp Pricing.kt, còn nhánh feature/checkout ở tệp CheckoutViewModel.kt vừa thêm lệnh gọi mới tới hàm calculateDiscount(price) cũ. Khi gộp hai nhánh, Git báo Merge thành công không có Conflict văn bản nhưng ứng dụng lại hỏng. Hiện tượng này gọi là gì và cơ chế nào phát hiện hiệu quả nhất?',
     options: [
       'Gọi là Fast-Forward Error; chỉ có thể phát hiện bằng cách tắt tính năng tự động gộp của Git và luôn sửa mọi tệp bằng tay.',
       'Gọi là Binary Conflict; được xử lý triệt để bằng cách bổ sung tệp Pricing.kt vào danh sách .gitignore.',

@@ -92,6 +92,14 @@ for (const q of ALL_QUESTIONS) {
     fail(`Question ${q.id} examTip too short (${q.examTip.trim().length} chars)`);
   }
 
+  const combinedMeta = `${q.explanation} ${q.theory} ${q.examTip}`;
+  if (/(?:đáp án|phương án|lựa chọn)\s+[A-D](?![\p{L}\p{N}])/iu.test(combinedMeta)) {
+    fail(`Question ${q.id} contains hardcoded option-letter reference (not shuffle-safe)`);
+  }
+  if (/\*\*[^*]+\*\*/.test(`${q.question} ${combinedMeta} ${q.options.join(' ')}`)) {
+    fail(`Question ${q.id} contains raw Markdown **bold** syntax`);
+  }
+
   topicCounts.set(q.topicId, (topicCounts.get(q.topicId) ?? 0) + 1);
 
   const topicKwMap = keywordCounts.get(q.topicId);

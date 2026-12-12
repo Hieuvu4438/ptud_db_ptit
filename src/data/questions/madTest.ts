@@ -249,7 +249,7 @@ fun shippingFee_boundaryValues_returnsExpectedFee() {
     difficulty: 'medium',
     keywords: ['Mock', 'Unit Test', 'Assertion'],
     question:
-      'Trong đoạn Unit Test sử dụng thư viện MockK dưới đây, dòng lệnh `coVerify(exactly = 1) { orderApi.submitOrder(request) }` dùng để kiểm chứng điều gì?',
+      'Trong đoạn Unit Test sử dụng thư viện MockK dưới đây, dòng lệnh `coVerify(exactly = 1) { orderApi.submitOrder(sampleRequest) }` dùng để kiểm chứng điều gì?',
     codeSnippet: `@Test
 fun placeOrder_validRequest_submitsOnceToRemoteApi() = runTest {
     val orderApi = mockk<OrderApi>()
@@ -653,7 +653,7 @@ class CartTest {
     difficulty: 'hard',
     keywords: ['Integration Test', 'Repository Test', 'Mock'],
     question:
-      'Trong một dự án Android dùng Retrofit + Moshi/Gson và Room, toàn bộ Unit Test cho `ProductRepository` (dùng Mock cho cả `ProductApi` và `ProductDao`) đều PASS, nhưng khi chạy thật ứng dụng bị crash do trường JSON từ API đổi tên từ `price_vnd` sang `priceVnd` và câu lệnh SQL bị sai tên cột. Bài kiểm thử nào sẽ bắt được đồng thời hai lỗi này ngay trên môi trường kiểm thử cục bộ?',
+      'Trong một dự án Android dùng Retrofit + Moshi/Gson và Room, toàn bộ Unit Test cho `ProductRepository` (dùng Mock cho cả `ProductApi` và `ProductDao`) đều PASS, nhưng khi chạy thật ứng dụng lại bị lỗi do trường JSON từ API đổi tên từ `price_vnd` sang `priceVnd` và truy vấn SQL lọc/sắp xếp sai (hoặc `@RawQuery` sai tên cột). Bài kiểm thử nào sẽ bắt được đồng thời hai lỗi này ngay trên môi trường kiểm thử cục bộ?',
     options: [
       'Integration Test cho `ProductRepository` kết hợp `MockWebServer` (trả về JSON payload thực tế qua Retrofit thật) cùng `Room.inMemoryDatabaseBuilder` (chạy SQL thật trên `ProductDao`).',
       'Viết thêm nhiều bài Unit Test dùng MockK để cấu hình `coEvery { productApi.getProducts() }` trả về danh sách đối tượng Kotlin dựng sẵn.',
@@ -662,7 +662,7 @@ class CartTest {
     ],
     correctIndex: 0,
     explanation:
-      'Khi Mock trực tiếp `ProductApi` và `ProductDao`, tầng serialization JSON của Retrofit và trình thực thi SQL của Room hoàn toàn bị bỏ qua nên lỗi lệch tên trường JSON hay sai tên cột SQL không thể lộ ra. Kết hợp `MockWebServer` (cho Retrofit parse JSON thật) và `inMemoryDatabaseBuilder` (cho Room chạy SQL thật) tạo ra Integration Test tầng Data cực kỳ giá trị và vẫn chạy nhanh, cô lập.',
+      'Khi Mock trực tiếp `ProductApi` và `ProductDao`, tầng serialization JSON của Retrofit và trình thực thi SQL của Room hoàn toàn bị bỏ qua nên lỗi lệch tên trường JSON hay lỗi truy vấn SQL lúc chạy (như sai điều kiện lọc/sắp xếp hoặc `@RawQuery` sai tên cột) không thể lộ ra. Kết hợp `MockWebServer` (cho Retrofit parse JSON thật) và `inMemoryDatabaseBuilder` (cho Room chạy SQL thật) tạo ra Integration Test tầng Data cực kỳ giá trị và vẫn chạy nhanh, cô lập.',
     theory:
       'Mock ở quá sâu làm bỏ sót lỗi ở tầng serialization và truy vấn cơ sở dữ liệu; Integration Test tầng Data với `MockWebServer` + in-memory DB xác minh toàn bộ hợp đồng thực tế của Data Layer.',
     examTip:
@@ -678,7 +678,7 @@ class CartTest {
     options: [
       'Vì `System.currentTimeMillis()` không chạy được trên JVM 64-bit; cần thay bằng `Thread.sleep` trước khi so sánh thời gian.',
       'Vì hàm trả về `Boolean` không thể kiểm chứng bằng `assertTrue`; cần đổi kiểu trả về thành `String` chứa ngày giờ hiện tại.',
-      'Vì kết quả test phụ thuộc vào đồng hồ thật nên sẽ bị hỏng trong tương lai khi thời gian trôi qua; nên tiêm (inject) một interface `Clock` (ví dụ `java.time.Clock`) và dùng `FakeClock` cố định thời gian trong Unit Test.',
+      'Vì kết quả test phụ thuộc vào đồng hồ thật nên sẽ bị hỏng trong tương lai khi thời gian trôi qua; nên tiêm (inject) một thành phần `Clock` (interface tự định nghĩa hoặc lớp trừu tượng `java.time.Clock`) và dùng `FakeClock` cố định thời gian trong Unit Test.',
       'Vì mã giảm giá chỉ nên kiểm tra trên UI Test bằng cách tự động chỉnh lại ngày giờ hệ thống trên máy chủ CI.',
     ],
     correctIndex: 2,

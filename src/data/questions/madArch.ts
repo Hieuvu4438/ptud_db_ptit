@@ -623,7 +623,7 @@ class AuthRepositoryImpl(private val api: AuthApi) : AuthRepository {
     ],
     correctIndex: 0,
     explanation:
-      'Bản chất của `StateFlow` là luôn lưu giữ và phát lại giá trị trạng thái mới nhất (replay = 1) cho mọi collector mới đăng ký. Vì vậy, khi màn hình bị tái tạo (như xoay thiết bị) mà `errorMessage` vẫn khác `null`, Snackbar sẽ hiện lại một cách sai lệch. Hướng giải quyết chuẩn theo Google Android Architecture Guide là xem sự kiện UI một lần như một phần của trạng thái (`userMessage: UserMessage?`) và ngay khi UI hiển thị xong sẽ gửi sự kiện ngược lên ViewModel (`onMessageShown()`) để đặt lại về `null`, giữ trọn tính nhất quán của UDF.',
+      'Bản chất của `StateFlow` là luôn lưu giữ và phát lại giá trị trạng thái mới nhất (replay = 1) cho mọi collector mới đăng ký. Vì vậy, khi màn hình bị tái tạo (như xoay thiết bị) mà `errorMessage` vẫn khác `null`, Snackbar sẽ hiện lại một cách sai lệch. Hướng giải quyết chuẩn theo Google Android Architecture Guide là xem sự kiện UI một lần như một phần của trạng thái (`errorMessage: String?` hoặc `userMessage: UserMessage?`) và ngay khi UI hiển thị xong sẽ gửi sự kiện ngược lên ViewModel (`onErrorMessageShown()`) để đặt lại về `null`, giữ trọn tính nhất quán của UDF.',
     theory:
       'Trong UDF với `StateFlow`, sự kiện hiển thị một lần (One-time UI Event như Snackbar/Navigation) cần được mô hình hóa trong UI State đi kèm cơ chế xác nhận tiêu thụ (consume callback) để không bị lặp lại sau Configuration Change.',
     examTip:
@@ -638,14 +638,14 @@ class AuthRepositoryImpl(private val api: AuthApi) : AuthRepository {
       'Trong một ứng dụng thương mại điện tử, màn hình "Danh sách sản phẩm" và màn hình "Chi tiết sản phẩm" đều tự gọi trực tiếp `CartApiService` riêng lẻ để thêm hàng và lưu số lượng giỏ hàng cục bộ trong từng ViewModel như đoạn mã dưới đây. Hậu quả kiến trúc nghiêm trọng nhất khi ứng dụng mở rộng là gì?',
     codeSnippet: `// ProductListViewModel
 class ProductListViewModel(private val api: CartApiService) : ViewModel() {
-    var cartCount = MutableStateFlow(0)
-    fun addToCart(id: String) { /* gọi api rồi tự tăng cartCount++ */ }
+    val cartCount = MutableStateFlow(0)
+    fun addToCart(id: String) { /* gọi api rồi tự tăng cartCount.value++ */ }
 }
 
 // ProductDetailViewModel
 class ProductDetailViewModel(private val api: CartApiService) : ViewModel() {
-    var cartCount = MutableStateFlow(0)
-    fun addToCart(id: String) { /* gọi api rồi tự tăng cartCount++ */ }
+    val cartCount = MutableStateFlow(0)
+    fun addToCart(id: String) { /* gọi api rồi tự tăng cartCount.value++ */ }
 }`,
     options: [
       'Ứng dụng không thể cài đặt được trên các thiết bị iOS vì hai ViewModel dùng chung tên hàm `addToCart`',
@@ -676,7 +676,7 @@ class ProductDetailViewModel(private val api: CartApiService) : ViewModel() {
     ],
     correctIndex: 3,
     explanation:
-      'Khi dự án di động phình to, một module nguyên khối khiến mỗi lần sửa nhỏ phải biên dịch lại rất nhiều tệp, các lớp dễ vô tình phụ thuộc chéo nhau (spaghetti code) và các nhóm hay xung đột khi merge. Modularization by Feature (kết hợp các module `:core` dùng chung) giúp trình build (Gradle/Xcode SPM) tận dụng cache biên dịch song song, thực thi ranh giới đóng gói nghiêm ngặt (tính năng A không thể truy cập trực tiếp mã `internal` của tính năng B) và phân rõ quyền sở hữu giữa các team.',
+      'Khi dự án di động phình to, một module nguyên khối khiến mỗi lần sửa nhỏ phải biên dịch lại rất nhiều tệp, các lớp dễ vô tình phụ thuộc chéo nhau (spaghetti code) và các nhóm hay xung đột khi merge. Modularization by Feature (kết hợp các module `:core` dùng chung) giúp trình build (Gradle/Xcode SPM) tận dụng cache biên dịch song song, thực thi ranh giới đóng gói nghiêm ngặt (module `:feature:payment` không thể truy cập trực tiếp mã `internal` của `:feature:account`) và phân rõ quyền sở hữu giữa các team.',
     theory:
       'Modularization by Feature kết hợp với các module Core dùng chung là kiến trúc mở rộng chuẩn cho ứng dụng di động quy mô lớn, giúp tối ưu thời gian build, độ đóng gói và khả năng làm việc song song.',
     examTip:

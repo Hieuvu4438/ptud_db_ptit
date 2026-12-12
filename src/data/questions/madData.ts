@@ -141,7 +141,7 @@ interface NoteDao {
     difficulty: 'easy',
     keywords: ['Static Data', 'Local Storage'],
     question:
-      'Ứng dụng cần hiển thị danh sách mã vùng điện thoại quốc tế và danh mục 63 tỉnh/thành phố vốn rất ít thay đổi. Cách tối ưu Static Data nào giúp giảm độ trễ mở màn hình và tiết kiệm băng thông mạng nhất?',
+      'Ứng dụng cần hiển thị danh sách mã vùng điện thoại quốc tế và danh mục tỉnh/thành phố vốn rất ít thay đổi. Cách tối ưu Static Data nào giúp giảm độ trễ mở màn hình và tiết kiệm băng thông mạng nhất?',
     options: [
       'Gọi REST API tải lại toàn bộ danh sách mỗi lần người dùng mở hộp thoại chọn địa chỉ',
       'Đóng gói sẵn tệp dữ liệu tĩnh trong thư mục assets/ hoặc res/raw/ của ứng dụng để đọc trực tiếp cục bộ',

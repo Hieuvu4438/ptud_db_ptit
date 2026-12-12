@@ -559,9 +559,8 @@ if (isLandscape) {
     difficulty: 'hard',
     keywords: ['Accessibility', 'UX', 'UI'],
     question:
-      'Một thẻ sản phẩm có thể bấm chọn chứa 4 thành phần văn bản rời rạc: tên sản phẩm, giá tiền, số sao đánh giá và nhãn "Miễn phí vận chuyển". Trong Jetpack Compose, việc áp dụng Modifier.semantics(mergeDescendants = true) lên thẻ cha mang lại cải thiện Accessibility cụ thể nào?',
+      'Một thẻ thông tin tóm tắt sản phẩm (không gắn clickable) chứa 4 thành phần văn bản rời rạc: tên sản phẩm, giá tiền, số sao đánh giá và nhãn "Miễn phí vận chuyển". Trong Jetpack Compose, việc áp dụng Modifier.semantics(mergeDescendants = true) lên thẻ cha mang lại cải thiện Accessibility cụ thể nào?',
     codeSnippet: `Card(
-    onClick = onOpenProduct,
     modifier = Modifier.semantics(mergeDescendants = true) {}
 ) {
     Text(product.name)
@@ -577,11 +576,11 @@ if (isLandscape) {
     ],
     correctIndex: 2,
     explanation:
-      'Nếu không gom ngữ nghĩa (merge semantics), người dùng khiếm thị bật TalkBack sẽ phải vuốt điều hướng qua 4 điểm focus riêng lẻ cho chỉ một thẻ sản phẩm (rất mệt mỏi với danh sách hàng chục sản phẩm). Modifier.semantics(mergeDescendants = true) (lưu ý clickable trên Card cũng hỗ trợ gom nhóm) hợp nhất mô tả của các phần tử con vào một nhóm logic để Screen Reader đọc mạch lạc cả thẻ trong một lần chọn.',
+      'Nếu không gom ngữ nghĩa (merge semantics), người dùng khiếm thị bật TalkBack sẽ phải vuốt điều hướng qua 4 điểm focus riêng lẻ cho chỉ một thẻ sản phẩm (rất mệt mỏi với danh sách hàng chục sản phẩm). Modifier.semantics(mergeDescendants = true) hợp nhất mô tả của các phần tử con vào một nhóm logic để Screen Reader đọc mạch lạc cả thẻ trong một lần chọn (lưu ý các thành phần có Modifier.clickable như nút bấm hay Card có onClick đã tự động gom nhóm sẵn, còn thẻ hiển thị thuần cần khai báo tường minh).',
     theory:
       'Gom nhóm ngữ nghĩa (Semantic Merging) hợp nhất các phần tử văn bản liên quan trong cùng một khối thông tin thành một điểm focus duy nhất, giúp điều hướng bằng Screen Reader nhanh và mạch lạc hơn.',
     examTip:
-      'Nhớ tác dụng của mergeDescendants = true: Giảm số lần vuốt thừa thãi trên TalkBack/VoiceOver bằng cách gộp các nhãn con cùng một thẻ.',
+      'Nhớ tác dụng của mergeDescendants = true: Giảm số lần vuốt thừa thãi trên TalkBack/VoiceOver bằng cách gộp các nhãn con cùng một khối thông tin.',
   },
   {
     id: 'MAD-UXUI-27',

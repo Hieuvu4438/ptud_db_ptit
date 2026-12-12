@@ -253,7 +253,7 @@ Content-Type: application/json
     ],
     correctIndex: 2,
     explanation:
-      'Dù tên tiếng Anh lịch sử của `401` là "Unauthorized", ngữ nghĩa chuẩn RFC của `401` là **Unauthenticated** (chưa đăng nhập, thiếu token hoặc Access Token hết hạn — client nên thử refresh token hoặc chuyển sang màn hình Login). Ngược lại, `403 Forbidden` nghĩa là server biết bạn là ai nhưng bạn bị cấm truy cập tài nguyên này (ví dụ User thường gọi API của Admin — đăng nhập lại cũng không giải quyết được).',
+      'Dù tên tiếng Anh lịch sử của `401` là "Unauthorized", ngữ nghĩa chuẩn RFC của `401` là "Unauthenticated" (chưa đăng nhập, thiếu token hoặc Access Token hết hạn — client nên thử refresh token hoặc chuyển sang màn hình Login). Ngược lại, `403 Forbidden` nghĩa là server biết bạn là ai nhưng bạn bị cấm truy cập tài nguyên này (ví dụ User thường gọi API của Admin — đăng nhập lại cũng không giải quyết được).',
     theory:
       '`401 Unauthorized` liên quan đến xác thực danh tính (Authentication — cần refresh token/đăng nhập lại), còn `403 Forbidden` liên quan đến phân quyền (Authorization — không đủ quyền truy cập).',
     examTip:
@@ -374,7 +374,7 @@ val json = Json {
       'Thư viện tự động lưu thêm trường `"loyaltyTier"` vào `SharedPreferences` mà không cần cấu hình gì',
       'Ứng dụng sẽ gửi tự động một yêu cầu `DELETE` để xóa trường thừa đó trên máy chủ',
       'Cấu hình `ignoreUnknownKeys = true` sẽ xóa luôn cả hai trường `id` và `name` khỏi đối tượng kết quả',
-      'Mặc định `kotlinx.serialization` sẽ ném `SerializationException` vì gặp khóa lạ; bật `ignoreUnknownKeys = true` giúp ứng dụng bỏ qua các trường mới chưa biết và bảo đảm tương thích ngược',
+      'Mặc định `kotlinx.serialization` sẽ ném `SerializationException` vì gặp khóa lạ; bật `ignoreUnknownKeys = true` giúp ứng dụng bỏ qua các trường mới chưa biết và bảo đảm tương thích tiến (forward compatibility) khi API mở rộng',
     ],
     correctIndex: 3,
     explanation:
@@ -533,7 +533,7 @@ val json = Json {
     ],
     correctIndex: 2,
     explanation:
-      'Khi server đang quá tải, việc hàng loạt client thử lại liên tục hoặc cùng đồng bộ vào cùng một mốc thời gian (1s, 2s, 4s...) tạo ra các đợt sóng lưu lượng dồn dập (Thundering Herd / Retry Storm) khiến server không thể hồi phục. Giải pháp chuẩn là **Exponential Backoff** (giãn thời gian chờ như 1s -> 2s -> 4s...) kết hợp **Jitter** (cộng/nhân thêm khoảng ngẫu nhiên để phân tán đều các client theo thời gian) và luôn có giới hạn số lần thử tối đa (max retries).',
+      'Khi server đang quá tải, việc hàng loạt client thử lại liên tục hoặc cùng đồng bộ vào cùng một mốc thời gian (1s, 2s, 4s...) tạo ra các đợt sóng lưu lượng dồn dập (Thundering Herd / Retry Storm) khiến server không thể hồi phục. Giải pháp chuẩn là Exponential Backoff (giãn thời gian chờ như 1s -> 2s -> 4s...) kết hợp Jitter (cộng/nhân thêm khoảng ngẫu nhiên để phân tán đều các client theo thời gian) và luôn có giới hạn số lần thử tối đa (max retries).',
     theory:
       'Chiến lược Retry an toàn ở quy mô lớn bắt buộc kết hợp ba yếu tố: Exponential Backoff (giãn khoảng chờ tăng dần), Jitter (tránh đồng bộ sóng thử lại) và giới hạn số lần thử tối đa.',
     examTip:
@@ -587,7 +587,7 @@ val json = Json {
     difficulty: 'hard',
     keywords: ['Deserialization', 'JSON', 'DTO'],
     question:
-      'Quan sát lớp Kotlin DTO và JSON trả về từ máy chủ dưới đây. Điều gì khác biệt nghiêm trọng giữa việc giải mã bằng **Gson (Reflection của Java)** so với **kotlinx.serialization / Moshi Kotlin Codegen**?',
+      'Quan sát lớp Kotlin DTO và JSON trả về từ máy chủ dưới đây. Điều gì khác biệt nghiêm trọng giữa việc giải mã bằng Gson (Reflection của Java) so với kotlinx.serialization / Moshi Kotlin Codegen?',
     codeSnippet: `data class CourseDto(
     val id: Int,
     val title: String // khai báo non-null trong Kotlin
@@ -615,7 +615,7 @@ val json = Json {
     difficulty: 'hard',
     keywords: ['Retry', 'Status Code', 'Network Error'],
     question:
-      'Khi xây dựng bộ Interceptor tự động Retry cho các Request có tính Idempotent (như `GET`), nhóm mã trạng thái HTTP nào sau đây **TUYỆT ĐỐI KHÔNG NÊN** tự động Retry nguyên trạng vì bản chất lỗi là cố định và gửi lại cùng Request cũng không thể thành công?',
+      'Khi xây dựng bộ Interceptor tự động Retry cho các Request có tính Idempotent (như `GET`), nhóm mã trạng thái HTTP nào sau đây TUYỆT ĐỐI KHÔNG NÊN tự động Retry nguyên trạng vì bản chất lỗi là cố định và gửi lại cùng Request cũng không thể thành công?',
     options: [
       'Các lỗi tạm thời như `503 Service Unavailable`, `502 Bad Gateway`, `408 Request Timeout` và `SocketTimeoutException`',
       'Chỉ duy nhất mã `200 OK` và `201 Created`',
@@ -674,7 +674,7 @@ val json = Json {
     difficulty: 'hard',
     keywords: ['Serialization', 'Deserialization', 'JSON', 'DTO'],
     question:
-      'Trong một ứng dụng ngân hàng/thương mại điện tử giao tiếp qua JSON REST API, hai cạm bẫy phổ biến khi thiết kế kiểu dữ liệu cho DTO là biểu diễn **số tiền** bằng `Double`/`Float` và biểu diễn **trạng thái đơn hàng** bằng `enum` không có giá trị dự phòng. Cách xử lý chuẩn kỹ thuật để tránh lỗi sai lệch tiền và crash app là gì?',
+      'Trong một ứng dụng ngân hàng/thương mại điện tử giao tiếp qua JSON REST API, hai cạm bẫy phổ biến khi thiết kế kiểu dữ liệu cho DTO là biểu diễn số tiền bằng `Double`/`Float` và biểu diễn trạng thái đơn hàng bằng `enum` không có giá trị dự phòng. Cách xử lý chuẩn kỹ thuật để tránh lỗi sai lệch tiền và crash app là gì?',
     options: [
       'Dùng `Float` cho số tiền để tiết kiệm bộ nhớ RAM và để ứng dụng crash ngay khi server thêm một giá trị trạng thái mới nhằm ép người dùng cập nhật',
       'Chuyển toàn bộ phản hồi API sang dạng HTML thuần để trình duyệt nội bộ tự hiển thị số tiền và trạng thái',

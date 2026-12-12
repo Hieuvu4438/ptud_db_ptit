@@ -484,7 +484,7 @@ crashlytics.recordException(parseException)`,
     }
 }
 // Trong mã nguồn:
-if (BuildConfig.DEBUG) {
+val logLevel = if (BuildConfig.DEBUG) {
     HttpLoggingInterceptor.Level.BODY
 } else {
     HttpLoggingInterceptor.Level.NONE

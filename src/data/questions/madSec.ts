@@ -16,7 +16,7 @@ export const MAD_SEC_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      'Authentication (xác thực) trả lời câu hỏi "Bạn là ai?" thông qua mật khẩu, OTP, sinh trắc học hoặc OAuth2/OIDC; sau khi đã xác thực danh tính, Authorization (phân quyền) trả lời câu hỏi "Bạn được làm gì?" dựa trên vai trò (RBAC), scope hoặc quyền sở hữu dữ liệu. Phương án D đảo ngược hoàn toàn hai khái niệm; còn A và C không đúng định nghĩa bảo mật.',
+      'Authentication (xác thực) trả lời câu hỏi "Bạn là ai?" thông qua mật khẩu, OTP, sinh trắc học hoặc OAuth2/OIDC; sau khi đã xác thực danh tính, Authorization (phân quyền) trả lời câu hỏi "Bạn được làm gì?" dựa trên vai trò (RBAC), scope hoặc quyền sở hữu dữ liệu. Phương án cho rằng Authentication phân quyền còn Authorization kiểm tra mật khẩu đã đảo ngược hoàn toàn hai khái niệm; các phương án nói về mã hóa/nén gói tin hay phân biệt iOS/Android đều không đúng định nghĩa bảo mật.',
     theory:
       'Authentication (AuthN) là quá trình chứng minh danh tính người dùng/thiết bị; Authorization (AuthZ) diễn ra sau AuthN để quyết định chủ thể đó có quyền thực hiện hành động hoặc truy cập tài nguyên hay không.',
     examTip:
@@ -103,7 +103,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6...`,
     ],
     correctIndex: 3,
     explanation:
-      'Android Keystore (bảo vệ khóa mật mã trong TEE hoặc chip bảo mật StrongBox) và iOS Keychain (kết hợp Secure Enclave) là nền tảng lưu trữ bí mật cấp hệ điều hành giúp sinh, lưu giữ và sử dụng khóa mã hóa an toàn mà ứng dụng khác hay kẻ tấn công không dễ trích xuất. Ba phương án A, B, C đều nhầm lẫn hoàn toàn chức năng của Keystore/Keychain.',
+      'Android Keystore (bảo vệ khóa mật mã trong TEE hoặc chip bảo mật StrongBox) và iOS Keychain (kết hợp Secure Enclave) là nền tảng lưu trữ bí mật cấp hệ điều hành giúp sinh, lưu giữ và sử dụng khóa mã hóa an toàn mà ứng dụng khác hay kẻ tấn công không dễ trích xuất. Các phương án nhiễu còn lại (sao chép lên SD Card, làm máy chủ OAuth2 đám mây hay chống DDoS) đều nhầm lẫn hoàn toàn chức năng của Keystore/Keychain.',
     theory:
       'Android Keystore (lưu khóa mã hóa được bảo vệ bởi TEE/StrongBox) và iOS Keychain (lưu bí mật/khóa nhỏ gắn Secure Enclave) là trụ cột của Secure Storage trên di động.',
     examTip:
@@ -124,7 +124,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6...`,
     ],
     correctIndex: 1,
     explanation:
-      'HTTPS (HTTP trên nền TLS) mang lại ba bảo đảm cốt lõi trên đường truyền mạng: tính bí mật (mã hóa chống nghe lén), tính toàn vẹn (phát hiện chỉnh sửa gói tin) và xác thực máy chủ qua chứng chỉ số (chống giả mạo server trong tấn công MITM trên Wi-Fi công cộng). Nó không chống dịch ngược APK (A), không chặn chụp màn hình (C) và không liên quan quản lý bộ nhớ (D).',
+      'HTTPS (HTTP trên nền TLS) mang lại ba bảo đảm cốt lõi trên đường truyền mạng: tính bí mật (mã hóa chống nghe lén), tính toàn vẹn (phát hiện chỉnh sửa gói tin) và xác thực máy chủ qua chứng chỉ số (chống giả mạo server trong tấn công MITM trên Wi-Fi công cộng). Nó không chống dịch ngược APK, không chặn chụp màn hình và không liên quan đến quản lý bộ nhớ RAM.',
     theory:
       'HTTPS/TLS bảo vệ dữ liệu đang truyền (data in transit) chống lại nghe lén (eavesdropping), giả mạo nội dung (tampering) và tấn công trung gian (Man-in-the-Middle — MITM).',
     examTip:
@@ -145,7 +145,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6...`,
     ],
     correctIndex: 0,
     explanation:
-      'Bất kỳ bí mật nào đóng gói bên trong APK/IPA (kể cả trong `BuildConfig`, `strings.xml`, `local.properties` biên dịch vào code, hay thư viện native `.so`) đều có thể bị trích xuất bằng các công cụ phổ thông như `apktool`, `JADX` hoặc lệnh `strings`. Một khi lộ Secret Key có đặc quyền cao, kẻ tấn công có thể lạm dụng trực tiếp hạ tầng/tài khoản thanh toán của doanh nghiệp. Các phương án B, C, D đều sai về mặt kỹ thuật.',
+      'Bất kỳ bí mật nào đóng gói bên trong APK/IPA (kể cả trong `BuildConfig`, `strings.xml`, `local.properties` biên dịch vào code, hay thư viện native `.so`) đều có thể bị trích xuất bằng các công cụ phổ thông như `apktool`, `JADX` hoặc lệnh `strings`. Một khi lộ Secret Key có đặc quyền cao, kẻ tấn công có thể lạm dụng trực tiếp hạ tầng/tài khoản thanh toán của doanh nghiệp. Các phương án nhiễu còn lại đều sai về mặt kỹ thuật.',
     theory:
       'Nguyên tắc vàng bảo mật client: "Never store secrets in client binaries" — mọi chuỗi nhúng trong APK/IPA đều phải coi như có thể bị đọc công khai thông qua Reverse Engineering.',
     examTip:
@@ -208,7 +208,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6...`,
     ],
     correctIndex: 1,
     explanation:
-      'Data Minimization yêu cầu chỉ thu thập và lưu giữ đúng những trường dữ liệu thực sự phục vụ tính năng đã minh bạch với người dùng; đồng thời PII masking / vô hiệu hóa log nhạy cảm trên bản Release ngăn việc Access Token, số CCCD hay số điện thoại bị lộ qua Logcat hoặc hệ thống Crashlytics bên thứ ba. Các phương án A, C, D đều là vi phạm nghiêm trọng về quyền riêng tư.',
+      'Data Minimization yêu cầu chỉ thu thập và lưu giữ đúng những trường dữ liệu thực sự phục vụ tính năng đã minh bạch với người dùng; đồng thời PII masking / vô hiệu hóa log nhạy cảm trên bản Release ngăn việc Access Token, số CCCD hay số điện thoại bị lộ qua Logcat hoặc hệ thống Crashlytics bên thứ ba. Các phương án nhiễu còn lại (ghi toàn bộ token/CCCD ra Logcat, thu thập sẵn danh bạ/vị trí dự phòng, hay lưu dữ liệu khách hàng vào thư mục công cộng) đều là vi phạm nghiêm trọng về quyền riêng tư.',
     theory:
       'Bảo vệ Privacy trên di động bắt đầu từ Data Minimization (chỉ thu thập dữ liệu thật sự cần thiết) và PII Masking (tuyệt đối không ghi token, mật khẩu hay dữ liệu định danh cá nhân vào production logs/crash reports).',
     examTip:
@@ -324,7 +324,7 @@ val securePrefs = EncryptedSharedPreferences.create(
     question:
       'Một lập trình viên đưa số CMND/CCCD và email cá nhân của người dùng vào phần Payload của JWT Access Token (chuẩn JWS phổ biến) vì cho rằng "JWT đã được mã hóa nên không ai đọc được". Nhận định kỹ thuật nào là chính xác?',
     options: [
-      'Sai: JWT chuẩn JWS chỉ mã hóa Base64URL cho Header và Payload rồi ký chữ ký số để đảm bảo tính toàn vẹn, KHÔNG che giấu nội dung — bất kỳ ai có chuỗi token đều giải mã Base64 đọc được rõ Payload.',
+      'Sai: JWT chuẩn JWS chỉ chuyển đổi định dạng (encode) Base64URL cho Header và Payload rồi ký chữ ký số để đảm bảo tính toàn vẹn, KHÔNG che giấu nội dung — bất kỳ ai có chuỗi token đều giải mã Base64 đọc được rõ Payload.',
       'Đúng: toàn bộ phần Payload của JWT mặc định được mã hóa bằng khóa bí mật RSA-2048 của máy chủ nên không thể đọc.',
       'Đúng: chỉ các thiết bị di động có chip Secure Enclave mới có thể giải mã được phần Payload của JWT.',
       'Sai vì JWT không có phần Payload mà chỉ chứa duy nhất một chuỗi chữ ký ngẫu nhiên 32 ký tự.',
@@ -373,7 +373,7 @@ val securePrefs = EncryptedSharedPreferences.create(
     ],
     correctIndex: 3,
     explanation:
-      'Mọi giải pháp cất giữ Secret Key trên phía client — dù tách chuỗi (A), giấu vào thư viện native C++ NDK (B) hay encode Base64 (C) — đều có thể bị trích xuất bằng công cụ dịch ngược tĩnh hoặc bắt gói/hook runtime (Frida). Kiến trúc chuẩn duy nhất cho Secret Key có tính phí/đặc quyền là giữ hoàn toàn trên Backend Proxy: client chỉ gửi yêu cầu kèm Access Token người dùng tới Backend của mình để thực hiện Authorization, hạn mức (rate limiting) và chuyển tiếp yêu cầu.',
+      'Mọi giải pháp cất giữ Secret Key trên phía client — dù tách chuỗi, giấu vào thư viện native C++ NDK hay encode Base64 — đều có thể bị trích xuất bằng công cụ dịch ngược tĩnh hoặc bắt gói/hook runtime (Frida). Kiến trúc chuẩn duy nhất cho Secret Key có tính phí/đặc quyền là giữ hoàn toàn trên Backend Proxy: client chỉ gửi yêu cầu kèm Access Token người dùng tới Backend của mình để thực hiện Authorization, hạn mức (rate limiting) và chuyển tiếp yêu cầu.',
     theory:
       'Các Secret Key có đặc quyền hoặc tính phí tuyệt đối phải nằm trên Backend Proxy (hoặc cấp short-lived scoped token từ Backend), không bao giờ nhúng vào gói ứng dụng di động.',
     examTip:
@@ -394,7 +394,7 @@ val securePrefs = EncryptedSharedPreferences.create(
     ],
     correctIndex: 2,
     explanation:
-      '`apktool` giải mã tài nguyên nhị phân (`AndroidManifest.xml`, layout XML, `strings.xml`, assets) và mã Smali; còn `JADX` dịch ngược tệp `classes.dex` về mã giả Java rất gần mã nguồn gốc. Qua đó, nếu lập trình viên không bật Obfuscation hoặc nhúng cứng Secret Key, endpoint nội bộ hay logic kiểm tra bản quyền phía client, kẻ tấn công có thể đọc hiểu rất nhanh. Tuy nhiên các công cụ này không tự động xâm nhập server (A), không lấy được private key TLS của server (B) và không vượt qua chữ ký số Google Play (D).',
+      '`apktool` giải mã tài nguyên nhị phân (`AndroidManifest.xml`, layout XML, `strings.xml`, assets) và mã Smali; còn `JADX` dịch ngược tệp `classes.dex` về mã giả Java rất gần mã nguồn gốc. Qua đó, nếu lập trình viên không bật Obfuscation hoặc nhúng cứng Secret Key, endpoint nội bộ hay logic kiểm tra bản quyền phía client, kẻ tấn công có thể đọc hiểu rất nhanh. Tuy nhiên các công cụ này không tự động xâm nhập server, không lấy được private key TLS của server và không thể vượt qua cơ chế chữ ký số ứng dụng của Google Play.',
     theory:
       'Công cụ phân tích tĩnh như `apktool` (tài nguyên/Smali) và `JADX` (dịch ngược DEX sang Java) cho phép mổ xẻ nhanh bất kỳ tệp APK nào, chứng minh rằng mã nguồn phía client không bao giờ là hộp đen bí mật.',
     examTip:
