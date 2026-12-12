@@ -158,7 +158,7 @@ export const SRC_SEC_QUESTIONS: readonly RawQuestion[] = [
       'Ghi nhớ vị trí M1 của OWASP Mobile Top 10 (2024): Improper Credential Usage (lộ/hardcode Secret Key, API key, thông tin xác thực).',
     source: {
       name: 'OWASP Mobile Top 10 (2024)',
-      url: 'https://owasp.org/www-project-mobile-top-10/',
+      url: 'https://owasp.org/www-project-mobile-top-10',
       license: 'CC BY-SA 4.0',
     },
   },
@@ -346,7 +346,7 @@ export const SRC_SEC_QUESTIONS: readonly RawQuestion[] = [
       'Cờ `android:debuggable="true"` trên bản Release là lỗi nghiêm trọng cho phép gắn debugger đọc dữ liệu mà không cần root máy.',
     source: {
       name: 'OWASP Mobile Top 10 (2024)',
-      url: 'https://owasp.org/www-project-mobile-top-10/',
+      url: 'https://owasp.org/www-project-mobile-top-10',
       license: 'CC BY-SA 4.0',
     },
   },
