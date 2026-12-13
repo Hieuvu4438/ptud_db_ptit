@@ -16,7 +16,7 @@ export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export type QuestionBankId = 'ptit-curated' | 'official-sources';
 
-export type QuestionBankFilter = 'all' | QuestionBankId;
+export type QuestionBankFilter = 'all' | QuestionBankId | 'high-yield';
 
 export interface QuestionBankInfo {
   id: QuestionBankId;

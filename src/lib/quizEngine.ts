@@ -1,3 +1,4 @@
+import { HIGH_YIELD_QUESTION_ID_SET } from '../data/highYieldSelection';
 import { TOPICS } from '../data/topics';
 import type {
   DifficultyFilter,
@@ -33,13 +34,24 @@ export interface PracticeSelectionOptions {
   bookmarks: readonly string[];
 }
 
+export function matchesBankFilter(
+  question: Question,
+  bankFilter?: QuestionBankFilter
+): boolean {
+  if (!bankFilter || bankFilter === 'all') return true;
+  if (bankFilter === 'high-yield') {
+    return HIGH_YIELD_QUESTION_ID_SET.has(question.id);
+  }
+  return question.bankId === bankFilter;
+}
+
 export function selectQuestionsForPractice(
   allQuestions: readonly Question[],
   options: PracticeSelectionOptions
 ): Question[] {
   const bookmarkSet = new Set(options.bookmarks);
   return allQuestions.filter((q) => {
-    if (options.bankFilter && options.bankFilter !== 'all' && q.bankId !== options.bankFilter) {
+    if (!matchesBankFilter(q, options.bankFilter)) {
       return false;
     }
     if (options.topicId && q.topicId !== options.topicId) {

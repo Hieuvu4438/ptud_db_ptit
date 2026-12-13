@@ -90,7 +90,12 @@ function isValidStudyMode(value: unknown): value is StudyMode {
 }
 
 function isValidBankFilter(value: unknown): value is QuestionBankFilter {
-  return value === 'all' || value === 'ptit-curated' || value === 'official-sources';
+  return (
+    value === 'all' ||
+    value === 'ptit-curated' ||
+    value === 'official-sources' ||
+    value === 'high-yield'
+  );
 }
 
 function sanitizeSession(
