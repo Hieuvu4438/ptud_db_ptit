@@ -12,8 +12,15 @@ import { QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import { formatDurationVietnamese } from '../lib/shuffle';
-import type { QuestionBankFilter, TopicId, UserPreferences, UserProgressStore } from '../types/quiz';
+import type {
+  QuestionBankFilter,
+  TopicId,
+  UserPreferences,
+  UserProgressStore,
+} from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
+import { MasteryRing } from './ui/MasteryRing';
+import { TOPIC_VISUAL_META } from './ui/topicMeta';
 
 interface ProgressViewProps {
   store: UserProgressStore;
@@ -86,7 +93,7 @@ export function ProgressView({
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="border-b border-[var(--border-default)] pb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
           Tiến độ Ôn tập, Lịch sử & Cài đặt
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
@@ -95,8 +102,11 @@ export function ProgressView({
         </p>
       </div>
 
-      {/* 2-Bank Mastery Summary */}
-      <section aria-label="Tiến độ theo từng bộ câu hỏi" className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* 2-Bank Mastery Summary with Circular Rings */}
+      <section
+        aria-label="Tiến độ theo từng bộ câu hỏi"
+        className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+      >
         {QUESTION_BANKS.map((bank) => {
           const qs = QUESTIONS_BY_BANK[bank.id] ?? [];
           let mastered = 0;
@@ -113,26 +123,38 @@ export function ProgressView({
           return (
             <div
               key={bank.id}
-              className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]"
+              className="tactile-surface flex items-center gap-4 rounded-2xl p-5"
             >
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-[var(--text-primary)]">{bank.shortLabel}</h2>
-                <span className="font-mono text-xs font-semibold tabular-nums text-[var(--success)]">
-                  {mastered}/{qs.length} vững ({pct}%)
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
-                Đã tiếp cận {seen} câu · Câu sai tồn đọng: {wrong}
-              </p>
-              <div
-                role="progressbar"
-                aria-label={`Tiến độ ${bank.shortLabel}`}
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
+              <MasteryRing
+                percent={pct}
+                size={64}
+                strokeWidth={6}
+                colorVar={pct >= 100 ? 'var(--success)' : 'var(--accent)'}
+                label={`Tiến độ ${bank.shortLabel}`}
               >
-                <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${pct}%` }} />
+                <span className="font-mono text-xs font-extrabold tabular-nums text-[var(--text-primary)]">
+                  {pct}%
+                </span>
+              </MasteryRing>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="truncate text-sm font-bold text-[var(--text-primary)]">
+                    {bank.shortLabel}
+                  </h2>
+                  <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-[var(--success)]">
+                    {mastered}/{qs.length} vững
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  Đã tiếp cận {seen} câu · Câu sai tồn đọng: {wrong}
+                </p>
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
               </div>
             </div>
           );
@@ -140,7 +162,7 @@ export function ProgressView({
       </section>
 
       {/* 12-Topic Mastery Matrix */}
-      <section className="mt-6 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]">
+      <section className="tactile-surface mt-6 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
             Mức độ thành thạo theo 12 chủ đề
@@ -158,7 +180,7 @@ export function ProgressView({
                 type="button"
                 aria-pressed={matrixBank === btn.id}
                 onClick={() => setMatrixBank(btn.id)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                   matrixBank === btn.id
                     ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -169,10 +191,11 @@ export function ProgressView({
             ))}
           </div>
         </div>
+
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--border-default)] text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <tr className="border-b border-[var(--border-default)] text-xs font-bold text-[var(--text-muted)]">
                 <th className="py-2.5 pr-3">Chủ đề</th>
                 <th className="px-3 py-2.5 text-right">Đã tiếp cận</th>
                 <th className="px-3 py-2.5 text-right">Nắm vững</th>
@@ -183,6 +206,8 @@ export function ProgressView({
             </thead>
             <tbody className="divide-y divide-[var(--border-default)]">
               {TOPICS.map((topic) => {
+                const visual = TOPIC_VISUAL_META[topic.id];
+                const TopicIcon = visual.icon;
                 const rawList = QUESTIONS_BY_TOPIC[topic.id] ?? [];
                 const list =
                   matrixBank === 'all'
@@ -203,26 +228,38 @@ export function ProgressView({
                 return (
                   <tr key={topic.id} className="hover:bg-[var(--bg-subtle)]/40">
                     <td className="py-3 pr-3">
-                      <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                        {topic.id}
-                      </span>
-                      <p className="text-xs font-medium text-[var(--text-primary)]">{topic.title}</p>
+                      <div className="flex items-center gap-2">
+                        <TopicIcon
+                          className="h-3.5 w-3.5 shrink-0"
+                          style={{ color: visual.colorVar }}
+                          aria-hidden="true"
+                        />
+                        <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+                          {topic.id}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                        {topic.title}
+                      </p>
                     </td>
                     <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                       {seen}/{list.length}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs font-semibold tabular-nums text-[var(--success)]">
+                    <td className="px-3 py-3 text-right font-mono text-xs font-bold tabular-nums text-[var(--success)]">
                       {mastered}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-xs font-semibold tabular-nums text-[var(--danger)]">
+                    <td className="px-3 py-3 text-right font-mono text-xs font-bold tabular-nums text-[var(--danger)]">
                       {wrong}
                     </td>
                     <td className="w-36 px-3 py-3">
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                           <div
-                            className="h-full rounded-full bg-[var(--success)]"
-                            style={{ width: `${pct}%` }}
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${pct}%`,
+                              backgroundColor: pct >= 100 ? 'var(--success)' : visual.colorVar,
+                            }}
                           />
                         </div>
                         <span className="w-9 text-right font-mono text-xs tabular-nums text-[var(--text-muted)]">
@@ -234,7 +271,7 @@ export function ProgressView({
                       <button
                         type="button"
                         onClick={() => onPracticeTopic(topic.id)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[var(--border-default)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                        className="tactile-btn-secondary inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold"
                       >
                         <span>Ôn</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -250,14 +287,14 @@ export function ProgressView({
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Session History */}
-        <section className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] lg:col-span-7">
+        <section className="tactile-surface rounded-2xl p-5 sm:p-6 lg:col-span-7">
           <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
             <History className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <span>Lịch sử các phiên gần đây ({store.history.length})</span>
           </h2>
 
           {store.history.length === 0 ? (
-            <p className="mt-4 rounded-lg border border-dashed border-[var(--border-default)] p-6 text-center text-xs text-[var(--text-muted)]">
+            <p className="mt-4 rounded-xl border border-dashed border-[var(--border-default)] p-6 text-center text-xs text-[var(--text-muted)]">
               Bạn chưa hoàn thành phiên luyện tập hoặc thi thử nào. Kết quả sau khi kết thúc phiên sẽ
               được lưu lại tại đây.
             </p>
@@ -269,9 +306,7 @@ export function ProgressView({
                   className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-[var(--text-primary)]">
-                      {entry.title}
-                    </p>
+                    <p className="truncate font-bold text-[var(--text-primary)]">{entry.title}</p>
                     <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                       {new Date(entry.completedAt).toLocaleString('vi-VN')} ·{' '}
                       {formatDurationVietnamese(entry.durationSeconds)}
@@ -282,7 +317,7 @@ export function ProgressView({
                       {entry.correctCount}/{entry.totalQuestions} câu
                     </span>
                     <span
-                      className={`rounded-md px-2 py-1 font-bold ${
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
                         entry.scoreOutOf10 >= 7
                           ? 'bg-[var(--success-soft)] text-[var(--success)]'
                           : entry.scoreOutOf10 >= 5
@@ -300,13 +335,13 @@ export function ProgressView({
         </section>
 
         {/* Preferences & Data Backup */}
-        <section className="space-y-5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] lg:col-span-5">
+        <section className="tactile-surface space-y-5 rounded-2xl p-5 sm:p-6 lg:col-span-5">
           <div>
             <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
               <Settings className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               <span>Tùy chọn luyện tập</span>
             </h2>
-            <div className="mt-3 space-y-3 text-sm">
+            <div className="mt-3.5 space-y-3.5 text-sm">
               <label className="flex cursor-pointer items-start justify-between gap-3">
                 <span className="text-xs leading-relaxed text-[var(--text-secondary)]">
                   <strong className="block text-[var(--text-primary)]">
@@ -371,7 +406,7 @@ export function ProgressView({
               <button
                 type="button"
                 onClick={handleDownloadBackup}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Xuất JSON</span>
@@ -380,7 +415,7 @@ export function ProgressView({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold"
               >
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Nhập JSON</span>
@@ -397,7 +432,7 @@ export function ProgressView({
             {importFeedback && (
               <p
                 role="status"
-                className={`mt-3 flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium ${
+                className={`mt-3 flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${
                   importFeedback.type === 'success'
                     ? 'bg-[var(--success-soft)] text-[var(--success)]'
                     : 'bg-[var(--danger-soft)] text-[var(--danger)]'
@@ -415,7 +450,7 @@ export function ProgressView({
             <button
               type="button"
               onClick={() => setShowResetDialog(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--danger)] hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3.5 py-2 text-xs font-bold text-[var(--danger)] hover:opacity-90"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Đặt lại toàn bộ dữ liệu học tập</span>

@@ -4,6 +4,7 @@ import { QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import type { QuestionBankFilter, TopicId } from '../types/quiz';
+import { TOPIC_VISUAL_META } from './ui/topicMeta';
 
 interface ExamPreset {
   id: string;
@@ -89,10 +90,10 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="border-b border-[var(--border-default)] pb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
           Thi thử Tổng hợp Trắc nghiệm MAD
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+        <p className="mt-1.5 max-w-[64ch] text-sm text-[var(--text-secondary)]">
           Hệ thống tự động bốc câu hỏi phân tầng đều qua các chủ đề đã chọn, xáo trộn đáp án A–D và
           chấm điểm hệ 10 kèm phân tích điểm yếu ngay khi nộp bài.
         </p>
@@ -100,9 +101,7 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
 
       {/* Bank Scope Selector */}
       <section className="mt-6" aria-label="Chọn bộ nguồn câu hỏi cho đề thi">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-          1. Chọn bộ câu hỏi nguồn
-        </h2>
+        <h2 className="text-sm font-bold text-[var(--text-primary)]">Chọn bộ câu hỏi nguồn</h2>
         <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {(
             [
@@ -121,10 +120,10 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 type="button"
                 aria-pressed={active}
                 onClick={() => setBankFilter(item.id)}
-                className={`flex items-center justify-between rounded-lg border px-4 py-3 text-left text-sm font-semibold transition-all ${
+                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-bold transition-all ${
                   active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-[var(--accent)]'
-                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-[var(--accent)] shadow-[var(--shadow-sm)]'
+                    : 'tactile-card-interactive text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -138,10 +137,8 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
       </section>
 
       {/* Presets */}
-      <section className="mt-6" aria-label="Chọn cấu trúc đề thi">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-          2. Chọn định dạng đề thi
-        </h2>
+      <section className="mt-7" aria-label="Chọn cấu trúc đề thi">
+        <h2 className="text-sm font-bold text-[var(--text-primary)]">Chọn định dạng đề thi</h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {EXAM_PRESETS.map((preset) => {
             const active = selectedPreset === preset.id;
@@ -151,10 +148,10 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedPreset(preset.id)}
-                className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                   active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]'
-                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)] shadow-[var(--shadow-sm)]'
+                    : 'tactile-card-interactive'
                 }`}
               >
                 <div>
@@ -163,12 +160,12 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                       {preset.title}
                     </span>
                     {preset.recommended && (
-                      <span className="rounded bg-[var(--accent-solid)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-contrast)]">
+                      <span className="rounded-md bg-[var(--accent-solid)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-contrast)]">
                         Chuẩn
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
+                  <p className="mt-2 font-mono text-xs font-bold tabular-nums text-[var(--accent)]">
                     {preset.questionCount} câu · {preset.durationMinutes} phút
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -183,15 +180,15 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
             type="button"
             aria-pressed={selectedPreset === 'custom'}
             onClick={() => setSelectedPreset('custom')}
-            className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+            className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
               selectedPreset === 'custom'
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]'
-                : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)] shadow-[var(--shadow-sm)]'
+                : 'tactile-card-interactive'
             }`}
           >
             <div>
               <span className="text-sm font-bold text-[var(--text-primary)]">Đề tùy chỉnh</span>
-              <p className="mt-2 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
+              <p className="mt-2 font-mono text-xs font-bold tabular-nums text-[var(--accent)]">
                 {Math.min(customCount, availablePoolCount)} câu · {customMinutes} phút
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -202,11 +199,11 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
         </div>
 
         {selectedPreset === 'custom' && (
-          <div className="animate-panel-reveal mt-4 grid grid-cols-1 gap-4 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 sm:grid-cols-2">
+          <div className="tactile-surface animate-panel-reveal mt-4 grid grid-cols-1 gap-5 rounded-2xl p-5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="custom-q-count"
-                className="flex justify-between text-xs font-semibold text-[var(--text-primary)]"
+                className="flex justify-between text-xs font-bold text-[var(--text-primary)]"
               >
                 <span>Số lượng câu hỏi</span>
                 <span className="font-mono tabular-nums text-[var(--accent)]">
@@ -222,14 +219,14 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 disabled={availablePoolCount < 10}
                 value={Math.min(customCount, Math.max(10, availablePoolCount))}
                 onChange={(e) => setCustomCount(Number(e.target.value))}
-                className="mt-2 w-full accent-[var(--accent)] disabled:opacity-45"
+                className="mt-2.5 w-full accent-[var(--accent)] disabled:opacity-45"
               />
             </div>
 
             <div>
               <label
                 htmlFor="custom-minutes"
-                className="flex justify-between text-xs font-semibold text-[var(--text-primary)]"
+                className="flex justify-between text-xs font-bold text-[var(--text-primary)]"
               >
                 <span>Thời gian làm bài</span>
                 <span className="font-mono tabular-nums text-[var(--accent)]">
@@ -244,7 +241,7 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 step={5}
                 value={customMinutes}
                 onChange={(e) => setCustomMinutes(Number(e.target.value))}
-                className="mt-2 w-full accent-[var(--accent)]"
+                className="mt-2.5 w-full accent-[var(--accent)]"
               />
             </div>
           </div>
@@ -254,14 +251,14 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
       {/* Topic Scope Picker */}
       <section className="mt-7" aria-label="Chọn phạm vi chủ đề thi thử">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-            3. Phạm vi chủ đề ({selectedTopics.length}/12 chủ đề · {availablePoolCount} câu khả dụng)
+          <h2 className="text-sm font-bold text-[var(--text-primary)]">
+            Phạm vi chủ đề ({selectedTopics.length}/12 chủ đề · {availablePoolCount} câu khả dụng)
           </h2>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSelectedTopics(TOPICS.map((t) => t.id))}
-              className="text-xs font-semibold text-[var(--accent)] hover:underline"
+              className="text-xs font-bold text-[var(--accent)] hover:underline"
             >
               Chọn tất cả 12 chủ đề
             </button>
@@ -269,16 +266,18 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
             <button
               type="button"
               onClick={() => setSelectedTopics([])}
-              className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               Bỏ chọn hết
             </button>
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map((topic) => {
             const checked = selectedTopics.includes(topic.id);
+            const visual = TOPIC_VISUAL_META[topic.id];
+            const TopicIcon = visual.icon;
             return (
               <button
                 key={topic.id}
@@ -286,7 +285,7 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 role="checkbox"
                 aria-checked={checked}
                 onClick={() => toggleTopic(topic.id)}
-                className={`flex items-start gap-2.5 rounded-lg border p-3 text-left transition-colors ${
+                className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition-colors ${
                   checked
                     ? 'border-[var(--accent-border)] bg-[var(--accent-soft)]'
                     : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
@@ -301,9 +300,14 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
                 >
                   {checked && <Check className="h-3 w-3" aria-hidden="true" />}
                 </span>
-                <span className="min-w-0">
-                  <span className="block font-mono text-xs font-semibold text-[var(--text-primary)]">
-                    {topic.id}
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--text-primary)]">
+                    <TopicIcon
+                      className="h-3.5 w-3.5 shrink-0"
+                      style={{ color: visual.colorVar }}
+                      aria-hidden="true"
+                    />
+                    <span>{topic.id}</span>
                   </span>
                   <span className="mt-0.5 block truncate text-xs text-[var(--text-secondary)]">
                     {topic.title}
@@ -316,13 +320,13 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
       </section>
 
       {/* Launch Summary Bar */}
-      <section className="mt-7 flex flex-col gap-4 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1 text-xs text-[var(--text-secondary)]">
-          <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--text-primary)]">
+      <section className="tactile-surface mt-8 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+          <p className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
             <ClipboardCheck className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <span>{activeConfig.title}</span>
           </p>
-          <p className="flex flex-wrap items-center gap-3">
+          <p className="flex flex-wrap items-center gap-3.5">
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               Đếm ngược {activeConfig.durationMinutes} phút (tự nộp khi hết giờ)
@@ -346,7 +350,7 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
               bankFilter,
             })
           }
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent-solid)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+          className="tactile-btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
         >
           <Play className="h-4 w-4 fill-current" aria-hidden="true" />
           <span>Bắt đầu làm bài thi</span>

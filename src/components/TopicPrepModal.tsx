@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, CheckCircle2, Clock, Play, X } from 'lucide-react
 import { TOPIC_THEORY_MAP } from '../data/theory';
 import { TOPIC_MAP } from '../data/topics';
 import type { TopicId } from '../types/quiz';
+import { TOPIC_VISUAL_META } from './ui/topicMeta';
 
 interface TopicPrepModalProps {
   open: boolean;
@@ -74,10 +75,12 @@ export function TopicPrepModal({
 
   const topic = TOPIC_MAP[topicId];
   const theory = TOPIC_THEORY_MAP[topicId];
+  const visual = TOPIC_VISUAL_META[topicId];
+  const TopicIcon = visual.icon;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -85,60 +88,72 @@ export function TopicPrepModal({
     >
       <div
         ref={panelRef}
-        className="animate-panel-reveal w-full max-w-lg rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-lg)]"
+        className="tactile-surface animate-panel-reveal w-full max-w-lg rounded-2xl p-6 shadow-[var(--shadow-lg)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--accent)]">
-                {topic.id}
-              </span>
-              <span className="font-mono text-xs text-[var(--text-muted)]">
-                {questionCount} câu · {bankLabel}
-              </span>
-              {alreadyStudied && (
-                <span className="inline-flex items-center gap-1 rounded bg-[var(--success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--success)]">
-                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                  <span>Đã ôn lý thuyết</span>
+          <div className="flex items-start gap-3">
+            <span
+              className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+              style={{
+                backgroundColor: visual.softVar,
+                borderColor: visual.borderVar,
+                color: visual.colorVar,
+              }}
+            >
+              <TopicIcon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+                  {topic.id}
                 </span>
-              )}
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {questionCount} câu · {bankLabel}
+                </span>
+                {alreadyStudied && (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--success-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--success)]">
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                    <span>Đã ôn lý thuyết</span>
+                  </span>
+                )}
+              </div>
+              <h2 id={titleId} className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
+                {topic.title}
+              </h2>
             </div>
-            <h2 id={titleId} className="mt-2 text-lg font-bold text-[var(--text-primary)]">
-              {topic.title}
-            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại chuẩn bị"
-            className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
           Bạn muốn xem nhanh một lượt lý thuyết kèm sơ đồ kiến trúc trước, hay bắt đầu làm bài kiểm
           tra trắc nghiệm ngay?
         </p>
 
         {/* Quick Topic Preview */}
-        <div className="mt-4 rounded-lg border border-[var(--info-border)] bg-[var(--info-soft)] p-3.5">
+        <div className="mt-4 rounded-xl border border-[var(--info-border)] bg-[var(--info-soft)] p-4">
           <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--info)]">
             <span className="inline-flex items-center gap-1.5">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Nội dung ôn lý thuyết ({theory.sections.length} mục + sơ đồ)</span>
             </span>
-            <span className="inline-flex items-center gap-1 font-medium">
+            <span className="inline-flex items-center gap-1 font-semibold">
               <Clock className="h-3 w-3" aria-hidden="true" />~{theory.readingMinutes} phút
             </span>
           </div>
-          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-[var(--text-primary)]">
+          <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--text-primary)]">
             {theory.examChecklist.slice(0, 3).map((item) => (
-              <li key={item} className="flex items-start gap-1.5">
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--info)]" />
+              <li key={item} className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--info)]" />
                 <span className="line-clamp-2">{item}</span>
               </li>
             ))}
@@ -149,9 +164,9 @@ export function TopicPrepModal({
           <button
             type="button"
             onClick={onReviewTheoryFirst}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
+            className="tactile-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"
           >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <BookOpen className="h-4 w-4 text-[var(--info)]" aria-hidden="true" />
             <span>Ôn lý thuyết trước</span>
           </button>
 
@@ -159,7 +174,7 @@ export function TopicPrepModal({
             ref={startBtnRef}
             type="button"
             onClick={onStartQuizNow}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
+            className="tactile-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
           >
             <Play className="h-4 w-4 fill-current" aria-hidden="true" />
             <span>Bắt đầu làm bài ngay</span>

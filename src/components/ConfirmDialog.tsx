@@ -38,7 +38,6 @@ export function ConfirmDialog({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus safe Cancel button for destructive actions to prevent accidental Enter confirmation
     if (variant === 'danger') {
       cancelRef.current?.focus();
     } else {
@@ -80,7 +79,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
       role={variant === 'danger' ? 'alertdialog' : 'dialog'}
       aria-modal="true"
       aria-labelledby={titleId}
@@ -89,13 +88,13 @@ export function ConfirmDialog({
     >
       <div
         ref={panelRef}
-        className="animate-panel-reveal w-full max-w-md rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-lg)]"
+        className="tactile-surface animate-panel-reveal w-full max-w-md rounded-2xl p-6 shadow-[var(--shadow-lg)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <div
-              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+              className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                 variant === 'danger'
                   ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
                   : 'bg-[var(--accent-soft)] text-[var(--accent)]'
@@ -104,7 +103,7 @@ export function ConfirmDialog({
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 id={titleId} className="text-base font-bold text-[var(--text-primary)]">
+              <h2 id={titleId} className="text-base font-extrabold text-[var(--text-primary)]">
                 {title}
               </h2>
               <p
@@ -119,7 +118,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             aria-label="Đóng hộp thoại"
-            className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -130,7 +129,7 @@ export function ConfirmDialog({
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="tactile-btn-secondary rounded-xl px-4 py-2 text-sm font-semibold"
           >
             {cancelLabel}
           </button>
@@ -138,10 +137,8 @@ export function ConfirmDialog({
             ref={confirmRef}
             type="button"
             onClick={onConfirm}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors ${
-              variant === 'danger'
-                ? 'bg-[var(--danger-solid)] hover:opacity-90'
-                : 'bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)]'
+            className={`rounded-xl px-4 py-2 text-sm font-bold ${
+              variant === 'danger' ? 'tactile-btn-danger' : 'tactile-btn-primary'
             }`}
           >
             {confirmLabel}

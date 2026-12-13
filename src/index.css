@@ -2,96 +2,158 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #fafaf8;
+  /* Core Neutral Layers — Academic Studio Paper */
+  --bg-canvas: #f7f6f2;
+  --bg-sidebar: #efece6;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3f2ee;
+  --bg-subtle: #efeee9;
   --bg-elevated: #ffffff;
-  --bg-code: #f5f4f0;
+  --bg-code: #151922;
+  --text-code: #e8edf5;
+  --border-code: #262e3e;
 
-  --text-primary: #14181f;
-  --text-secondary: #4a5260;
-  --text-muted: #596270;
+  /* Ink Hierarchy (all >= 4.5:1 WCAG AA on surface & canvas) */
+  --text-primary: #12161f;
+  --text-secondary: #434c5c;
+  --text-muted: #5c6677;
 
-  --border-default: #e4e3dd;
-  --border-strong: #cbc9c0;
+  /* Tactile Structural Borders */
+  --border-default: #e2dfd6;
+  --border-strong: #c8c3b6;
+  --border-edge: #d6d2c7;
 
+  /* PTIT Crimson Signature Accent */
   --accent: #c81e2b;
-  --accent-hover: #a91823;
+  --accent-hover: #a61521;
   --accent-solid: #c81e2b;
-  --accent-solid-hover: #a91823;
-  --accent-soft: #fdf2f3;
-  --accent-border: #f5c2c7;
+  --accent-solid-hover: #b01824;
+  --accent-edge: #8d111b;
+  --accent-soft: #fdf1f2;
+  --accent-border: #f3c1c6;
   --accent-contrast: #ffffff;
 
-  --success: #157347;
+  /* Semantic Feedback Tokens */
+  --success: #147047;
   --success-solid: #157347;
-  --success-soft: #eef8f2;
-  --success-border: #a3d9b8;
+  --success-edge: #0f5635;
+  --success-soft: #edf8f2;
+  --success-border: #9fd8b7;
 
   --danger: #be123c;
   --danger-solid: #be123c;
-  --danger-soft: #fff1f2;
+  --danger-edge: #930d2e;
+  --danger-soft: #fff1f3;
   --danger-border: #fda4af;
 
-  --warning: #b45309;
-  --warning-soft: #fffbeb;
-  --warning-border: #fcd34d;
+  --warning: #a14d0a;
+  --warning-solid: #c25e0e;
+  --warning-soft: #fff9eb;
+  --warning-border: #f7cc6b;
 
   --info: #1d4ed8;
-  --info-soft: #eff6ff;
-  --info-border: #bfdbfe;
+  --info-solid: #1d4ed8;
+  --info-soft: #eff5ff;
+  --info-border: #bdd6fe;
 
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.04);
-  --shadow-md: 0 6px 18px rgba(20, 24, 31, 0.06);
-  --shadow-lg: 0 14px 34px rgba(20, 24, 31, 0.1);
+  /* Curriculum Pillar Accents (4 disciplined groups across 12 MAD modules) */
+  --pillar-foundation: #c81e2b;
+  --pillar-foundation-soft: #fdf1f2;
+  --pillar-foundation-border: #f3c1c6;
+
+  --pillar-ui: #1d4ed8;
+  --pillar-ui-soft: #eff5ff;
+  --pillar-ui-border: #bdd6fe;
+
+  --pillar-data: #0f766e;
+  --pillar-data-soft: #ecfdf9;
+  --pillar-data-border: #99e2d8;
+
+  --pillar-ship: #a14d0a;
+  --pillar-ship-soft: #fff9eb;
+  --pillar-ship-border: #f7cc6b;
+
+  /* Realistic Soft Elevation */
+  --shadow-sm: 0 1px 2px rgba(18, 22, 31, 0.04), 0 1px 3px rgba(18, 22, 31, 0.03);
+  --shadow-md: 0 6px 16px -2px rgba(18, 22, 31, 0.07), 0 2px 6px -1px rgba(18, 22, 31, 0.04);
+  --shadow-lg: 0 18px 38px -6px rgba(18, 22, 31, 0.14), 0 6px 14px -4px rgba(18, 22, 31, 0.06);
 }
 
 .dark {
   color-scheme: dark;
-  --bg-canvas: #0f1218;
-  --bg-surface: #171c26;
-  --bg-subtle: #1e2533;
-  --bg-elevated: #1f2634;
-  --bg-code: #121721;
+  /* Core Neutral Layers — Late-Night Study Studio */
+  --bg-canvas: #0d1117;
+  --bg-sidebar: #090c11;
+  --bg-surface: #151b24;
+  --bg-subtle: #1c2432;
+  --bg-elevated: #1f2837;
+  --bg-code: #090c11;
+  --text-code: #e8edf5;
+  --border-code: #263042;
 
-  --text-primary: #f1f3f7;
-  --text-secondary: #b6bfce;
-  --text-muted: #939fb3;
+  /* Ink Hierarchy (>= 4.5:1 on dark surfaces) */
+  --text-primary: #f1f4f9;
+  --text-secondary: #b6c1d2;
+  --text-muted: #8f9db3;
 
-  --border-default: #293245;
-  --border-strong: #3b4760;
+  /* Tactile Structural Borders */
+  --border-default: #253042;
+  --border-strong: #37465f;
+  --border-edge: #1e2736;
 
-  /* Text/icon semantic colors optimized for >= 4.5:1 on dark surfaces */
-  --accent: #f46671;
-  --accent-hover: #f8858e;
-  /* Solid fill colors optimized for >= 5.5:1 with #ffffff foreground */
+  /* PTIT Crimson Dark-Optimized */
+  --accent: #f66b76;
+  --accent-hover: #fa8a93;
   --accent-solid: #c81e2b;
-  --accent-solid-hover: #b31925;
-  --accent-soft: #2e1920;
-  --accent-border: #682834;
+  --accent-solid-hover: #d72634;
+  --accent-edge: #83111a;
+  --accent-soft: #2c171f;
+  --accent-border: #682835;
   --accent-contrast: #ffffff;
 
+  /* Semantic Feedback Tokens */
   --success: #34d399;
   --success-solid: #157347;
-  --success-soft: #122822;
-  --success-border: #1e5a47;
+  --success-edge: #0d4b2e;
+  --success-soft: #112620;
+  --success-border: #1d5745;
 
   --danger: #fb7185;
   --danger-solid: #be123c;
-  --danger-soft: #2f1720;
-  --danger-border: #6d2436;
+  --danger-edge: #880c2b;
+  --danger-soft: #2e161f;
+  --danger-border: #6e2436;
 
   --warning: #fbbf24;
-  --warning-soft: #2c2313;
-  --warning-border: #6b4e16;
+  --warning-solid: #b45309;
+  --warning-soft: #2a2112;
+  --warning-border: #6b4d16;
 
   --info: #60a5fa;
-  --info-soft: #152238;
+  --info-solid: #1d4ed8;
+  --info-soft: #142238;
   --info-border: #284778;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+  /* Curriculum Pillar Accents (Dark Mode) */
+  --pillar-foundation: #f66b76;
+  --pillar-foundation-soft: #2c171f;
+  --pillar-foundation-border: #682835;
+
+  --pillar-ui: #60a5fa;
+  --pillar-ui-soft: #142238;
+  --pillar-ui-border: #284778;
+
+  --pillar-data: #2dd4bf;
+  --pillar-data-soft: #102927;
+  --pillar-data-border: #1d5954;
+
+  --pillar-ship: #fbbf24;
+  --pillar-ship-soft: #2a2112;
+  --pillar-ship-border: #6b4d16;
+
+  /* Dark Mode Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 22px -2px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 44px -6px rgba(0, 0, 0, 0.62);
 }
 
 @layer base {
@@ -140,6 +202,153 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Tactile Academy Surface & Control Grammar — radius-conforming inset bevels */
+.tactile-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow:
+    inset 0 -2px 0 var(--border-edge),
+    var(--shadow-sm);
+}
+
+.tactile-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow:
+    inset 0 -2px 0 var(--border-edge),
+    var(--shadow-sm);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.tactile-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow:
+    inset 0 -2px 0 var(--border-strong),
+    var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.tactile-btn-primary {
+  background-color: var(--accent-solid);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent-solid);
+  box-shadow:
+    inset 0 -2px 0 var(--accent-edge),
+    var(--shadow-sm);
+  transition:
+    background-color 140ms ease,
+    transform 100ms ease,
+    box-shadow 140ms ease;
+}
+
+.tactile-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-solid-hover);
+}
+
+.tactile-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 -1px 0 var(--accent-edge);
+}
+
+.tactile-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  box-shadow:
+    inset 0 -2px 0 var(--border-edge),
+    var(--shadow-sm);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 100ms ease;
+}
+
+.tactile-btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.tactile-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 -1px 0 var(--border-edge);
+}
+
+.tactile-btn-ink {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  border: 1px solid var(--text-primary);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    var(--shadow-sm);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 100ms ease;
+}
+
+.tactile-btn-ink:hover:not(:disabled) {
+  background-color: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-contrast);
+  box-shadow:
+    inset 0 -2px 0 var(--accent-edge),
+    var(--shadow-sm);
+}
+
+.tactile-btn-ink:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tactile-btn-danger {
+  background-color: var(--danger-solid);
+  color: #ffffff;
+  border: 1px solid var(--danger-solid);
+  box-shadow:
+    inset 0 -2px 0 var(--danger-edge),
+    var(--shadow-sm);
+  transition:
+    opacity 140ms ease,
+    transform 100ms ease;
+}
+
+.tactile-btn-danger:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.tactile-btn-danger:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Tactile Quiz Option Card (Brilliant / Duolingo-inspired crisp press feel) */
+.tactile-option {
+  border-width: 1.5px;
+  box-shadow:
+    inset 0 -2px 0 rgba(18, 22, 31, 0.08),
+    var(--shadow-sm);
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.tactile-option:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 -2px 0 rgba(18, 22, 31, 0.12),
+    var(--shadow-md);
+}
+
+.tactile-option:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: inset 0 -1px 0 rgba(18, 22, 31, 0.08);
+}
+
 .kbd-cap {
   display: inline-flex;
   align-items: center;
@@ -155,7 +364,7 @@
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 /* Custom subtle scrollbars themed to the palette */
@@ -177,6 +386,7 @@
   background: var(--text-muted);
 }
 
+/* Purposeful State Motion */
 @keyframes panel-reveal {
   from {
     opacity: 0;
@@ -188,15 +398,39 @@
   }
 }
 
+@keyframes answer-nudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
 .animate-panel-reveal {
   animation: panel-reveal 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-answer-nudge {
+  animation: answer-nudge 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-panel-reveal {
+  .animate-panel-reveal,
+  .animate-answer-nudge {
     animation: none;
+  }
+  .tactile-card-interactive,
+  .tactile-option,
+  .tactile-btn-primary,
+  .tactile-btn-secondary {
+    transition: none;
+    transform: none;
   }
 }

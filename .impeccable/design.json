@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T08:00:00Z",
+  "title": "Design System: PTIT MAD Prep",
+  "extensions": {
+    "colorMeta": {
+      "ptit-crimson": {
+        "role": "primary",
+        "displayName": "PTIT Crimson",
+        "canonical": "#c81e2b",
+        "tonalRamp": ["#4a090e", "#6d0e16", "#8d111b", "#b01824", "#c81e2b", "#e14a56", "#f3c1c6", "#fdf1f2"]
+      },
+      "studio-paper": {
+        "role": "neutral",
+        "displayName": "Academic Studio Paper",
+        "canonical": "#f7f6f2",
+        "tonalRamp": ["#12161f", "#253042", "#434c5c", "#5c6677", "#c8c3b6", "#e2dfd6", "#efece6", "#f7f6f2"]
+      },
+      "info-cobalt": {
+        "role": "secondary",
+        "displayName": "Info Cobalt",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#0f2459", "#153482", "#1d4ed8", "#3b6be6", "#60a5fa", "#93c5fd", "#bdd6fe", "#eff5ff"]
+      },
+      "pillar-data-teal": {
+        "role": "secondary",
+        "displayName": "Data Pillar Teal",
+        "canonical": "#0f766e",
+        "tonalRamp": ["#083834", "#0c524c", "#0f766e", "#14998e", "#2dd4bf", "#5eead4", "#99e2d8", "#ecfdf9"]
+      },
+      "success-emerald": {
+        "role": "tertiary",
+        "displayName": "Mastery Emerald",
+        "canonical": "#147047",
+        "tonalRamp": ["#093320", "#0f5635", "#147047", "#1d945f", "#34d399", "#6ee7b7", "#9fd8b7", "#edf8f2"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Page Headline", "purpose": "Primary H1 page heading, one per screen." },
+      "title": { "displayName": "Section & Stem Title", "purpose": "Section headers and quiz question stems." },
+      "body": { "displayName": "Reading Body", "purpose": "Pedagogical explanations, theory prose, and answer options." },
+      "mono": { "displayName": "Technical Monospace", "purpose": "Code blocks, topic codes, timers, and keyboard keycaps." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 2px rgba(18, 22, 31, 0.04), 0 1px 3px rgba(18, 22, 31, 0.03)", "purpose": "Resting tactile surface contact." },
+      { "name": "shadow-md", "value": "0 6px 16px -2px rgba(18, 22, 31, 0.07), 0 2px 6px -1px rgba(18, 22, 31, 0.04)", "purpose": "Interactive hover elevation on topic cards and quiz options." },
+      { "name": "shadow-lg", "value": "0 18px 38px -6px rgba(18, 22, 31, 0.14), 0 6px 14px -4px rgba(18, 22, 31, 0.06)", "purpose": "Modal dialogs and mobile slide-over drawers." }
+    ],
+    "motion": [
+      { "name": "ease-tactile", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Snappy 160-180ms card lift and explanation drawer reveal." },
+      { "name": "duration-press", "value": "100ms", "purpose": "Immediate active press feedback on tactile buttons and quiz options." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Tactile Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "PTIT Crimson primary action button with smooth radius-conforming inset bevel.",
+      "html": "<button class=\"ds-btn-primary\">Thi thử Tổng hợp</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-solid, #c81e2b); color: #ffffff; border: 1px solid var(--accent-solid, #c81e2b); border-radius: 12px; padding: 10px 16px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: inset 0 -2px 0 var(--accent-edge, #8d111b), 0 1px 2px rgba(18,22,31,0.06); transition: background-color 140ms ease, transform 100ms ease; } .ds-btn-primary:hover { background: var(--accent-solid-hover, #b01824); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #c81e2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Tactile Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Crisp white tactile button for secondary study actions.",
+      "html": "<button class=\"ds-btn-secondary\">Ôn lý thuyết</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface, #ffffff); color: var(--text-primary, #12161f); border: 1px solid var(--border-default, #e2dfd6); border-radius: 12px; padding: 10px 14px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: inset 0 -2px 0 var(--border-edge, #d6d2c7), 0 1px 2px rgba(18,22,31,0.04); transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease; } .ds-btn-secondary:hover { background: var(--bg-subtle, #efeee9); border-color: var(--border-strong, #c8c3b6); } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Tactile Quiz Option Card",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Firm pressable multiple-choice card with monospace letter badge and instant selection feedback.",
+      "html": "<button class=\"ds-quiz-opt\"><span class=\"ds-quiz-key\">A</span><span>Tách biệt UI Layer và Data Layer theo nguyên tắc Unidirectional Data Flow</span></button>",
+      "css": ".ds-quiz-opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--bg-surface, #ffffff); color: var(--text-primary, #12161f); border: 1.5px solid var(--border-default, #e2dfd6); border-radius: 12px; padding: 14px 16px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: inset 0 -2px 0 rgba(18,22,31,0.08), 0 1px 2px rgba(18,22,31,0.04); transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 150ms ease, background-color 150ms ease; } .ds-quiz-opt:hover { transform: translateY(-1px); border-color: var(--accent, #c81e2b); background: var(--accent-soft, #fdf1f2); } .ds-quiz-opt:active { transform: translateY(1px); } .ds-quiz-key { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong, #c8c3b6); background: var(--bg-subtle, #efeee9); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; color: var(--text-secondary, #434c5c); flex-shrink: 0; }"
+    },
+    {
+      "name": "Mastery Ring",
+      "kind": "custom",
+      "description": "Animated SVG circular progress ring displaying exact tabular mastery percentage.",
+      "html": "<div class=\"ds-ring\"><svg width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><circle cx=\"36\" cy=\"36\" r=\"30\" fill=\"none\" stroke=\"#efeee9\" stroke-width=\"7\"/><circle cx=\"36\" cy=\"36\" r=\"30\" fill=\"none\" stroke=\"#c81e2b\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"188.5\" stroke-dashoffset=\"49\" transform=\"rotate(-90 36 36)\"/></svg><span class=\"ds-ring-val\">74%</span></div>",
+      "css": ".ds-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; } .ds-ring-val { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--text-primary, #12161f); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Keyboard Shortcut Keycap",
+      "kind": "chip",
+      "description": "Physical tactile keycap cue for zero-mouse quiz ergonomics.",
+      "html": "<kbd class=\"ds-kbd\">Enter</kbd>",
+      "css": ".ds-kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--text-secondary, #434c5c); background: var(--bg-subtle, #efeee9); border: 1px solid var(--border-strong, #c8c3b6); border-bottom-width: 2px; border-radius: 6px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tactile Interactive Academy",
+    "overview": "PTIT MAD Prep is built for focused university exam preparation — pairing the tactile clarity of interactive learning studios (Brilliant.org, Duolingo) with the calm rigor of a modern academic LMS shell. Rather than decorating dashboards with gratuitous gradients or generic KPI grids, surfaces rely on distinct neutral layering, radius-conforming inset tactile edges, animated circular Mastery Rings, and instant state-driven feedback.",
+    "keyCharacteristics": [
+      "Warm academic stone canvas paired with a dedicated recessed sidebar rail and crisp pure-white tactile cards.",
+      "PTIT Crimson reserved strictly for primary actions, active navigation/selection emphasis, and mastery momentum.",
+      "Four disciplined curriculum pillar colors distinguishing the 12 MAD syllabus modules without visual noise.",
+      "Tactile pressable answer cards, physical keyboard keycaps, and dark-studio code blocks in both themes."
+    ],
+    "rules": [
+      { "name": "The Earned Accent Rule", "body": "PTIT Crimson appears only on primary actions, active selection states, and progress emphasis — never on inactive badges or decorative headers.", "section": "colors" },
+      { "name": "The Dual-Layer Neutral Rule", "body": "The navigation sidebar always sits on its own recessed neutral layer (--bg-sidebar) distinct from both the page canvas (--bg-canvas) and interactive cards (--bg-surface).", "section": "colors" },
+      { "name": "The No-Eyebrow Rule", "body": "Headings stand on their own weight; never stack small uppercase kicker labels above section or page headings.", "section": "typography" },
+      { "name": "The Smooth-Bevel Rule", "body": "Tactile 3D button and card bottom edges are rendered via inset box-shadows rather than thick directional borders so corners curve cleanly without border-join artifacts.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Be Vietnam Pro for all Vietnamese prose and reserve JetBrains Mono strictly for code, IDs, timers, tabular counts, and <kbd> caps.",
+      "Do preserve zero-mouse keyboard shortcuts (1–4, Enter, ←/→, H, F, S, E, G, ?) and non-color state indicators (icons + text labels) on every interactive state.",
+      "Do pair every new topic or assessment view with TOPIC_VISUAL_META pillar icons and semantic CSS custom properties so both light and dark modes stay WCAG AA compliant."
+    ],
+    "donts": [
+      "Don't place uppercase eyebrow/kicker labels above headings or use gradient text fills.",
+      "Don't use thick colored border-left / border-right bars (> 1px) or hard zero-blur neobrutalist offset shadows on cards and callouts.",
+      "Don't nest bordered cards inside bordered cards; separate structured explanation blocks with hairline dividers and subtle tonal fills instead."
+    ]
+  }
+}

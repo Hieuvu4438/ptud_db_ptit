@@ -86,7 +86,7 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -94,13 +94,13 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
     >
       <div
         ref={panelRef}
-        className="animate-panel-reveal max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-lg)]"
+        className="tactile-surface animate-panel-reveal max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6 shadow-[var(--shadow-lg)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-4">
           <div className="flex items-center gap-2.5">
             <Keyboard className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <h2 id={titleId} className="text-base font-bold text-[var(--text-primary)]">
+            <h2 id={titleId} className="text-base font-extrabold text-[var(--text-primary)]">
               Phím tắt làm bài không cần chuột
             </h2>
           </div>
@@ -109,7 +109,7 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Đóng bảng phím tắt"
-            className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -123,14 +123,12 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
         <div className="mt-4 space-y-5">
           {SHORTCUT_GROUPS.map((group) => (
             <section key={group.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                {group.title}
-              </h3>
-              <ul className="mt-2 divide-y divide-[var(--border-default)] rounded-lg border border-[var(--border-default)]">
+              <h3 className="text-xs font-bold text-[var(--text-muted)]">{group.title}</h3>
+              <ul className="mt-2 divide-y divide-[var(--border-default)] rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]">
                 {group.items.map((item) => (
                   <li
                     key={item.desc}
-                    className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm"
+                    className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-sm"
                   >
                     <span className="text-[var(--text-primary)]">{item.desc}</span>
                     <span className="flex items-center gap-1">

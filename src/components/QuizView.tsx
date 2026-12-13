@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Code2,
   Copy,
   Flag,
   HelpCircle,
@@ -24,7 +25,11 @@ import {
 import { QUESTION_MAP } from '../data/questions';
 import { TOPIC_MAP } from '../data/topics';
 import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
-import { getCorrectOptionIndices, getSelectedDisplayIndices, hasSelectedOptions } from '../lib/answers';
+import {
+  getCorrectOptionIndices,
+  getSelectedDisplayIndices,
+  hasSelectedOptions,
+} from '../lib/answers';
 import { formatTimer } from '../lib/shuffle';
 import type { QuizSession, TopicId } from '../types/quiz';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -34,9 +39,18 @@ import { BankBadge, SourceCitationBox } from './SourceCitationBox';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 const DIFFICULTY_META = {
-  easy: { label: 'Dễ', classes: 'bg-[var(--success-soft)] text-[var(--success)] border-[var(--success-border)]' },
-  medium: { label: 'Trung bình', classes: 'bg-[var(--warning-soft)] text-[var(--warning)] border-[var(--warning-border)]' },
-  hard: { label: 'Khó', classes: 'bg-[var(--danger-soft)] text-[var(--danger)] border-[var(--danger-border)]' },
+  easy: {
+    label: 'Dễ',
+    classes: 'bg-[var(--success-soft)] text-[var(--success)] border-[var(--success-border)]',
+  },
+  medium: {
+    label: 'Trung bình',
+    classes: 'bg-[var(--warning-soft)] text-[var(--warning)] border-[var(--warning-border)]',
+  },
+  hard: {
+    label: 'Khó',
+    classes: 'bg-[var(--danger-soft)] text-[var(--danger)] border-[var(--danger-border)]',
+  },
 } as const;
 
 interface QuizViewProps {
@@ -97,7 +111,6 @@ export function QuizView({
   const question = currentItem ? QUESTION_MAP[currentItem.questionId] : undefined;
   const attempt = currentItem ? session.attempts[currentItem.questionId] : undefined;
 
-  // Reset explanation and hint open state when navigating to a new question
   useEffect(() => {
     setExplanationOpen(autoShowExplanation);
     setHintOpen(Boolean(attempt?.hintUsed && !attempt?.checked));
@@ -115,7 +128,6 @@ export function QuizView({
     }
   }, [question, session.mode, hintOpen, onRevealHint]);
 
-  // Wall-clock delta countdown timer for exam mode (immune to background tab throttling)
   useEffect(() => {
     if (session.mode !== 'exam' || session.completed) return;
     let lastTick = Date.now();
@@ -170,7 +182,6 @@ export function QuizView({
       return;
     }
 
-    // Immediate-check modes (practice / wrong-review / bookmarked / keyword)
     if (!attempt.checked) {
       if (hasSelectedOptions(attempt)) {
         onCheckAnswer(question.id);
@@ -251,7 +262,7 @@ export function QuizView({
         <button
           type="button"
           onClick={onExitAndSave}
-          className="mt-4 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)]"
+          className="tactile-btn-primary mt-4 rounded-xl px-4 py-2 text-sm font-bold"
         >
           Quay về tổng quan
         </button>
@@ -261,9 +272,9 @@ export function QuizView({
 
   const multiple = Boolean(question.correctIndices);
   const correctOptions = getCorrectOptionIndices(question);
-  const correctLetters = currentItem.optionOrder.flatMap((index, displayIndex) =>
-    correctOptions.includes(index) ? [OPTION_LETTERS[displayIndex]] : []
-  ).join(', ');
+  const correctLetters = currentItem.optionOrder
+    .flatMap((index, displayIndex) => (correctOptions.includes(index) ? [OPTION_LETTERS[displayIndex]] : []))
+    .join(', ');
   const selectedOptions = getSelectedDisplayIndices(attempt);
   const topic = TOPIC_MAP[question.topicId];
   const diffMeta = DIFFICULTY_META[question.difficulty];
@@ -276,6 +287,9 @@ export function QuizView({
     session.mode === 'exam' &&
     typeof session.remainingSeconds === 'number' &&
     session.remainingSeconds <= 60;
+
+  const progressPercent =
+    stats.total > 0 ? Math.round(((session.currentIndex + 1) / stats.total) * 100) : 0;
 
   async function handleCopyQuestion() {
     if (!question || !currentItem) return;
@@ -298,140 +312,142 @@ export function QuizView({
         copyTimerRef.current = null;
       }, 1800);
     } catch {
-      // Clipboard API unavailable in restricted contexts
+      // Clipboard API unavailable
     }
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-      {/* Sticky Session Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
-        <div className="flex min-w-0 items-center gap-3">
-          <button
-            type="button"
-            data-kb-ignore-enter="true"
-            onClick={onExitAndSave}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-          >
-            <Save className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Lưu & Thoát</span>
-          </button>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold text-[var(--text-primary)]">{session.title}</h1>
-            <p className="truncate text-xs text-[var(--text-muted)]">
-              Checkpoint tự động lưu · {session.subtitle}
-            </p>
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+      {/* Zen Focus Top Anchor Bar */}
+      <div className="tactile-surface overflow-hidden rounded-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              data-kb-ignore-enter="true"
+              onClick={onExitAndSave}
+              className="tactile-btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              <Save className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Lưu & Thoát</span>
+            </button>
+            <div className="min-w-0">
+              <h1 className="truncate text-sm font-bold text-[var(--text-primary)]">
+                {session.title}
+              </h1>
+              <p className="truncate text-xs text-[var(--text-muted)]">
+                Checkpoint tự động lưu · {session.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {session.mode === 'exam' && typeof session.remainingSeconds === 'number' ? (
+              <div
+                role="timer"
+                aria-live="off"
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold tabular-nums ${
+                  isCriticalTime
+                    ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
+                    : isLowTime
+                      ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                }`}
+              >
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                <span>{formatTimer(session.remainingSeconds)}</span>
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 font-mono text-xs font-bold tabular-nums">
+                <span className="text-[var(--success)]">{stats.correct} đúng</span>
+                <span className="text-[var(--border-strong)]">/</span>
+                <span className="text-[var(--danger)]">{stats.wrong} sai</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-kb-ignore-enter="true"
+              onClick={() => setConfirmAction('restart')}
+              title="Làm lại phiên này từ đầu"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Làm lại</span>
+            </button>
+
+            <button
+              type="button"
+              data-kb-ignore-enter="true"
+              onClick={() => setShowMobileNav(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] lg:hidden"
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="font-mono tabular-nums">
+                {session.currentIndex + 1}/{stats.total}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (session.mode === 'exam' || stats.unanswered > 0) {
+                  setConfirmAction('submit');
+                } else {
+                  onFinishSession();
+                }
+              }}
+              className="tactile-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold"
+            >
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{session.mode === 'exam' ? 'Nộp bài thi' : 'Kết thúc phiên'}</span>
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {session.mode === 'exam' && typeof session.remainingSeconds === 'number' ? (
-            <div
-              role="timer"
-              aria-live="off"
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-sm font-semibold tabular-nums ${
-                isCriticalTime
-                  ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
-                  : isLowTime
-                    ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]'
-                    : 'border-[var(--border-default)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-              }`}
-            >
-              <Clock className="h-4 w-4" aria-hidden="true" />
-              <span>{formatTimer(session.remainingSeconds)}</span>
-            </div>
-          ) : (
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium tabular-nums">
-              <span className="text-[var(--success)]">{stats.correct} đúng</span>
-              <span className="text-[var(--border-strong)]">/</span>
-              <span className="text-[var(--danger)]">{stats.wrong} sai</span>
-            </div>
-          )}
-
-          <button
-            type="button"
-            data-kb-ignore-enter="true"
-            onClick={() => setConfirmAction('restart')}
-            title="Làm lại phiên này từ đầu"
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-default)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Làm lại</span>
-          </button>
-
-          <button
-            type="button"
-            data-kb-ignore-enter="true"
-            onClick={() => setShowMobileNav(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] lg:hidden"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="tabular-nums">
-              {session.currentIndex + 1}/{stats.total}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (session.mode === 'exam' || stats.unanswered > 0) {
-                setConfirmAction('submit');
-              } else {
-                onFinishSession();
-              }
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
-          >
-            <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{session.mode === 'exam' ? 'Nộp bài thi' : 'Kết thúc phiên'}</span>
-          </button>
+        {/* Flush Integrated Progress Rail */}
+        <div
+          role="progressbar"
+          aria-label="Tiến độ phiên làm bài"
+          aria-valuenow={progressPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="h-1.5 w-full bg-[var(--bg-subtle)]"
+        >
+          <div
+            className="h-full bg-[var(--accent-solid)] transition-[width] duration-300 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div
-        role="progressbar"
-        aria-label="Tiến độ phiên làm bài"
-        aria-valuenow={stats.total > 0 ? Math.round(((session.currentIndex + 1) / stats.total) * 100) : 0}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
-      >
-        <div
-          className="h-full rounded-full bg-[var(--accent)] transition-all duration-200"
-          style={{
-            width: `${stats.total > 0 ? Math.round(((session.currentIndex + 1) / stats.total) * 100) : 0}%`,
-          }}
-        />
-      </div>
-
-      {/* Main Split Workspace */}
+      {/* Main Split Focus Workspace */}
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Question Area */}
+        {/* Question Stage */}
         <div className="lg:col-span-8 xl:col-span-9">
-          <article className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7">
-            {/* Meta Row */}
+          <article className="tactile-surface rounded-2xl p-5 sm:p-7">
+            {/* Meta & Utility Row */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-sm font-bold tabular-nums text-[var(--text-primary)]">
+                <span className="font-mono text-sm font-extrabold tabular-nums text-[var(--text-primary)]">
                   Câu {session.currentIndex + 1}
-                  <span className="font-normal text-[var(--text-muted)]">/{stats.total}</span>
+                  <span className="font-medium text-[var(--text-muted)]">/{stats.total}</span>
                 </span>
-                <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
                   {question.id}
                 </span>
                 <BankBadge bankId={question.bankId} />
                 <span
-                  className={`rounded border px-2 py-0.5 text-xs font-medium ${diffMeta.classes}`}
+                  className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${diffMeta.classes}`}
                 >
                   {diffMeta.label}
                 </span>
                 {multiple && (
-                  <span className="rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--info)]">
+                  <span className="rounded-md border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-xs font-bold text-[var(--info)]">
                     Chọn nhiều đáp án
                   </span>
                 )}
-                <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
+                <span className="hidden text-xs font-medium text-[var(--text-muted)] sm:inline">
                   · {topic?.title}
                 </span>
               </div>
@@ -443,10 +459,10 @@ export function QuizView({
                   onClick={() => onToggleFlag(question.id)}
                   aria-pressed={attempt.flagged}
                   title="Gắn cờ cần xem lại (phím F)"
-                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                     attempt.flagged
                       ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]'
-                      : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                      : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Flag
@@ -462,10 +478,10 @@ export function QuizView({
                   onClick={() => onToggleBookmark(question.id)}
                   aria-pressed={isBookmarked}
                   title="Lưu câu hỏi vào danh sách Đã đánh dấu (phím S)"
-                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                     isBookmarked
                       ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                      : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Bookmark
@@ -481,7 +497,7 @@ export function QuizView({
                   onClick={handleCopyQuestion}
                   title="Sao chép nội dung câu hỏi"
                   aria-label="Sao chép nội dung câu hỏi"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 >
                   {copiedId === question.id ? (
                     <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
@@ -492,34 +508,41 @@ export function QuizView({
               </div>
             </div>
 
-            {/* Question Prompt */}
-            <div className="mt-5 max-w-[72ch]">
-              <h2 className="text-base font-semibold leading-relaxed text-[var(--text-primary)] sm:text-lg">
+            {/* Question Stem */}
+            <div className="mt-6 max-w-[68ch]">
+              <h2 className="text-base font-bold leading-relaxed text-[var(--text-primary)] sm:text-[1.125rem] sm:leading-[1.65]">
                 {question.question}
               </h2>
             </div>
 
-            {/* Optional Code Snippet */}
+            {/* Dark Studio Code Block */}
             {question.codeSnippet && (
-              <div className="mt-4 overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-code)]">
-                <div className="flex items-center justify-between border-b border-[var(--border-default)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--text-muted)]">
-                  <span className="font-mono">Đoạn mã / Ngữ cảnh kỹ thuật</span>
-                  <span className="font-mono">{question.topicId}</span>
+              <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-code)] bg-[var(--bg-code)]">
+                <div className="flex items-center justify-between border-b border-[var(--border-code)] px-4 py-2 text-[11px] font-medium text-[#9aa8bf]">
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <Code2 className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Đoạn mã / Ngữ cảnh kỹ thuật</span>
+                  </span>
+                  <span className="font-mono font-semibold text-[#c9d4e5]">{question.topicId}</span>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-code)] sm:text-[13px]">
                   <code>{question.codeSnippet}</code>
                 </pre>
               </div>
             )}
 
-            {/* Answer Options */}
+            {/* Tactile Answer Options */}
             {multiple && (
-              <p id="multiple-answer-help" className="mt-5 text-sm font-medium text-[var(--text-secondary)]">
+              <p
+                id="multiple-answer-help"
+                className="mt-5 text-sm font-semibold text-[var(--info)]"
+              >
                 Chọn tất cả phương án đúng
               </p>
             )}
+
             <div
-              className="mt-6 space-y-2.5"
+              className="mt-6 space-y-3"
               role={multiple ? 'group' : 'radiogroup'}
               aria-label="Các phương án trả lời"
               aria-describedby={multiple ? 'multiple-answer-help' : undefined}
@@ -531,27 +554,29 @@ export function QuizView({
                 const isLocked = session.mode !== 'exam' && attempt.checked;
 
                 let containerStyle =
-                  'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/50';
+                  'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-canvas)]';
                 let badgeStyle =
-                  'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
+                  'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] group-hover:border-[var(--text-primary)] group-hover:text-[var(--text-primary)]';
                 let statusTag: { text: string; type: 'correct' | 'wrong' } | null = null;
+                let feedbackAnim = '';
 
                 if (attempt.checked) {
                   if (isCorrectOption) {
                     containerStyle =
-                      'border-[var(--success-border)] bg-[var(--success-soft)]';
+                      'border-[var(--success-solid)] bg-[var(--success-soft)]';
                     badgeStyle =
                       'border-[var(--success-solid)] bg-[var(--success-solid)] text-white';
                     statusTag = { text: 'Đáp án đúng', type: 'correct' };
                   } else if (isSelected && !isCorrectOption) {
                     containerStyle =
-                      'border-[var(--danger-border)] bg-[var(--danger-soft)]';
+                      'border-[var(--danger-solid)] bg-[var(--danger-soft)]';
                     badgeStyle =
                       'border-[var(--danger-solid)] bg-[var(--danger-solid)] text-white';
                     statusTag = { text: 'Bạn đã chọn', type: 'wrong' };
+                    feedbackAnim = 'animate-answer-nudge';
                   } else {
                     containerStyle =
-                      'border-[var(--border-default)] bg-[var(--bg-surface)] opacity-65';
+                      'border-[var(--border-default)] bg-[var(--bg-surface)] opacity-60';
                   }
                 } else if (isSelected) {
                   containerStyle =
@@ -569,28 +594,28 @@ export function QuizView({
                     aria-checked={isSelected}
                     disabled={isLocked}
                     onClick={() => onSelectOption(question.id, displayIdx)}
-                    className={`group flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition-all disabled:cursor-default ${containerStyle}`}
+                    className={`tactile-option group flex w-full items-start gap-3.5 rounded-xl p-4 text-left disabled:cursor-default ${containerStyle} ${feedbackAnim}`}
                   >
                     <span
-                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold transition-colors ${badgeStyle}`}
+                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-extrabold transition-colors ${badgeStyle}`}
                     >
                       {OPTION_LETTERS[displayIdx]}
                     </span>
 
-                    <span className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--text-primary)] sm:text-[15px]">
+                    <span className="min-w-0 flex-1 pt-0.5 text-sm leading-relaxed font-medium text-[var(--text-primary)] sm:text-[15px]">
                       {optionText}
                     </span>
 
-                    <span className="ml-2 flex shrink-0 items-center gap-1.5">
+                    <span className="ml-2 flex shrink-0 items-center gap-1.5 pt-0.5">
                       {statusTag?.type === 'correct' && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--success)]">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-bold text-[var(--success)] shadow-[var(--shadow-sm)]">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span className="hidden sm:inline">{statusTag.text}</span>
                           {multiple && !isSelected && <span>· Bỏ sót</span>}
                         </span>
                       )}
                       {statusTag?.type === 'wrong' && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--danger)]">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-bold text-[var(--danger)] shadow-[var(--shadow-sm)]">
                           <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           <span className="hidden sm:inline">{statusTag.text}</span>
                         </span>
@@ -599,7 +624,7 @@ export function QuizView({
                         <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                       )}
                       {!attempt.checked && (
-                        <kbd className="kbd-cap hidden opacity-60 group-hover:opacity-100 sm:inline-flex">
+                        <kbd className="kbd-cap hidden opacity-65 group-hover:opacity-100 sm:inline-flex">
                           {displayIdx + 1}
                         </kbd>
                       )}
@@ -609,7 +634,7 @@ export function QuizView({
               })}
             </div>
 
-            {/* Hint Reveal Box (Practice / Review modes only) */}
+            {/* Socratic Hint Reveal Box */}
             {canUseHint && hintOpen && question.hint && (
               <div
                 role="region"
@@ -622,7 +647,7 @@ export function QuizView({
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--warning)]">
+                    <p className="text-xs font-bold text-[var(--warning)]">
                       Gợi ý định hướng tư duy
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">
@@ -633,7 +658,7 @@ export function QuizView({
               </div>
             )}
 
-            {/* Action Bar */}
+            {/* Primary Action Bar */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-default)] pt-5">
               <div className="flex items-center gap-2">
                 <button
@@ -641,7 +666,7 @@ export function QuizView({
                   data-kb-ignore-enter="true"
                   disabled={session.currentIndex === 0}
                   onClick={() => onJump(session.currentIndex - 1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Câu trước</span>
@@ -652,7 +677,7 @@ export function QuizView({
                   data-kb-ignore-enter="true"
                   disabled={isLastQuestion}
                   onClick={() => onJump(session.currentIndex + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="tactile-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>Câu sau</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -665,7 +690,7 @@ export function QuizView({
                     aria-expanded={hintOpen}
                     onClick={handleToggleHint}
                     title="Xem gợi ý định hướng tư duy (phím H)"
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
                       hintOpen
                         ? 'border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]'
                         : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--warning-border)] hover:bg-[var(--warning-soft)] hover:text-[var(--warning)]'
@@ -684,7 +709,7 @@ export function QuizView({
                     type="button"
                     aria-expanded={explanationOpen}
                     onClick={() => setExplanationOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-default)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   >
                     {explanationOpen ? (
                       <>
@@ -706,7 +731,7 @@ export function QuizView({
                       type="button"
                       disabled={!hasSelectedOptions(attempt)}
                       onClick={() => onCheckAnswer(question.id)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="tactile-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <span>Kiểm tra đáp án</span>
                       <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">
@@ -717,7 +742,7 @@ export function QuizView({
                     <button
                       type="button"
                       onClick={handlePrimaryAction}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-surface)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
+                      className="tactile-btn-ink inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
                     >
                       <span>{isLastQuestion ? 'Xem bảng tổng kết' : 'Câu tiếp theo'}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -727,7 +752,7 @@ export function QuizView({
                   <button
                     type="button"
                     onClick={handlePrimaryAction}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
+                    className="tactile-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
                   >
                     <span>{isLastQuestion ? 'Nộp bài thi' : 'Lưu & Câu tiếp'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -760,9 +785,7 @@ export function QuizView({
                     ) : (
                       <>
                         <XCircle className="h-5 w-5" aria-hidden="true" />
-                        <span>
-                          Chưa chính xác. Đáp án đúng là {correctLetters}.
-                        </span>
+                        <span>Chưa chính xác. Đáp án đúng là {correctLetters}.</span>
                       </>
                     )}
                   </div>
@@ -770,47 +793,51 @@ export function QuizView({
                     type="button"
                     data-kb-ignore-enter="true"
                     onClick={() => setExplanationOpen((prev) => !prev)}
-                    className="text-xs font-semibold underline underline-offset-2"
+                    className="text-xs font-bold underline underline-offset-2"
                   >
                     {explanationOpen ? 'Ẩn (E)' : 'Hiện (E)'}
                   </button>
                 </div>
 
                 {explanationOpen && (
-                  <div className="space-y-4 p-4 sm:p-5">
-                    <div>
-                      <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                        <BookOpenCheck className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <div className="divide-y divide-[var(--border-default)]">
+                    <div className="p-4 sm:p-5">
+                      <h3 className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
+                        <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
                         <span>Giải thích vì sao chọn {correctLetters}</span>
                       </h3>
-                      <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[var(--text-primary)]">
+                      <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-[var(--text-primary)]">
                         {question.explanation}
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-[var(--info-border)] bg-[var(--info-soft)] p-3.5">
-                      <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--info)]">
+                    <div className="bg-[var(--info-soft)]/60 p-4 sm:p-5">
+                      <h3 className="flex items-center gap-1.5 text-xs font-bold text-[var(--info)]">
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                         <span>Lý thuyết cốt lõi cần nắm</span>
                       </h3>
-                      <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[var(--text-primary)]">
+                      <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-[var(--text-primary)]">
                         {question.theory}
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5">
-                      <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--warning)]">
+                    <div className="bg-[var(--warning-soft)]/60 p-4 sm:p-5">
+                      <h3 className="flex items-center gap-1.5 text-xs font-bold text-[var(--warning)]">
                         <Lightbulb className="h-4 w-4" aria-hidden="true" />
                         <span>Mẹo phòng thi & Bẫy thường gặp</span>
                       </h3>
-                      <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[var(--text-primary)]">
+                      <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-[var(--text-primary)]">
                         {question.examTip}
                       </p>
                     </div>
 
-                    {question.source && <SourceCitationBox source={question.source} />}
+                    {question.source && (
+                      <div className="p-4 sm:p-5">
+                        <SourceCitationBox source={question.source} />
+                      </div>
+                    )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 sm:px-5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-xs font-medium text-[var(--text-muted)]">Từ khóa:</span>
                         {question.keywords.map((kw) => (
@@ -830,7 +857,7 @@ export function QuizView({
                         type="button"
                         data-kb-ignore-enter="true"
                         onClick={() => onOpenTopicTheory(question.topicId)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--info)] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[var(--info)] hover:underline"
                       >
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Ôn trọn bộ lý thuyết {question.topicId}</span>
@@ -841,8 +868,8 @@ export function QuizView({
               </section>
             )}
 
-            {/* Subtle Keyboard Hint Bar */}
-            <p className="mt-5 hidden items-center justify-between border-t border-[var(--border-default)] pt-3 text-xs text-[var(--text-muted)] sm:flex">
+            {/* Keyboard Ergonomics Reference Strip */}
+            <p className="mt-5 hidden items-center justify-between border-t border-[var(--border-default)] pt-3.5 text-xs text-[var(--text-muted)] sm:flex">
               <span>
                 Phím tắt: <kbd className="kbd-cap mx-0.5">1</kbd>–<kbd className="kbd-cap mx-0.5">4</kbd> chọn ·{' '}
                 <kbd className="kbd-cap mx-0.5">Enter</kbd>{' '}
@@ -852,14 +879,15 @@ export function QuizView({
                     <kbd className="kbd-cap mx-0.5">H</kbd> gợi ý ·{' '}
                   </>
                 )}
-                <kbd className="kbd-cap mx-0.5">←</kbd><kbd className="kbd-cap mx-0.5">→</kbd> chuyển câu ·{' '}
+                <kbd className="kbd-cap mx-0.5">←</kbd>
+                <kbd className="kbd-cap mx-0.5">→</kbd> chuyển câu ·{' '}
                 <kbd className="kbd-cap mx-0.5">F</kbd> gắn cờ
               </span>
               <button
                 type="button"
                 data-kb-ignore-enter="true"
                 onClick={onOpenShortcuts}
-                className="font-medium text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
+                className="font-semibold text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
               >
                 Tất cả phím tắt (?)
               </button>
@@ -869,7 +897,7 @@ export function QuizView({
 
         {/* Desktop Sticky Navigator Sidebar */}
         <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
-          <div className="sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
+          <div className="tactile-surface sticky top-5 max-h-[calc(100vh-2.5rem)] overflow-hidden rounded-2xl p-4">
             <QuestionNavigator session={session} onJump={onJump} />
           </div>
         </aside>

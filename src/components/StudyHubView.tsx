@@ -62,9 +62,7 @@ export function StudyHubView({
   const deferredQuery = useDeferredValue(searchQuery);
   const [selectedBank, setSelectedBank] = useState<QuestionBankFilter>(defaultBank);
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'ALL'>('ALL');
-  const [selectedKeyword, setSelectedKeyword] = useState<string | null>(
-    initialKeyword || null
-  );
+  const [selectedKeyword, setSelectedKeyword] = useState<string | null>(initialKeyword || null);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [visibleLimit, setVisibleLimit] = useState(30);
 
@@ -114,19 +112,19 @@ export function StudyHubView({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="border-b border-[var(--border-default)] pb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
           Tra cứu Kiến thức & Ngân hàng Từ khóa
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
-          Tìm kiếm toàn văn trong {ALL_QUESTIONS.length} câu hỏi, lọc theo từng từ khóa đề cương và
-          luyện tập nhanh ngay các câu hỏi phù hợp.
+        <p className="mt-1.5 max-w-[64ch] text-sm text-[var(--text-secondary)]">
+          Tìm kiếm toàn văn không dấu trong {ALL_QUESTIONS.length} câu hỏi, lọc theo từng từ khóa đề
+          cương và luyện tập nhanh ngay các câu hỏi phù hợp.
         </p>
       </div>
 
       {/* Search & Filter Controls */}
-      <section className="mt-6 space-y-4 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 sm:p-5">
+      <section className="tactile-surface mt-6 space-y-4 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search
@@ -142,7 +140,7 @@ export function StudyHubView({
               }}
               placeholder="Tìm theo từ khóa, khái niệm (VD: MVVM, ANR, Keystore, Retry, Room, AAB...)"
               aria-label="Tìm kiếm câu hỏi và lý thuyết"
-              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] py-2.5 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] py-2.5 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -166,7 +164,7 @@ export function StudyHubView({
               setSelectedBank(e.target.value as QuestionBankFilter);
               setVisibleLimit(30);
             }}
-            className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value="all">Tất cả 2 bộ ({ALL_QUESTIONS.length} câu)</option>
             {QUESTION_BANKS.map((b) => (
@@ -184,7 +182,7 @@ export function StudyHubView({
               setSelectedKeyword(null);
               setVisibleLimit(30);
             }}
-            className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value="ALL">Tất cả 12 chủ đề</option>
             {TOPICS.map((t) => (
@@ -198,7 +196,7 @@ export function StudyHubView({
         {/* Keyword Chips */}
         <div>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <span className="text-xs font-bold text-[var(--text-muted)]">
               Lọc nhanh theo từ khóa đề cương
             </span>
             {selectedKeyword && (
@@ -208,7 +206,7 @@ export function StudyHubView({
                   setSelectedKeyword(null);
                   setVisibleLimit(30);
                 }}
-                className="text-xs font-semibold text-[var(--accent)] hover:underline"
+                className="text-xs font-bold text-[var(--accent)] hover:underline"
               >
                 Xóa lọc "{selectedKeyword}"
               </button>
@@ -227,7 +225,7 @@ export function StudyHubView({
                     setSelectedKeyword(active ? null : kw);
                     setVisibleLimit(30);
                   }}
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                     active
                       ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                       : 'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
@@ -243,7 +241,7 @@ export function StudyHubView({
 
         {/* Active Topic Study Guide */}
         {activeTopicInfo && (
-          <div className="rounded-lg border border-[var(--info-border)] bg-[var(--info-soft)] p-3.5">
+          <div className="rounded-xl border border-[var(--info-border)] bg-[var(--info-soft)] p-3.5">
             <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--info)]">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -281,7 +279,7 @@ export function StudyHubView({
                     : 'Luyện tập danh sách đã lọc';
               onStartFilteredPractice(label, filteredQuestions);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)]"
+            className="tactile-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
           >
             <span>Luyện ngay {filteredQuestions.length} câu này</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -291,8 +289,8 @@ export function StudyHubView({
 
       {/* Results List */}
       {filteredQuestions.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] p-10 text-center">
-          <p className="text-sm font-semibold text-[var(--text-primary)]">
+        <div className="mt-6 rounded-2xl border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] p-10 text-center">
+          <p className="text-sm font-bold text-[var(--text-primary)]">
             Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại
           </p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -307,36 +305,33 @@ export function StudyHubView({
               setSelectedKeyword(null);
               setVisibleLimit(30);
             }}
-            className="mt-4 rounded-lg border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            className="tactile-btn-secondary mt-4 rounded-xl px-4 py-2 text-xs font-bold"
           >
             Đặt lại bộ lọc
           </button>
         </div>
       ) : (
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3.5">
           {filteredQuestions.slice(0, visibleLimit).map((q) => {
             const revealed = Boolean(revealedIds[q.id]);
             const saved = bookmarkSet.has(q.id);
             return (
-              <article
-                key={q.id}
-                className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]"
-              >
+              <article key={q.id} className="tactile-surface rounded-2xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]">
+                    <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--text-primary)]">
                       {q.id}
                     </span>
                     <BankBadge bankId={q.bankId} />
                     {q.correctIndices && (
-                      <span className="rounded border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--info)]">
+                      <span className="rounded-md border border-[var(--info-border)] bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--info)]">
                         Chọn nhiều đáp án
                       </span>
                     )}
                     {q.keywords.map((kw) => (
                       <span
                         key={kw}
-                        className="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                        className="rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
                       >
                         {kw}
                       </span>
@@ -348,7 +343,7 @@ export function StudyHubView({
                       type="button"
                       onClick={() => onToggleBookmark(q.id)}
                       aria-pressed={saved}
-                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium ${
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                         saved
                           ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                           : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -365,7 +360,7 @@ export function StudyHubView({
                       type="button"
                       aria-expanded={revealed}
                       onClick={() => toggleReveal(q.id)}
-                      className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-subtle)] px-3 py-1 text-xs font-bold text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                     >
                       {revealed ? (
                         <>
@@ -382,25 +377,25 @@ export function StudyHubView({
                   </div>
                 </div>
 
-                <h2 className="mt-3 max-w-[75ch] text-sm font-semibold leading-relaxed text-[var(--text-primary)] sm:text-base">
+                <h2 className="mt-3 max-w-[72ch] text-sm font-bold leading-relaxed text-[var(--text-primary)] sm:text-base">
                   {q.question}
                 </h2>
 
                 {q.codeSnippet && (
-                  <pre className="mt-3 overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-code)] p-3 font-mono text-xs leading-relaxed text-[var(--text-primary)]">
+                  <pre className="mt-3 overflow-x-auto rounded-xl border border-[var(--border-code)] bg-[var(--bg-code)] p-3.5 font-mono text-xs leading-relaxed text-[var(--text-code)]">
                     <code>{q.codeSnippet}</code>
                   </pre>
                 )}
 
-                <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                <ul className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {q.options.map((opt, idx) => {
                     const isRight = revealed && getCorrectOptionIndices(q).includes(idx);
                     return (
                       <li
                         key={idx}
-                        className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-relaxed sm:text-sm ${
+                        className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed sm:text-sm ${
                           isRight
-                            ? 'border-[var(--success-border)] bg-[var(--success-soft)] font-medium text-[var(--text-primary)]'
+                            ? 'border-[var(--success-border)] bg-[var(--success-soft)] font-semibold text-[var(--text-primary)]'
                             : 'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]'
                         }`}
                       >
@@ -418,7 +413,7 @@ export function StudyHubView({
                 </ul>
 
                 {revealed && (
-                  <div className="animate-panel-reveal mt-3.5 space-y-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] p-3.5 text-xs leading-relaxed sm:text-sm">
+                  <div className="animate-panel-reveal mt-4 space-y-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)] p-4 text-xs leading-relaxed sm:text-sm">
                     <p className="text-[var(--text-primary)]">
                       <span className="font-bold text-[var(--success)]">Giải thích: </span>
                       {q.explanation}
@@ -455,7 +450,7 @@ export function StudyHubView({
               <button
                 type="button"
                 onClick={() => setVisibleLimit((prev) => prev + 30)}
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                className="tactile-btn-secondary rounded-xl px-5 py-2.5 text-xs font-bold"
               >
                 Hiển thị thêm ({filteredQuestions.length - visibleLimit} câu còn lại)
               </button>

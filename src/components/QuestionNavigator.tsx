@@ -1,6 +1,6 @@
-import { hasSelectedOptions } from '../lib/answers';
 import { useMemo, useState } from 'react';
 import { Flag, X } from 'lucide-react';
+import { hasSelectedOptions } from '../lib/answers';
 import type { QuizSession } from '../types/quiz';
 
 type NavFilter = 'all' | 'unanswered' | 'wrong' | 'flagged';
@@ -59,7 +59,12 @@ export function QuestionNavigator({
   const filterButtons: Array<{ id: NavFilter; label: string; count: number; show: boolean }> = [
     { id: 'all', label: 'Tất cả', count: counts.total, show: true },
     { id: 'unanswered', label: 'Chưa chọn', count: counts.unanswered, show: true },
-    { id: 'wrong', label: 'Sai', count: counts.wrong, show: session.mode !== 'exam' || session.completed },
+    {
+      id: 'wrong',
+      label: 'Sai',
+      count: counts.wrong,
+      show: session.mode !== 'exam' || session.completed,
+    },
     { id: 'flagged', label: 'Gắn cờ', count: counts.flagged, show: true },
   ];
 
@@ -82,7 +87,7 @@ export function QuestionNavigator({
             type="button"
             onClick={onCloseMobile}
             aria-label="Đóng bản đồ câu hỏi"
-            className="rounded-md p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden"
+            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -100,7 +105,7 @@ export function QuestionNavigator({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(btn.id)}
-                className={`rounded-md px-2 py-1 text-xs font-medium tabular-nums transition-colors ${
+                className={`rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition-colors ${
                   active
                     ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -114,7 +119,7 @@ export function QuestionNavigator({
 
       <div className="mt-3 flex-1 overflow-y-auto pr-1">
         {filteredIndices.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-[var(--border-default)] p-4 text-center text-xs text-[var(--text-muted)]">
+          <p className="rounded-xl border border-dashed border-[var(--border-default)] p-4 text-center text-xs text-[var(--text-muted)]">
             Không có câu hỏi nào thuộc bộ lọc này.
           </p>
         ) : (
@@ -125,22 +130,22 @@ export function QuestionNavigator({
               const isCurrent = idx === session.currentIndex;
 
               let stateClasses =
-                'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]';
+                'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] shadow-[var(--shadow-sm)]';
               let statusText = 'Chưa trả lời';
 
               if (a?.checked) {
                 if (a.isCorrect) {
                   stateClasses =
-                    'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)] font-semibold';
+                    'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)] font-bold';
                   statusText = 'Đúng';
                 } else {
                   stateClasses =
-                    'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)] font-semibold';
+                    'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)] font-bold';
                   statusText = 'Sai';
                 }
               } else if (hasSelectedOptions(a)) {
                 stateClasses =
-                  'border-[var(--info-border)] bg-[var(--info-soft)] text-[var(--info)] font-semibold';
+                  'border-[var(--info-border)] bg-[var(--info-soft)] text-[var(--info)] font-bold';
                 statusText = 'Đã chọn đáp án';
               }
 
@@ -154,8 +159,10 @@ export function QuestionNavigator({
                   }}
                   aria-label={`Câu ${idx + 1}: ${statusText}${a?.flagged ? ', đã gắn cờ' : ''}`}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className={`relative flex h-9 items-center justify-center rounded-md border text-xs tabular-nums transition-all ${stateClasses} ${
-                    isCurrent ? 'ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-surface)]' : ''
+                  className={`relative flex h-9 items-center justify-center rounded-lg border font-mono text-xs tabular-nums transition-all ${stateClasses} ${
+                    isCurrent
+                      ? 'ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-surface)]'
+                      : ''
                   }`}
                 >
                   <span>{idx + 1}</span>
@@ -173,7 +180,7 @@ export function QuestionNavigator({
       </div>
 
       <div className="mt-4 border-t border-[var(--border-default)] pt-3">
-        <div className="grid grid-cols-2 gap-y-1.5 text-[11px] text-[var(--text-muted)]">
+        <div className="grid grid-cols-2 gap-y-1.5 text-[11px] font-medium text-[var(--text-muted)]">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border border-[var(--success-border)] bg-[var(--success-soft)]" />
             Đúng
@@ -187,7 +194,10 @@ export function QuestionNavigator({
             Đã chọn
           </span>
           <span className="flex items-center gap-1.5">
-            <Flag className="h-3 w-3 fill-[var(--warning)] text-[var(--warning)]" aria-hidden="true" />
+            <Flag
+              className="h-3 w-3 fill-[var(--warning)] text-[var(--warning)]"
+              aria-hidden="true"
+            />
             Gắn cờ xem lại
           </span>
         </div>
