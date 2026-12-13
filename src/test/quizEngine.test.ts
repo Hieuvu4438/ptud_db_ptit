@@ -8,6 +8,7 @@ import {
   revealHintInSession,
   selectOptionInSession,
   selectQuestionsForMockExam,
+  selectQuestionsForPractice,
   submitSession,
   toggleFlagInSession,
 } from '../lib/quizEngine';
@@ -266,5 +267,18 @@ describe('Quiz Engine & Persistence', () => {
     expect(sanitized.studiedTheoryTopics).toEqual(['MAD-MVP', 'MAD-SEC']);
     expect(sanitized.history[0].examPaperId).toBe('exam-ptit-01');
     expect(sanitized.history[1].examPaperId).toBeUndefined();
+
+    const highYieldFlow = selectQuestionsForPractice(ALL_QUESTIONS, {
+      bankFilter: 'high-yield',
+      topicId: 'MAD-FLOW',
+      difficultyFilter: 'all',
+      statusFilter: 'all',
+      questionStats: {},
+      bookmarks: [],
+    });
+    expect(highYieldFlow).toHaveLength(30);
+    expect(
+      sanitizeStore({ preferences: { selectedBank: 'high-yield' } }).preferences.selectedBank
+    ).toBe('high-yield');
   });
 });

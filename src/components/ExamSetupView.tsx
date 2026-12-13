@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Check, ClipboardCheck, Clock, FileCheck2, Play, ShieldCheck } from 'lucide-react';
 import { CURATED_EXAM_PAPERS } from '../data/curatedExams';
 import { QUESTION_BANKS } from '../data/banks';
+import { HIGH_YIELD_QUESTIONS } from '../data/highYieldSelection';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPICS } from '../data/topics';
+import { matchesBankFilter } from '../lib/quizEngine';
 import type { QuestionBankFilter, TopicId } from '../types/quiz';
 import { TOPIC_VISUAL_META } from './ui/topicMeta';
 
@@ -63,7 +65,7 @@ export function ExamSetupView({ defaultBank, onStartExam, onOpenExamPapers }: Ex
   const availablePoolCount = useMemo(() => {
     const topicSet = new Set(selectedTopics);
     return ALL_QUESTIONS.filter(
-      (q) => topicSet.has(q.topicId) && (bankFilter === 'all' || q.bankId === bankFilter)
+      (q) => topicSet.has(q.topicId) && matchesBankFilter(q, bankFilter)
     ).length;
   }, [selectedTopics, bankFilter]);
 
@@ -120,7 +122,7 @@ export function ExamSetupView({ defaultBank, onStartExam, onOpenExamPapers }: Ex
         {/* Bank Scope Selector */}
         <section aria-label="Chọn bộ nguồn câu hỏi cho đề thi">
           <h2 className="text-sm font-bold text-[var(--text-primary)]">Chọn bộ câu hỏi nguồn</h2>
-          <div className="mt-3 grid grid-cols-1 divide-y divide-[var(--border-default)] overflow-hidden rounded-lg border border-[var(--border-default)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--border-default)] sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
                 { id: 'all' as const, label: 'Tất cả 2 bộ câu hỏi', count: ALL_QUESTIONS.length },
@@ -129,6 +131,11 @@ export function ExamSetupView({ defaultBank, onStartExam, onOpenExamPapers }: Ex
                   label: b.shortLabel,
                   count: QUESTIONS_BY_BANK[b.id]?.length ?? 0,
                 })),
+                {
+                  id: 'high-yield' as const,
+                  label: 'Chọn lọc ra thi (30/CĐ)',
+                  count: HIGH_YIELD_QUESTIONS.length,
+                },
               ] as const
             ).map((item) => {
               const active = bankFilter === item.id;

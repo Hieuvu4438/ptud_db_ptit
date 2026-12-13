@@ -13,6 +13,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import { isHighYieldQuestion } from '../data/highYieldSelection';
 import { QUESTION_MAP } from '../data/questions';
 import {
   getCorrectOptionIndices,
@@ -330,6 +331,11 @@ export function SummaryView({
                           {question.id}
                         </span>
                         <BankBadge bankId={question.bankId} />
+                        {isHighYieldQuestion(question.id) && (
+                          <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                            Trọng tâm thi
+                          </span>
+                        )}
                         {question.correctIndices && (
                           <span className="rounded bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--info)]">
                             Chọn nhiều đáp án

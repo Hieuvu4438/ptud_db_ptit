@@ -12,9 +12,15 @@ import {
   X,
 } from 'lucide-react';
 import { QUESTION_BANKS } from '../data/banks';
+import {
+  HIGH_YIELD_PER_TOPIC,
+  HIGH_YIELD_QUESTIONS,
+  isHighYieldQuestion,
+} from '../data/highYieldSelection';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPIC_MAP, TOPICS } from '../data/topics';
 import { getCorrectOptionIndices } from '../lib/answers';
+import { matchesBankFilter } from '../lib/quizEngine';
 import { foldVietnameseAccents } from '../lib/shuffle';
 import type { Question, QuestionBankFilter, TopicId } from '../types/quiz';
 import { BankBadge, SourceCitationBox } from './SourceCitationBox';
@@ -69,7 +75,7 @@ export function StudyHubView({
   const keywordCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const q of ALL_QUESTIONS) {
-      if (selectedBank !== 'all' && q.bankId !== selectedBank) continue;
+      if (!matchesBankFilter(q, selectedBank)) continue;
       if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) continue;
       for (const kw of q.keywords) {
         map.set(kw, (map.get(kw) ?? 0) + 1);
@@ -91,7 +97,7 @@ export function StudyHubView({
     const matched: Question[] = [];
     for (const entry of SEARCH_INDEX) {
       const q = entry.question;
-      if (selectedBank !== 'all' && q.bankId !== selectedBank) continue;
+      if (!matchesBankFilter(q, selectedBank)) continue;
       if (selectedTopic !== 'ALL' && q.topicId !== selectedTopic) continue;
       if (selectedKeyword && !q.keywords.includes(selectedKeyword)) continue;
       if (rawNeedle) {
@@ -172,6 +178,10 @@ export function StudyHubView({
                   {b.shortLabel} ({QUESTIONS_BY_BANK[b.id]?.length ?? 0} câu)
                 </option>
               ))}
+              <option value="high-yield">
+                Chọn lọc ra thi · {HIGH_YIELD_PER_TOPIC} câu/chủ đề ({HIGH_YIELD_QUESTIONS.length}{' '}
+                câu)
+              </option>
             </select>
 
             <select
@@ -323,6 +333,11 @@ export function StudyHubView({
                         {q.id}
                       </span>
                       <BankBadge bankId={q.bankId} />
+                      {isHighYieldQuestion(q.id) && (
+                        <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                          Trọng tâm thi
+                        </span>
+                      )}
                       {q.correctIndices && (
                         <span className="rounded bg-[var(--info-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--info)]">
                           Chọn nhiều đáp án

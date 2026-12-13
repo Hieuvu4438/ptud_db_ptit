@@ -16,9 +16,11 @@ import {
 } from 'lucide-react';
 import { CURATED_EXAM_PAPERS } from '../data/curatedExams';
 import { QUESTION_BANK_MAP, QUESTION_BANKS } from '../data/banks';
+import { HIGH_YIELD_PER_TOPIC, HIGH_YIELD_QUESTIONS } from '../data/highYieldSelection';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
 import { hasSelectedOptions } from '../lib/answers';
+import { matchesBankFilter } from '../lib/quizEngine';
 import { computeStudyStreak, formatDurationVietnamese, getLocalIsoDate } from '../lib/shuffle';
 import type {
   DifficultyFilter,
@@ -113,6 +115,7 @@ export function DashboardView({
 
   const scopedQuestions = useMemo(() => {
     if (selectedBank === 'all') return ALL_QUESTIONS;
+    if (selectedBank === 'high-yield') return HIGH_YIELD_QUESTIONS;
     return QUESTIONS_BY_BANK[selectedBank] ?? [];
   }, [selectedBank]);
 
@@ -323,23 +326,32 @@ export function DashboardView({
           />
         )}
 
-        {/* Seamless 3-Segment Bank Switcher */}
+        {/* Seamless 4-Segment Bank & High-Yield Switcher */}
         <section aria-label="Phân loại bộ câu hỏi">
-          <div className="grid grid-cols-1 divide-y divide-[var(--border-default)] overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--border-default)] md:grid-cols-2 xl:grid-cols-4">
             {(
               [
                 {
                   id: 'all' as const,
                   label: 'Tất cả 2 bộ câu hỏi',
-                  count: ALL_QUESTIONS.length,
+                  countLabel: `${ALL_QUESTIONS.length} câu`,
                   desc: 'Tổng hợp trọn bộ biên soạn PTIT và nguồn mở chính thống quốc tế.',
+                  highlight: false,
                 },
                 ...QUESTION_BANKS.map((b) => ({
                   id: b.id,
                   label: b.shortLabel,
-                  count: QUESTIONS_BY_BANK[b.id]?.length ?? 0,
+                  countLabel: `${QUESTIONS_BY_BANK[b.id]?.length ?? 0} câu`,
                   desc: b.description,
+                  highlight: false,
                 })),
+                {
+                  id: 'high-yield' as const,
+                  label: 'Chọn lọc ra thi',
+                  countLabel: `${HIGH_YIELD_PER_TOPIC} câu/chủ đề`,
+                  desc: `Tuyển chọn ${HIGH_YIELD_PER_TOPIC} câu xác suất thi cao nhất cho từng chủ đề (${HIGH_YIELD_QUESTIONS.length} câu · phủ 100% từ khóa).`,
+                  highlight: true,
+                },
               ] as const
             ).map((tab) => {
               const active = selectedBank === tab.id;
@@ -362,19 +374,26 @@ export function DashboardView({
                     />
                   )}
                   <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-sm font-bold ${
-                        active ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {tab.label}
+                    <span className="flex items-center gap-1.5">
+                      <span
+                        className={`text-sm font-bold ${
+                          active ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {tab.label}
+                      </span>
+                      {tab.highlight && (
+                        <span className="rounded bg-[var(--accent-solid)] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                          Trọng tâm
+                        </span>
+                      )}
                     </span>
                     <span
-                      className={`font-mono text-xs font-semibold tabular-nums ${
+                      className={`shrink-0 font-mono text-xs font-semibold tabular-nums ${
                         active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
                       }`}
                     >
-                      {tab.count} câu
+                      {tab.countLabel}
                     </span>
                   </div>
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -388,10 +407,23 @@ export function DashboardView({
           {selectedBank !== 'all' && (
             <p className="mt-2 text-xs text-[var(--text-muted)]">
               Đang hiển thị:{' '}
-              <strong className="text-[var(--text-secondary)]">
-                {QUESTION_BANK_MAP[selectedBank].title}
-              </strong>{' '}
-              — {QUESTION_BANK_MAP[selectedBank].attribution}.
+              {selectedBank === 'high-yield' ? (
+                <>
+                  <strong className="text-[var(--text-secondary)]">
+                    Chọn lọc câu hỏi trọng tâm ra thi ({HIGH_YIELD_PER_TOPIC} câu/chủ đề ·{' '}
+                    {HIGH_YIELD_QUESTIONS.length} câu)
+                  </strong>{' '}
+                  — Ưu tiên ảnh đề thực tế PTIT, câu chọn nhiều đáp án, đọc code và câu chuẩn phủ
+                  đủ 100% từ khóa cho từng chủ đề.
+                </>
+              ) : (
+                <>
+                  <strong className="text-[var(--text-secondary)]">
+                    {QUESTION_BANK_MAP[selectedBank].title}
+                  </strong>{' '}
+                  — {QUESTION_BANK_MAP[selectedBank].attribution}.
+                </>
+              )}
             </p>
           )}
         </section>
@@ -494,10 +526,9 @@ export function DashboardView({
             {TOPICS.map((topic) => {
               const visual = TOPIC_VISUAL_META[topic.id];
               const allTopicQuestions = QUESTIONS_BY_TOPIC[topic.id] ?? [];
-              const topicQuestions =
-                selectedBank === 'all'
-                  ? allTopicQuestions
-                  : allTopicQuestions.filter((q) => q.bankId === selectedBank);
+              const topicQuestions = allTopicQuestions.filter((q) =>
+                matchesBankFilter(q, selectedBank)
+              );
               const matchingCount = topicQuestions.filter((q) => {
                 if (difficultyFilter !== 'all' && q.difficulty !== difficultyFilter) return false;
                 if (statusFilter === 'unseen') return !store.questionStats[q.id];

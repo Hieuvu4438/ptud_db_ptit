@@ -22,6 +22,7 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import { isHighYieldQuestion } from '../data/highYieldSelection';
 import { QUESTION_MAP } from '../data/questions';
 import { TOPIC_MAP } from '../data/topics';
 import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
@@ -442,6 +443,11 @@ export function QuizView({
                   {question.id}
                 </span>
                 <BankBadge bankId={question.bankId} />
+                {isHighYieldQuestion(question.id) && (
+                  <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                    Trọng tâm thi
+                  </span>
+                )}
                 <span className={`rounded px-2 py-0.5 text-xs font-semibold ${diffMeta.classes}`}>
                   {diffMeta.label}
                 </span>

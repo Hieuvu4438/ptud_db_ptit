@@ -9,8 +9,10 @@ import {
   Upload,
 } from 'lucide-react';
 import { QUESTION_BANKS } from '../data/banks';
+import { HIGH_YIELD_PER_TOPIC, HIGH_YIELD_QUESTIONS } from '../data/highYieldSelection';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
+import { matchesBankFilter } from '../lib/quizEngine';
 import { formatDurationVietnamese } from '../lib/shuffle';
 import type {
   QuestionBankFilter,
@@ -104,13 +106,24 @@ export function ProgressView({
       </div>
 
       <div className="mx-auto max-w-[1220px] px-4 py-6 sm:px-6">
-        {/* 2-Bank Mastery Summary — Single Clean Bar (No Duplicate Ring + Bar) */}
+        {/* Bank & High-Yield Mastery Summary */}
         <section
           aria-label="Tiến độ theo từng bộ câu hỏi"
-          className="grid grid-cols-1 divide-y divide-[var(--border-default)] overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] md:grid-cols-2 md:divide-x md:divide-y-0"
+          className="grid grid-cols-1 divide-y divide-[var(--border-default)] overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] md:grid-cols-3 md:divide-x md:divide-y-0"
         >
-          {QUESTION_BANKS.map((bank) => {
-            const qs = QUESTIONS_BY_BANK[bank.id] ?? [];
+          {[
+            ...QUESTION_BANKS.map((bank) => ({
+              id: bank.id,
+              label: bank.shortLabel,
+              questions: QUESTIONS_BY_BANK[bank.id] ?? [],
+            })),
+            {
+              id: 'high-yield',
+              label: `Chọn lọc ra thi (${HIGH_YIELD_PER_TOPIC} câu/CĐ)`,
+              questions: HIGH_YIELD_QUESTIONS,
+            },
+          ].map((group) => {
+            const qs = group.questions;
             let mastered = 0;
             let seen = 0;
             let wrong = 0;
@@ -123,9 +136,9 @@ export function ProgressView({
             }
             const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
             return (
-              <div key={bank.id} className="p-5">
+              <div key={group.id} className="p-5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-bold text-[var(--text-primary)]">{bank.shortLabel}</h2>
+                  <h2 className="text-sm font-bold text-[var(--text-primary)]">{group.label}</h2>
                   <span className="font-mono text-sm font-bold tabular-nums text-[var(--text-primary)]">
                     {pct}%
                   </span>
@@ -136,7 +149,7 @@ export function ProgressView({
                 </p>
                 <div
                   role="progressbar"
-                  aria-label={`Tiến độ ${bank.shortLabel}`}
+                  aria-label={`Tiến độ ${group.label}`}
                   aria-valuenow={pct}
                   aria-valuemin={0}
                   aria-valuemax={100}
@@ -164,6 +177,7 @@ export function ProgressView({
                   { id: 'all' as const, label: 'Tất cả' },
                   { id: 'ptit-curated' as const, label: 'Bộ 1 · PTIT' },
                   { id: 'official-sources' as const, label: 'Bộ 2 · Nguồn chính thống' },
+                  { id: 'high-yield' as const, label: `Chọn lọc ra thi (${HIGH_YIELD_PER_TOPIC}/CĐ)` },
                 ] as const
               ).map((btn) => (
                 <button
@@ -199,10 +213,7 @@ export function ProgressView({
                 {TOPICS.map((topic) => {
                   const visual = TOPIC_VISUAL_META[topic.id];
                   const rawList = QUESTIONS_BY_TOPIC[topic.id] ?? [];
-                  const list =
-                    matrixBank === 'all'
-                      ? rawList
-                      : rawList.filter((q) => q.bankId === matrixBank);
+                  const list = rawList.filter((q) => matchesBankFilter(q, matrixBank));
                   let seen = 0;
                   let mastered = 0;
                   let wrong = 0;

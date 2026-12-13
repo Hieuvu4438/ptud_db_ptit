@@ -8,6 +8,11 @@ import {
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../src/data/questions';
 import {
+  HIGH_YIELD_IDS_BY_TOPIC,
+  HIGH_YIELD_PER_TOPIC,
+  HIGH_YIELD_QUESTION_IDS,
+} from '../src/data/highYieldSelection';
+import {
   computeCuratedExamStats,
   CURATED_EXAM_PAPERS,
   STANDARD_EXAM_IDS,
@@ -311,6 +316,41 @@ function validateCuratedExams() {
   );
 }
 
+function validateHighYieldSelection() {
+  const seen = new Set<string>();
+  for (const topic of TOPICS) {
+    const ids = HIGH_YIELD_IDS_BY_TOPIC[topic.id] ?? [];
+    if (ids.length !== HIGH_YIELD_PER_TOPIC) {
+      fail(
+        `High-yield selection for ${topic.id} has ${ids.length} questions (expected ${HIGH_YIELD_PER_TOPIC})`
+      );
+    }
+    const covered = new Set<string>();
+    for (const id of ids) {
+      const q = QUESTION_MAP[id];
+      if (!q) {
+        fail(`High-yield selection for ${topic.id} references unknown question ${id}`);
+        continue;
+      }
+      if (q.topicId !== topic.id) {
+        fail(`High-yield question ${id} belongs to ${q.topicId}, not ${topic.id}`);
+      }
+      if (seen.has(id)) {
+        fail(`Duplicate high-yield question ID: ${id}`);
+      }
+      seen.add(id);
+      for (const kw of q.keywords) covered.add(kw);
+    }
+    const missingKw = topic.keywords.filter((kw) => !covered.has(kw));
+    if (missingKw.length > 0) {
+      fail(`High-yield selection for ${topic.id} misses keywords: ${missingKw.join(', ')}`);
+    }
+  }
+  console.log(
+    `- High-Yield Per-Topic Selection: ${HIGH_YIELD_QUESTION_IDS.length} questions (${HIGH_YIELD_PER_TOPIC}/topic × 12 topics, 100% keyword coverage)`
+  );
+}
+
 console.log('\n=== PTIT MAD Multi-Bank & Theory Validation ===');
 for (const topic of TOPICS) {
   const baseCount = PTIT_BASE_QUESTIONS_BY_TOPIC[topic.id].length;
@@ -328,6 +368,7 @@ validateBankCollection(
 validateBankCollection('Bộ 2 · Nguồn chính thống', SOURCED_QUESTIONS_BY_TOPIC, () => EXPECTED_SOURCED_PER_TOPIC, true);
 validateTheoryGuides();
 validateCuratedExams();
+validateHighYieldSelection();
 
 console.log(
   `Total questions: ${ALL_QUESTIONS.length} (PTIT: ${QUESTIONS_BY_BANK['ptit-curated'].length}, Sourced: ${QUESTIONS_BY_BANK['official-sources'].length})`

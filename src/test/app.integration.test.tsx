@@ -277,4 +277,25 @@ describe('PTIT MAD Prep — Full User Flows, Theory Study, Hints & Keyboard Ergo
     expect(await screen.findByText(/Cao nhất \d+\.\d\/10 · 1 lần/i)).toBeInTheDocument();
     expect(screen.getByText(/Kết quả làm Bộ đề tuyển chọn gần đây/i)).toBeInTheDocument();
   });
+
+  it('switches to the per-topic High-Yield filter (30 questions per topic) and launches focused practice', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const highYieldBtn = screen.getByRole('button', { name: /Chọn lọc ra thi/i });
+    await user.click(highYieldBtn);
+    expect(highYieldBtn).toHaveAttribute('aria-pressed', 'true');
+
+    // Every single one of the 12 topics should show exactly 30 questions!
+    const practiceButtons = screen.getAllByRole('button', { name: /Luyện ngay \(30 câu\)/i });
+    expect(practiceButtons).toHaveLength(12);
+
+    await user.click(practiceButtons[0]);
+    const prepDialog = screen.getByRole('dialog');
+    expect(within(prepDialog).getByText(/Chọn lọc ra thi/i)).toBeInTheDocument();
+    await user.click(within(prepDialog).getByRole('button', { name: /Bắt đầu làm bài ngay/i }));
+
+    expect(screen.getByText('1/30')).toBeInTheDocument();
+    expect(screen.getByText('Trọng tâm thi')).toBeInTheDocument();
+  });
 });

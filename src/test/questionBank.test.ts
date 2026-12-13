@@ -9,6 +9,11 @@ import {
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../data/questions';
 import {
+  HIGH_YIELD_IDS_BY_TOPIC,
+  HIGH_YIELD_PER_TOPIC,
+  HIGH_YIELD_QUESTION_IDS,
+} from '../data/highYieldSelection';
+import {
   computeCuratedExamStats,
   CURATED_EXAM_PAPERS,
   STANDARD_EXAM_IDS,
@@ -269,6 +274,28 @@ describe('PTIT MAD Multi-Bank Question Integrity', () => {
     const photoPaper = CURATED_EXAM_PAPERS.find((p) => p.id === 'exam-photo-core')!;
     for (const qId of photoPaper.questionIds) {
       expect(qId.startsWith('MAD-PHOTO-')).toBe(true);
+    }
+  });
+
+  it('validates the per-topic high-yield exam selection (30 questions per topic, 100% keyword coverage)', () => {
+    expect(HIGH_YIELD_QUESTION_IDS).toHaveLength(HIGH_YIELD_PER_TOPIC * 12);
+    const seen = new Set<string>();
+
+    for (const topic of TOPICS) {
+      const ids = HIGH_YIELD_IDS_BY_TOPIC[topic.id];
+      expect(ids, `Topic ${topic.id} high-yield count`).toHaveLength(HIGH_YIELD_PER_TOPIC);
+      const covered = new Set<string>();
+      for (const id of ids) {
+        const q = QUESTION_MAP[id];
+        expect(q, `Missing high-yield question ${id}`).toBeDefined();
+        expect(q.topicId, `${id} wrong topic`).toBe(topic.id);
+        expect(seen.has(id), `Duplicate high-yield question ${id}`).toBe(false);
+        seen.add(id);
+        for (const kw of q.keywords) covered.add(kw);
+      }
+      for (const kw of topic.keywords) {
+        expect(covered.has(kw), `High-yield ${topic.id} missing keyword "${kw}"`).toBe(true);
+      }
     }
   });
 });

@@ -12,6 +12,7 @@ import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
 import { TOPIC_MAP } from './data/topics';
 import { useProgressStore, type StartSessionInput } from './hooks/useProgressStore';
 import {
+  matchesBankFilter,
   selectQuestionsForMockExam,
   selectQuestionsForPractice,
 } from './lib/quizEngine';
@@ -186,7 +187,9 @@ export default function App() {
           ? 'Bộ 1 PTIT'
           : bankFilter === 'official-sources'
             ? 'Bộ 2 Nguồn chính thống'
-            : 'Tất cả 2 bộ';
+            : bankFilter === 'high-yield'
+              ? 'Chọn lọc ra thi (30 câu/chủ đề)'
+              : 'Tất cả 2 bộ';
       return {
         sessionInput: {
           mode: 'practice' as const,
@@ -285,9 +288,7 @@ export default function App() {
   const handleStartWrongReview = useCallback(
     (bankFilter: QuestionBankFilter = store.preferences.selectedBank) => {
       const questions = ALL_QUESTIONS.filter(
-        (q) =>
-          store.questionStats[q.id]?.inWrongBank &&
-          (bankFilter === 'all' || q.bankId === bankFilter)
+        (q) => store.questionStats[q.id]?.inWrongBank && matchesBankFilter(q, bankFilter)
       );
       if (questions.length === 0) return;
       launchOrConfirmSession({
@@ -307,7 +308,7 @@ export default function App() {
     (bankFilter: QuestionBankFilter = store.preferences.selectedBank) => {
       const bookmarkSet = new Set(store.bookmarks);
       const questions = ALL_QUESTIONS.filter(
-        (q) => bookmarkSet.has(q.id) && (bankFilter === 'all' || q.bankId === bankFilter)
+        (q) => bookmarkSet.has(q.id) && matchesBankFilter(q, bankFilter)
       );
       if (questions.length === 0) return;
       launchOrConfirmSession({
@@ -363,9 +364,7 @@ export default function App() {
     }) => {
       const topicSet = new Set(config.topicIds);
       const pool = ALL_QUESTIONS.filter(
-        (q) =>
-          topicSet.has(q.topicId) &&
-          (config.bankFilter === 'all' || q.bankId === config.bankFilter)
+        (q) => topicSet.has(q.topicId) && matchesBankFilter(q, config.bankFilter)
       );
       const picked = selectQuestionsForMockExam(pool, config.questionCount);
       if (picked.length === 0) return;

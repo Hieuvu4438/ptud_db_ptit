@@ -18,6 +18,8 @@ Toàn bộ 777 câu hỏi (cả Bộ 1 và Bộ 2) đã được rà soát theo 
 2. **Bộ 2 · Nguồn Chính thống & Đề mẫu Quốc tế (`240 câu` — 20 câu/chủ đề)**
    - Phân bổ mỗi chủ đề: **7 Dễ · 8 Trung bình · 5 Khó**, đáp án cân bằng tuyệt đối (5A/5B/5C/5D mỗi chủ đề).
    - Tuyển chọn, Việt hóa và đính kèm **câu gốc tiếng Anh + đường dẫn kiểm chứng trực tiếp** từ Google Android Developers (CC BY 4.0), freeCodeCamp Developer Quiz (BSD-3-Clause), OWASP MASVS, MDN Web Docs, The Scrum Guide, Pro Git & Firebase Docs.
+3. **Bộ lọc Chọn lọc ra thi (`360 câu` — đúng `30 câu/chủ đề`)**
+   - Cho phép sinh viên chuyển nhanh trên từng chủ đề sang đúng **30 câu có xác suất ra thi cao nhất** (ưu tiên ảnh đề PTIT, toàn bộ câu chọn nhiều đáp án, câu đọc code và câu chuẩn phủ đủ 100% từ khóa của từng chủ đề), đồng bộ xuyên suốt Dashboard, Thi thử, Tra cứu và Tiến độ.
 
 **Câu chọn nhiều đáp án** dùng các ô chọn độc lập. Một câu được tính đúng khi chọn đủ các phương án đúng và không chọn thừa.
 
