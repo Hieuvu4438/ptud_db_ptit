@@ -1,5 +1,5 @@
 import { hasSelectedOptions } from './lib/answers';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DashboardView } from './components/DashboardView';
@@ -14,7 +14,6 @@ import {
   selectQuestionsForMockExam,
   selectQuestionsForPractice,
 } from './lib/quizEngine';
-import { computeStudyStreak } from './lib/shuffle';
 import type {
   DifficultyFilter,
   Question,
@@ -407,27 +406,11 @@ export default function App() {
   const resolvedView: AppView =
     (view === 'quiz' || view === 'summary') && !store.activeSession ? 'dashboard' : view;
 
-  const sidebarMetrics = useMemo(() => {
-    let mastered = 0;
-    for (const q of ALL_QUESTIONS) {
-      const st = store.questionStats[q.id];
-      if (st?.lastCorrect && !st.inWrongBank) mastered += 1;
-    }
-    const total = ALL_QUESTIONS.length;
-    return {
-      mastered,
-      total,
-      percent: total > 0 ? Math.round((mastered / total) * 100) : 0,
-      streak: computeStudyStreak(store.studyDays),
-      studiedTheoryCount: (store.studiedTheoryTopics ?? []).length,
-    };
-  }, [store.questionStats, store.studyDays, store.studiedTheoryTopics]);
-
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)] lg:flex-row">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Chuyển đến nội dung chính
       </a>
@@ -443,27 +426,22 @@ export default function App() {
           })
         }
         onOpenShortcuts={() => setShowShortcuts(true)}
-        masteryPercent={sidebarMetrics.percent}
-        masteredCount={sidebarMetrics.mastered}
-        totalQuestions={sidebarMetrics.total}
-        studiedTheoryCount={sidebarMetrics.studiedTheoryCount}
-        studyStreak={sidebarMetrics.streak}
+        studiedTheoryCount={(store.studiedTheoryTopics ?? []).length}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        {storageWarning && (
-          <div
-            role="alert"
-            className="border-b border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-2 text-center text-xs font-medium text-[var(--warning)]"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-              {storageWarning}
-            </span>
-          </div>
-        )}
+      {storageWarning && (
+        <div
+          role="alert"
+          className="border-b border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-2 text-center text-xs font-medium text-[var(--warning)]"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+            {storageWarning}
+          </span>
+        </div>
+      )}
 
-        <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1">
         {resolvedView === 'dashboard' && (
           <DashboardView
             store={store}
@@ -586,8 +564,8 @@ export default function App() {
         </Suspense>
       </main>
 
-      <footer className="mt-10 border-t border-[var(--border-default)] bg-[var(--bg-surface)]/70 py-4">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
+      <footer className="mt-12 border-t border-[var(--border-default)] bg-[var(--bg-band)] py-5">
+        <div className="mx-auto flex max-w-[1220px] flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
           <p>
             <strong className="font-semibold text-[var(--text-secondary)]">PTIT MAD Prep</strong> ·
             {` ${ALL_QUESTIONS.length} câu hỏi (2 bộ phân loại · 12 chủ đề)`} · Nguồn mở: Google
@@ -598,7 +576,6 @@ export default function App() {
           </p>
         </div>
       </footer>
-      </div>
 
       <TopicPrepModal
         open={prepTopicInput !== null}

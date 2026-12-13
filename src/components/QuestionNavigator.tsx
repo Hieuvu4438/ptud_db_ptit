@@ -73,11 +73,11 @@ export function QuestionNavigator({
       <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-3">
         <div>
           <h2 className="text-sm font-bold text-[var(--text-primary)]">Bản đồ câu hỏi</h2>
-          <p className="mt-0.5 text-xs tabular-nums text-[var(--text-muted)]">
-            Đã chọn {counts.answered}/{counts.total}
+          <p className="mt-0.5 font-mono text-xs tabular-nums text-[var(--text-muted)]">
+            {counts.answered}/{counts.total} đã chọn
             {session.mode !== 'exam' && (
               <>
-                {' '}· Đúng {counts.correct} · Sai {counts.wrong}
+                {' '}· {counts.correct}✓ · {counts.wrong}✗
               </>
             )}
           </p>
@@ -87,14 +87,14 @@ export function QuestionNavigator({
             type="button"
             onClick={onCloseMobile}
             aria-label="Đóng bản đồ câu hỏi"
-            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden"
+            className="rounded-md p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:hidden"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Lọc danh sách câu hỏi">
+      <div className="mt-3 flex flex-wrap gap-1" role="group" aria-label="Lọc danh sách câu hỏi">
         {filterButtons
           .filter((b) => b.show)
           .map((btn) => {
@@ -105,9 +105,9 @@ export function QuestionNavigator({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(btn.id)}
-                className={`rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition-colors ${
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold tabular-nums transition-colors ${
                   active
-                    ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                    ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -119,7 +119,7 @@ export function QuestionNavigator({
 
       <div className="mt-3 flex-1 overflow-y-auto pr-1">
         {filteredIndices.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[var(--border-default)] p-4 text-center text-xs text-[var(--text-muted)]">
+          <p className="rounded-md border border-dashed border-[var(--border-default)] p-4 text-center text-xs text-[var(--text-muted)]">
             Không có câu hỏi nào thuộc bộ lọc này.
           </p>
         ) : (
@@ -130,7 +130,7 @@ export function QuestionNavigator({
               const isCurrent = idx === session.currentIndex;
 
               let stateClasses =
-                'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] shadow-[var(--shadow-sm)]';
+                'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]';
               let statusText = 'Chưa trả lời';
 
               if (a?.checked) {
@@ -145,7 +145,7 @@ export function QuestionNavigator({
                 }
               } else if (hasSelectedOptions(a)) {
                 stateClasses =
-                  'border-[var(--info-border)] bg-[var(--info-soft)] text-[var(--info)] font-bold';
+                  'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-bold';
                 statusText = 'Đã chọn đáp án';
               }
 
@@ -159,16 +159,16 @@ export function QuestionNavigator({
                   }}
                   aria-label={`Câu ${idx + 1}: ${statusText}${a?.flagged ? ', đã gắn cờ' : ''}`}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className={`relative flex h-9 items-center justify-center rounded-lg border font-mono text-xs tabular-nums transition-all ${stateClasses} ${
+                  className={`relative flex h-8 items-center justify-center rounded-md border font-mono text-xs tabular-nums transition-colors ${stateClasses} ${
                     isCurrent
-                      ? 'ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-surface)]'
+                      ? 'ring-2 ring-[var(--accent-solid)] ring-offset-1 ring-offset-[var(--bg-canvas)]'
                       : ''
                   }`}
                 >
                   <span>{idx + 1}</span>
                   {a?.flagged && (
                     <Flag
-                      className="absolute -top-1 -right-1 h-3 w-3 fill-[var(--warning)] text-[var(--warning)]"
+                      className="absolute -top-1 -right-1 h-2.5 w-2.5 fill-[var(--warning)] text-[var(--warning)]"
                       aria-hidden="true"
                     />
                   )}
@@ -180,7 +180,7 @@ export function QuestionNavigator({
       </div>
 
       <div className="mt-4 border-t border-[var(--border-default)] pt-3">
-        <div className="grid grid-cols-2 gap-y-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+        <div className="grid grid-cols-2 gap-y-1.5 text-[11px] text-[var(--text-muted)]">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border border-[var(--success-border)] bg-[var(--success-soft)]" />
             Đúng
@@ -190,7 +190,7 @@ export function QuestionNavigator({
             Sai
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm border border-[var(--info-border)] bg-[var(--info-soft)]" />
+            <span className="h-2.5 w-2.5 rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)]" />
             Đã chọn
           </span>
           <span className="flex items-center gap-1.5">

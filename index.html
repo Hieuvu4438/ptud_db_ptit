@@ -5,22 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Nền tảng ôn thi trắc nghiệm môn Phát triển Ứng dụng Di động (MAD) PTIT — ngân hàng câu hỏi 12 chủ đề, ôn lý thuyết kèm sơ đồ trực quan, phím tắt bàn phím, lưu checkpoint và thi thử."
+      content="Nền tảng ôn thi trắc nghiệm môn Phát triển Ứng dụng Di động (MAD) PTIT — 777 câu hỏi 12 chủ đề, ôn lý thuyết kèm sơ đồ trực quan, phím tắt bàn phím, lưu checkpoint và thi thử."
     />
     <title>PTIT MAD Prep — Ôn thi Trắc nghiệm Phát triển Ứng dụng Di động</title>
     <script>
       (function () {
         try {
           var raw = localStorage.getItem('ptit-mad-prep-store-v1');
-          var theme = null;
+          var theme = 'light';
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && parsed.preferences && (parsed.preferences.theme === 'dark' || parsed.preferences.theme === 'light')) {
               theme = parsed.preferences.theme;
             }
-          }
-          if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            theme = 'dark';
           }
           if (theme === 'dark') document.documentElement.classList.add('dark');
         } catch (e) {}
@@ -35,11 +32,11 @@
   </head>
   <body>
     <!--
-    THESIS: Tactile Interactive Academy for PTIT mobile-dev exam mastery; refuses flat generic card grids and noisy top-heavy LMS headers.
-    OWN-WORLD: Warm academic stone canvas (#F7F6F2) + recessed sidebar rail (#EFECE6) + crisp white tactile cards with 2px structural bottom edges, PTIT Crimson (#C81E2B) primary actions, 4 disciplined topic-pillar accents, and deep studio dark mode (#0D1117).
-    STORY: Learners immediately see their circular mastery ring, resume any saved checkpoint in one click, drill 12 icon-indexed MAD modules, and enter a distraction-free Zen quiz rail with firm tactile A-D cards.
-    FIRST VIEWPORT: Left 256px LMS sidebar with live mastery widget; asymmetric Bento Command Hero (action controls + animated SVG Mastery Ring + 7-day study rhythm) above segmented bank switcher and 12-module roadmap.
-    FORM: Tactile Interactive Academy (user-pinned choice over grounded roll #3; seed key 7f92345e).
+    THESIS: Swiss Technical Manual & Editorial Grid for PTIT mobile-dev exam mastery; refuses rounded card-soup, pill overload, double sidebars, and dark-slate AI SaaS defaults.
+    OWN-WORLD: Pure studio white canvas (#FFFFFF) + architectural hairline grid (#E4E7EC) + obsidian ink (#0B0E14) + Cobalt Architect accent (#1D4ED8) + PTIT Vermilion monogram mark (#D92D20), paired with pure neutral carbon dark mode (#09090B).
+    STORY: Learners land directly in an uncluttered syllabus index with a single-row 56px header, instant telemetry strip, smart collapsed keyword rows, single-sidebar Theory manual, and distraction-free Quiz stage.
+    FIRST VIEWPORT: 56px single-row top navigation bar, full-width hairline-bordered command header with inline tabular metrics, segmented 3-bank bar, compact filter strip, and sharp 2-column architectural 12-module grid.
+    FORM: Swiss Technical Manual (user-requested full visual world replacement over AI-slop audit; seed key 7f92345e).
     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
     -->
     <div id="root"></div>
