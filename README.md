@@ -21,6 +21,19 @@ Toàn bộ 777 câu hỏi (cả Bộ 1 và Bộ 2) đã được rà soát theo 
 
 **Câu chọn nhiều đáp án** dùng các ô chọn độc lập. Một câu được tính đúng khi chọn đủ các phương án đúng và không chọn thừa.
 
+### Chuyên mục Bộ Đề thi Tuyển chọn (`8 Bộ đề` · Trích từ Ngân hàng 777 câu)
+- **Nhóm 1 · 4 Đề Chuẩn Cuối kỳ PTIT (200 câu độc lập, 0 trùng lặp)**:
+  - **Đề 01 (`50 câu · 40p`)**: Trọng tâm sát đề thực tế (24 ảnh đề PTIT + 14 đề cương + 12 nguồn chuẩn, 12/12 chủ đề).
+  - **Đề 02 (`50 câu · 40p`)**: Nền tảng & Ứng dụng thực tế (0 câu trùng Đề 01, 12/12 chủ đề).
+  - **Đề 03 (`50 câu · 40p`)**: Tình huống kỹ thuật & Đọc code (23 câu có đoạn mã nguồn, 0 câu trùng Đề 01–02).
+  - **Đề 04 (`50 câu · 40p`)**: Chuẩn Quốc tế Google/OWASP & Tổng hợp PTIT (24 câu nguồn chính thống, 0 câu trùng Đề 01–03).
+- **Nhóm 2 · 4 Đề Chuyên đề Thực chiến & Chống mất điểm**:
+  - **Đề 05 (`60 câu · 45p`)**: Sát Ảnh Đề Thực tế PTIT (100% từ kho `MAD-PHOTO`, đúng 5 câu/chủ đề).
+  - **Đề 06 (`42 câu · 35p`)**: Toàn bộ 42 câu Chọn nhiều đáp án trên đủ 12/12 chủ đề.
+  - **Đề 07 (`40 câu · 35p`)**: 100% câu Đọc Code & Debug thực chiến trải đều 12/12 chủ đề.
+  - **Đề 08 (`50 câu · 40p`)**: Bứt tốc Chống bẫy phân hóa 8–10 điểm (30 Khó + 20 Trung bình, 135 từ khóa).
+- Mỗi đề hỗ trợ **Thi bấm giờ** (tính điểm hệ 10, lưu điểm cao nhất & lịch sử từng đề) và **Luyện giải thích ngay** (kèm gợi ý phím `H`).
+
 ### Chuyên mục Ôn Lý thuyết Trực quan (12 Chủ đề)
 - **Tài liệu chuẩn hóa từ nguồn chính thống**: Android Developers, OWASP MASVS, MDN Web Docs, Apple HIG, Martin Fowler, Scrum Guide, Pro Git, Firebase Docs.
 - **Sơ đồ kiến trúc & khái niệm SVG thích ứng Dark/Light Mode** cho đủ 12 chủ đề, kèm bảng so sánh, code mẫu, hộp cảnh báo bẫy phòng thi và checklist ôn nhanh.

@@ -3,9 +3,15 @@ import {
   ALL_QUESTIONS,
   PTIT_BASE_QUESTIONS_BY_TOPIC,
   PTIT_QUESTIONS_BY_TOPIC,
+  QUESTION_MAP,
   QUESTIONS_BY_BANK,
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../src/data/questions';
+import {
+  computeCuratedExamStats,
+  CURATED_EXAM_PAPERS,
+  STANDARD_EXAM_IDS,
+} from '../src/data/curatedExams';
 import { PTIT_PHOTO_QUESTIONS } from '../src/data/questions/photoQuestions';
 import { isOptionIndex } from '../src/lib/answers';
 import { TOPIC_THEORIES, TOPIC_THEORY_MAP } from '../src/data/theory';
@@ -259,6 +265,52 @@ function validateTheoryGuides() {
   console.log(`- Theory Study Guides: ${TOPIC_THEORIES.length}/12 topics validated (100% keyword coverage)`);
 }
 
+function validateCuratedExams() {
+  const seenPaperIds = new Set<string>();
+  const standardQuestionIds = new Set<string>();
+  let standardExpectedTotal = 0;
+
+  for (const paper of CURATED_EXAM_PAPERS) {
+    if (seenPaperIds.has(paper.id)) {
+      fail(`Duplicate curated exam ID: ${paper.id}`);
+    }
+    seenPaperIds.add(paper.id);
+
+    const uniqueInPaper = new Set<string>();
+    for (const qId of paper.questionIds) {
+      if (!QUESTION_MAP[qId]) {
+        fail(`Curated exam ${paper.id} references unknown question ID: ${qId}`);
+      }
+      if (uniqueInPaper.has(qId)) {
+        fail(`Curated exam ${paper.id} contains duplicate question ID: ${qId}`);
+      }
+      uniqueInPaper.add(qId);
+    }
+
+    const stats = computeCuratedExamStats(paper, QUESTION_MAP);
+    if (stats.total !== paper.questionIds.length) {
+      fail(`Curated exam ${paper.id} resolved ${stats.total}/${paper.questionIds.length} questions`);
+    }
+    if (stats.topicCounts.length !== TOPICS.length) {
+      fail(`Curated exam ${paper.id} covers only ${stats.topicCounts.length}/12 topics`);
+    }
+
+    if ((STANDARD_EXAM_IDS as readonly string[]).includes(paper.id)) {
+      standardExpectedTotal += paper.questionIds.length;
+      for (const qId of paper.questionIds) {
+        if (standardQuestionIds.has(qId)) {
+          fail(`Standard exam ${paper.id} overlaps with another standard exam on question ${qId}`);
+        }
+        standardQuestionIds.add(qId);
+      }
+    }
+  }
+
+  console.log(
+    `- Curated Exam Papers: ${CURATED_EXAM_PAPERS.length} papers validated (4 standard disjoint = ${standardQuestionIds.size}/${standardExpectedTotal} unique Qs, all 12/12 topics covered)`
+  );
+}
+
 console.log('\n=== PTIT MAD Multi-Bank & Theory Validation ===');
 for (const topic of TOPICS) {
   const baseCount = PTIT_BASE_QUESTIONS_BY_TOPIC[topic.id].length;
@@ -275,6 +327,7 @@ validateBankCollection(
 );
 validateBankCollection('Bộ 2 · Nguồn chính thống', SOURCED_QUESTIONS_BY_TOPIC, () => EXPECTED_SOURCED_PER_TOPIC, true);
 validateTheoryGuides();
+validateCuratedExams();
 
 console.log(
   `Total questions: ${ALL_QUESTIONS.length} (PTIT: ${QUESTIONS_BY_BANK['ptit-curated'].length}, Sourced: ${QUESTIONS_BY_BANK['official-sources'].length})`

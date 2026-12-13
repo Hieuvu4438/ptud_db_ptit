@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Clock,
+  FileCheck2,
   Flag,
   Home,
   Lightbulb,
@@ -33,6 +34,7 @@ interface SummaryViewProps {
   onRetryWrong: () => void;
   onRestartReshuffle: () => void;
   onPracticeTopic: (topicId: TopicId) => void;
+  onBackToExamPapers?: () => void;
   onBackToDashboard: () => void;
 }
 
@@ -41,6 +43,7 @@ export function SummaryView({
   onRetryWrong,
   onRestartReshuffle,
   onPracticeTopic,
+  onBackToExamPapers,
   onBackToDashboard,
 }: SummaryViewProps) {
   const metrics = useMemo(() => computeSessionMetrics(session, QUESTION_MAP), [session]);
@@ -129,6 +132,17 @@ export function SummaryView({
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Làm lại đề mới</span>
               </button>
+
+              {onBackToExamPapers && (
+                <button
+                  type="button"
+                  onClick={onBackToExamPapers}
+                  className="btn-secondary inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium"
+                >
+                  <FileCheck2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Về Bộ đề thi</span>
+                </button>
+              )}
 
               <button
                 type="button"

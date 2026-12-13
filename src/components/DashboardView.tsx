@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
+  FileCheck2,
   GraduationCap,
   Play,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
+import { CURATED_EXAM_PAPERS } from '../data/curatedExams';
 import { QUESTION_BANK_MAP, QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK, QUESTIONS_BY_TOPIC } from '../data/questions';
 import { TOPICS } from '../data/topics';
@@ -42,6 +44,7 @@ interface DashboardViewProps {
   onStartBookmarkReview: (bankFilter: QuestionBankFilter) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
+  onOpenExamPapers: () => void;
   onOpenExamSetup: () => void;
   onOpenTheory: (topicId?: TopicId) => void;
   onTogglePreference: (key: 'shuffleQuestions' | 'shuffleOptions') => void;
@@ -91,6 +94,7 @@ export function DashboardView({
   onStartBookmarkReview,
   onResumeSession,
   onDiscardSession,
+  onOpenExamPapers,
   onOpenExamSetup,
   onOpenTheory,
   onTogglePreference,
@@ -194,10 +198,22 @@ export function DashboardView({
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={onOpenExamSetup}
+                  onClick={onOpenExamPapers}
                   className="btn-primary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold"
                 >
-                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Bộ đề thi</span>
+                  <span className="font-mono text-xs tabular-nums opacity-80">
+                    {CURATED_EXAM_PAPERS.length} đề
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenExamSetup}
+                  className="btn-secondary inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold"
+                >
+                  <ClipboardCheck className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                   <span>Thi thử Tổng hợp</span>
                 </button>
 

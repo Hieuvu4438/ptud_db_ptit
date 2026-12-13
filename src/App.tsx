@@ -1,5 +1,5 @@
 import { hasSelectedOptions } from './lib/answers';
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { DashboardView } from './components/DashboardView';
@@ -7,6 +7,7 @@ import { Header, type AppView } from './components/Header';
 import { QuizView } from './components/QuizView';
 import type { PendingTopicQuizContext } from './components/TheoryStudyView';
 import { TopicPrepModal } from './components/TopicPrepModal';
+import { CURATED_EXAM_PAPERS, resolveCuratedExamQuestions } from './data/curatedExams';
 import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
 import { TOPIC_MAP } from './data/topics';
 import { useProgressStore, type StartSessionInput } from './hooks/useProgressStore';
@@ -15,6 +16,7 @@ import {
   selectQuestionsForPractice,
 } from './lib/quizEngine';
 import type {
+  CuratedExamPaper,
   DifficultyFilter,
   Question,
   QuestionBankFilter,
@@ -22,6 +24,9 @@ import type {
   TopicId,
 } from './types/quiz';
 
+const ExamPapersView = lazy(() =>
+  import('./components/ExamPapersView').then((m) => ({ default: m.ExamPapersView }))
+);
 const ExamSetupView = lazy(() =>
   import('./components/ExamSetupView').then((m) => ({ default: m.ExamSetupView }))
 );
@@ -316,6 +321,38 @@ export default function App() {
     [store.bookmarks, store.preferences.selectedBank, launchOrConfirmSession]
   );
 
+  const handleStartCuratedExam = useCallback(
+    (paper: CuratedExamPaper, mode: 'exam' | 'practice', shuffleQuestions: boolean) => {
+      const questions = resolveCuratedExamQuestions(paper, QUESTION_MAP);
+      if (questions.length === 0) return;
+      launchOrConfirmSession({
+        mode,
+        title: `${paper.code} · ${paper.title}`,
+        subtitle:
+          mode === 'exam'
+            ? `${questions.length} câu · ${paper.durationMinutes} phút · Bộ đề tuyển chọn`
+            : `${questions.length} câu · Luyện giải thích ngay · Bộ đề tuyển chọn`,
+        questions,
+        examPaperId: paper.id,
+        shuffleQuestions,
+        shuffleOptions: mode === 'exam' ? true : store.preferences.shuffleOptions,
+        timeLimitSeconds: mode === 'exam' ? paper.durationMinutes * 60 : undefined,
+      });
+    },
+    [launchOrConfirmSession, store.preferences.shuffleOptions]
+  );
+
+  const completedExamPapersCount = useMemo(() => {
+    const validPaperIds = new Set(CURATED_EXAM_PAPERS.map((p) => p.id));
+    const completed = new Set<string>();
+    for (const entry of store.history) {
+      if (entry.examPaperId && validPaperIds.has(entry.examPaperId)) {
+        completed.add(entry.examPaperId);
+      }
+    }
+    return completed.size;
+  }, [store.history]);
+
   const handleStartExam = useCallback(
     (config: {
       title: string;
@@ -427,6 +464,8 @@ export default function App() {
         }
         onOpenShortcuts={() => setShowShortcuts(true)}
         studiedTheoryCount={(store.studiedTheoryTopics ?? []).length}
+        completedExamPapersCount={completedExamPapersCount}
+        totalExamPapersCount={CURATED_EXAM_PAPERS.length}
       />
 
       {storageWarning && (
@@ -452,6 +491,7 @@ export default function App() {
             onStartBookmarkReview={handleStartBookmarkReview}
             onResumeSession={() => setView('quiz')}
             onDiscardSession={() => setShowDiscardConfirm(true)}
+            onOpenExamPapers={() => setView('exam-papers')}
             onOpenExamSetup={() => setView('exam-setup')}
             onOpenTheory={handleOpenTheory}
             onTogglePreference={(key) =>
@@ -525,7 +565,19 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onPracticeTopic={(topicId) => handleRequestTopicPractice(topicId, 'all', 'all')}
+              onBackToExamPapers={
+                store.activeSession.examPaperId ? () => setView('exam-papers') : undefined
+              }
               onBackToDashboard={() => setView('dashboard')}
+            />
+          )}
+
+          {resolvedView === 'exam-papers' && (
+            <ExamPapersView
+              store={store}
+              onStartCuratedExam={handleStartCuratedExam}
+              onResumeSession={() => setView('quiz')}
+              onOpenCustomExam={() => setView('exam-setup')}
             />
           )}
 
@@ -533,6 +585,7 @@ export default function App() {
             <ExamSetupView
               defaultBank={store.preferences.selectedBank}
               onStartExam={handleStartExam}
+              onOpenExamPapers={() => setView('exam-papers')}
             />
           )}
 
@@ -568,7 +621,7 @@ export default function App() {
         <div className="mx-auto flex max-w-[1220px] flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
           <p>
             <strong className="font-semibold text-[var(--text-secondary)]">PTIT MAD Prep</strong> ·
-            {` ${ALL_QUESTIONS.length} câu hỏi (2 bộ phân loại · 12 chủ đề)`} · Nguồn mở: Google
+            {` ${ALL_QUESTIONS.length} câu hỏi (2 bộ phân loại · 12 chủ đề · ${CURATED_EXAM_PAPERS.length} bộ đề thi)`} · Nguồn mở: Google
             Android Developers (CC BY 4.0), freeCodeCamp (BSD-3-Clause), OWASP MASVS & MDN
           </p>
           <p className="shrink-0">

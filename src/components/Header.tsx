@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ClipboardCheck,
+  FileCheck2,
   GraduationCap,
   History,
   Keyboard,
@@ -14,6 +15,7 @@ import type { QuizSession } from '../types/quiz';
 export type AppView =
   | 'dashboard'
   | 'theory'
+  | 'exam-papers'
   | 'quiz'
   | 'summary'
   | 'exam-setup'
@@ -28,6 +30,8 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onOpenShortcuts: () => void;
   studiedTheoryCount?: number;
+  completedExamPapersCount?: number;
+  totalExamPapersCount?: number;
 }
 
 const NAV_ITEMS: Array<{
@@ -38,6 +42,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'dashboard', label: 'Lộ trình 12 chủ đề', shortLabel: '12 chủ đề', icon: LayoutGrid },
   { id: 'theory', label: 'Ôn lý thuyết', shortLabel: 'Lý thuyết', icon: GraduationCap },
+  { id: 'exam-papers', label: 'Đề thi', shortLabel: 'Đề thi', icon: FileCheck2 },
   { id: 'exam-setup', label: 'Thi thử', shortLabel: 'Thi thử', icon: ClipboardCheck },
   { id: 'study-hub', label: 'Từ khóa & Tra cứu', shortLabel: 'Tra cứu', icon: BookOpen },
   { id: 'progress', label: 'Tiến độ', shortLabel: 'Tiến độ', icon: History },
@@ -51,6 +56,8 @@ export function Header({
   onToggleTheme,
   onOpenShortcuts,
   studiedTheoryCount = 0,
+  completedExamPapersCount = 0,
+  totalExamPapersCount = 8,
 }: HeaderProps) {
   const hasPausedSession = Boolean(
     activeSession && !activeSession.completed && currentView !== 'quiz'
@@ -85,6 +92,8 @@ export function Header({
           {NAV_ITEMS.map((item) => {
             const isActive = currentView === item.id;
             const showTheoryBadge = item.id === 'theory' && studiedTheoryCount > 0;
+            const showExamPapersBadge =
+              item.id === 'exam-papers' && completedExamPapersCount > 0;
             return (
               <button
                 key={item.id}
@@ -102,6 +111,11 @@ export function Header({
                 {showTheoryBadge && (
                   <span className="hidden rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[var(--text-secondary)] lg:inline">
                     {studiedTheoryCount}/12
+                  </span>
+                )}
+                {showExamPapersBadge && (
+                  <span className="hidden rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[var(--text-secondary)] lg:inline">
+                    {completedExamPapersCount}/{totalExamPapersCount}
                   </span>
                 )}
                 {isActive && (

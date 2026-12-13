@@ -239,4 +239,42 @@ describe('PTIT MAD Prep — Full User Flows, Theory Study, Hints & Keyboard Ergo
     expect(link).toHaveAttribute('target', '_blank');
     expect(link.getAttribute('href')).toMatch(/^https:\/\//);
   });
+
+  it('opens the Curated Exam Papers section, expands a blueprint, runs Exam 01, and tracks completion', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' });
+    await user.click(within(nav).getByRole('button', { name: /^Đề thi/i }));
+
+    expect(
+      await screen.findByRole('heading', { name: /Bộ Đề thi Trọng tâm MAD PTIT/i })
+    ).toBeInTheDocument();
+
+    // Expand blueprint matrix on first exam
+    const matrixButtons = screen.getAllByRole('button', { name: /Xem ma trận đề/i });
+    expect(matrixButtons).toHaveLength(8);
+    await user.click(matrixButtons[0]);
+    expect(screen.getByText(/Tiêu chí tuyển chọn đề/i)).toBeInTheDocument();
+
+    // Start Exam 01 in timed exam mode
+    const timedButtons = screen.getAllByRole('button', { name: /Thi bấm giờ/i });
+    await user.click(timedButtons[0]);
+
+    expect(screen.getByRole('timer')).toBeInTheDocument();
+    expect(screen.getByText(/ĐỀ 01/i)).toBeInTheDocument();
+
+    // Answer Q1 and submit
+    fireEvent.keyDown(window, { key: '1' });
+    await user.click(screen.getByRole('button', { name: /Nộp bài thi/i }));
+    const dialog = screen.getByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: /Nộp bài ngay/i }));
+
+    // Summary shows "Về Bộ đề thi" button -> clicking returns to Exam Papers with best score tracked
+    const backToExamsBtn = await screen.findByRole('button', { name: /Về Bộ đề thi/i });
+    await user.click(backToExamsBtn);
+
+    expect(await screen.findByText(/Cao nhất \d+\.\d\/10 · 1 lần/i)).toBeInTheDocument();
+    expect(screen.getByText(/Kết quả làm Bộ đề tuyển chọn gần đây/i)).toBeInTheDocument();
+  });
 });

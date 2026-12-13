@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Check, ClipboardCheck, Clock, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, ClipboardCheck, Clock, FileCheck2, Play, ShieldCheck } from 'lucide-react';
+import { CURATED_EXAM_PAPERS } from '../data/curatedExams';
 import { QUESTION_BANKS } from '../data/banks';
 import { ALL_QUESTIONS, QUESTIONS_BY_BANK } from '../data/questions';
 import { TOPICS } from '../data/topics';
@@ -49,9 +50,10 @@ interface ExamSetupViewProps {
     topicIds: TopicId[];
     bankFilter: QuestionBankFilter;
   }) => void;
+  onOpenExamPapers?: () => void;
 }
 
-export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) {
+export function ExamSetupView({ defaultBank, onStartExam, onOpenExamPapers }: ExamSetupViewProps) {
   const [bankFilter, setBankFilter] = useState<QuestionBankFilter>(defaultBank);
   const [selectedPreset, setSelectedPreset] = useState<string>('standard-50');
   const [customCount, setCustomCount] = useState<number>(40);
@@ -90,14 +92,27 @@ export function ExamSetupView({ defaultBank, onStartExam }: ExamSetupViewProps) 
   return (
     <div>
       <div className="border-b border-[var(--border-default)] bg-[var(--bg-band)]">
-        <div className="mx-auto max-w-[1220px] px-4 py-6 sm:px-6">
-          <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
-            Thi thử Tổng hợp Trắc nghiệm MAD
-          </h1>
-          <p className="mt-1.5 max-w-[66ch] text-sm text-[var(--text-secondary)]">
-            Hệ thống tự động bốc câu hỏi phân tầng đều qua các chủ đề đã chọn, xáo trộn đáp án A–D
-            và chấm điểm hệ 10 kèm phân tích điểm yếu ngay khi nộp bài.
-          </p>
+        <div className="mx-auto flex max-w-[1220px] flex-col gap-3 px-4 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">
+              Thi thử Tổng hợp Trắc nghiệm MAD
+            </h1>
+            <p className="mt-1.5 max-w-[66ch] text-sm text-[var(--text-secondary)]">
+              Hệ thống tự động bốc câu hỏi phân tầng đều qua các chủ đề đã chọn, xáo trộn đáp án A–D
+              và chấm điểm hệ 10 kèm phân tích điểm yếu ngay khi nộp bài.
+            </p>
+          </div>
+          {onOpenExamPapers && (
+            <button
+              type="button"
+              onClick={onOpenExamPapers}
+              className="btn-secondary inline-flex shrink-0 items-center gap-1.5 self-start rounded-md px-3.5 py-2 text-xs font-semibold sm:self-end"
+            >
+              <FileCheck2 className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <span>Xem {CURATED_EXAM_PAPERS.length} bộ đề thi tuyển chọn</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

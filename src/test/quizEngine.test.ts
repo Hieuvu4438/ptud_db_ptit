@@ -234,7 +234,37 @@ describe('Quiz Engine & Persistence', () => {
 
     const sanitized = sanitizeStore({
       studiedTheoryTopics: ['MAD-MVP', 'INVALID-TOPIC', 'MAD-MVP', 'MAD-SEC'],
+      history: [
+        {
+          id: 'h_exam_1',
+          mode: 'exam',
+          title: 'ĐỀ 01',
+          examPaperId: 'exam-ptit-01',
+          totalQuestions: 50,
+          answeredCount: 50,
+          correctCount: 42,
+          accuracyPercent: 84,
+          scoreOutOf10: 8.4,
+          durationSeconds: 1200,
+          completedAt: Date.now(),
+        },
+        {
+          id: 'h_exam_bad',
+          mode: 'exam',
+          title: 'Hostile',
+          examPaperId: 'constructor',
+          totalQuestions: 10,
+          answeredCount: 10,
+          correctCount: 5,
+          accuracyPercent: 50,
+          scoreOutOf10: 5,
+          durationSeconds: 100,
+          completedAt: Date.now(),
+        },
+      ],
     });
     expect(sanitized.studiedTheoryTopics).toEqual(['MAD-MVP', 'MAD-SEC']);
+    expect(sanitized.history[0].examPaperId).toBe('exam-ptit-01');
+    expect(sanitized.history[1].examPaperId).toBeUndefined();
   });
 });

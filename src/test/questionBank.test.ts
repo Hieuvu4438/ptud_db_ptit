@@ -3,10 +3,16 @@ import {
   ALL_QUESTIONS,
   PTIT_BASE_QUESTIONS_BY_TOPIC,
   PTIT_QUESTIONS_BY_TOPIC,
+  QUESTION_MAP,
   QUESTIONS_BY_BANK,
   QUESTIONS_BY_TOPIC,
   SOURCED_QUESTIONS_BY_TOPIC,
 } from '../data/questions';
+import {
+  computeCuratedExamStats,
+  CURATED_EXAM_PAPERS,
+  STANDARD_EXAM_IDS,
+} from '../data/curatedExams';
 import { PTIT_PHOTO_QUESTIONS } from '../data/questions/photoQuestions';
 import { TOPIC_THEORIES, TOPIC_THEORY_MAP } from '../data/theory';
 import { TOPICS } from '../data/topics';
@@ -213,6 +219,56 @@ describe('PTIT MAD Multi-Bank Question Integrity', () => {
       for (const kw of topic.keywords) {
         expect(covered.has(kw), `Theory ${topic.id} missing keyword "${kw}"`).toBe(true);
       }
+    }
+  });
+
+  it('validates all 8 curated exam papers strictly reference existing bank questions with disjoint standard exams', () => {
+    expect(CURATED_EXAM_PAPERS).toHaveLength(8);
+    const paperIds = new Set<string>();
+    const standardSeen = new Set<string>();
+
+    for (const paper of CURATED_EXAM_PAPERS) {
+      expect(paperIds.has(paper.id), `Duplicate paper id: ${paper.id}`).toBe(false);
+      paperIds.add(paper.id);
+
+      const inPaper = new Set<string>();
+      for (const qId of paper.questionIds) {
+        expect(QUESTION_MAP[qId], `Missing question ${qId} in ${paper.id}`).toBeDefined();
+        expect(inPaper.has(qId), `Duplicate question ${qId} in ${paper.id}`).toBe(false);
+        inPaper.add(qId);
+      }
+
+      const stats = computeCuratedExamStats(paper, QUESTION_MAP);
+      expect(stats.total).toBe(paper.questionIds.length);
+      expect(stats.topicCounts).toHaveLength(12);
+
+      if ((STANDARD_EXAM_IDS as readonly string[]).includes(paper.id)) {
+        expect(paper.questionIds).toHaveLength(50);
+        for (const qId of paper.questionIds) {
+          expect(standardSeen.has(qId), `Overlap ${qId} in ${paper.id}`).toBe(false);
+          standardSeen.add(qId);
+        }
+      }
+    }
+
+    expect(standardSeen.size).toBe(200);
+
+    // Verify focused exams meet their exact blueprint guarantees
+    const multiPaper = CURATED_EXAM_PAPERS.find((p) => p.id === 'exam-multi-answer')!;
+    const allMultiIds = ALL_QUESTIONS.filter((q) => Boolean(q.correctIndices)).map((q) => q.id);
+    expect(multiPaper.questionIds).toHaveLength(allMultiIds.length);
+    for (const qId of multiPaper.questionIds) {
+      expect(QUESTION_MAP[qId].correctIndices?.length ?? 0).toBeGreaterThanOrEqual(2);
+    }
+
+    const codePaper = CURATED_EXAM_PAPERS.find((p) => p.id === 'exam-code-debug')!;
+    for (const qId of codePaper.questionIds) {
+      expect(Boolean(QUESTION_MAP[qId].codeSnippet)).toBe(true);
+    }
+
+    const photoPaper = CURATED_EXAM_PAPERS.find((p) => p.id === 'exam-photo-core')!;
+    for (const qId of photoPaper.questionIds) {
+      expect(qId.startsWith('MAD-PHOTO-')).toBe(true);
     }
   });
 });
