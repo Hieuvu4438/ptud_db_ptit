@@ -120,6 +120,7 @@ export interface CreateSessionParams {
   bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
+  examPaperId?: string;
   difficultyFilter?: DifficultyFilter;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
@@ -160,6 +161,7 @@ export function createQuizSession(params: CreateSessionParams): QuizSession {
     bankFilter: params.bankFilter,
     topicId: params.topicId,
     keyword: params.keyword,
+    examPaperId: params.examPaperId,
     difficultyFilter: params.difficultyFilter ?? 'all',
     items,
     attempts,
@@ -458,6 +460,7 @@ export function buildHistoryEntry(
     mode: session.mode,
     title: session.title,
     topicId: session.topicId,
+    examPaperId: session.examPaperId,
     totalQuestions: metrics.total,
     answeredCount: metrics.answered,
     correctCount: metrics.correct,

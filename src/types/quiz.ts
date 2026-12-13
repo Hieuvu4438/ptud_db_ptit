@@ -67,6 +67,22 @@ export interface Question extends RawQuestion {
   bankId: QuestionBankId;
 }
 
+export type CuratedExamCategory = 'standard' | 'focused';
+
+export interface CuratedExamPaper {
+  id: string;
+  code: string;
+  category: CuratedExamCategory;
+  title: string;
+  subtitle: string;
+  description: string;
+  selectionCriteria: string;
+  durationMinutes: number;
+  recommended?: boolean;
+  badge?: string;
+  questionIds: readonly string[];
+}
+
 export type StudyMode = 'practice' | 'exam' | 'wrong-review' | 'bookmarked' | 'keyword';
 
 export type DifficultyFilter = 'all' | Difficulty;
@@ -103,6 +119,7 @@ export interface QuizSession {
   bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
+  examPaperId?: string;
   difficultyFilter: DifficultyFilter;
   items: SessionQuestionItem[];
   attempts: Record<string, QuestionAttempt>;
@@ -132,6 +149,7 @@ export interface SessionHistoryEntry {
   mode: StudyMode;
   title: string;
   topicId?: TopicId;
+  examPaperId?: string;
   totalQuestions: number;
   answeredCount: number;
   correctCount: number;

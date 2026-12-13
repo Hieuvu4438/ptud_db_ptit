@@ -215,6 +215,10 @@ function sanitizeSession(
     bankFilter: isValidBankFilter(raw.bankFilter) ? raw.bankFilter : undefined,
     topicId: isValidTopicId(raw.topicId) ? raw.topicId : undefined,
     keyword: typeof raw.keyword === 'string' ? clampString(raw.keyword, '', 80) || undefined : undefined,
+    examPaperId:
+      typeof raw.examPaperId === 'string' && !FORBIDDEN_KEYS.has(raw.examPaperId)
+        ? clampString(raw.examPaperId, '', 80) || undefined
+        : undefined,
     difficultyFilter:
       raw.difficultyFilter === 'easy' ||
       raw.difficultyFilter === 'medium' ||
@@ -256,6 +260,10 @@ function sanitizeHistoryEntry(raw: unknown): SessionHistoryEntry | null {
     mode: isValidStudyMode(raw.mode) ? raw.mode : 'practice',
     title: clampString(raw.title, 'Phiên ôn tập'),
     topicId: isValidTopicId(raw.topicId) ? raw.topicId : undefined,
+    examPaperId:
+      typeof raw.examPaperId === 'string' && !FORBIDDEN_KEYS.has(raw.examPaperId)
+        ? clampString(raw.examPaperId, '', 80) || undefined
+        : undefined,
     totalQuestions,
     answeredCount,
     correctCount,

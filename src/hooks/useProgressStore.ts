@@ -40,6 +40,7 @@ export interface StartSessionInput {
   bankFilter?: QuestionBankFilter;
   topicId?: TopicId;
   keyword?: string;
+  examPaperId?: string;
   difficultyFilter?: DifficultyFilter;
   shuffleQuestions?: boolean;
   shuffleOptions?: boolean;
@@ -143,6 +144,7 @@ export function useProgressStore() {
         bankFilter: input.bankFilter,
         topicId: input.topicId,
         keyword: input.keyword,
+        examPaperId: input.examPaperId,
         difficultyFilter: input.difficultyFilter,
         shuffleQuestions: input.shuffleQuestions ?? prev.preferences.shuffleQuestions,
         shuffleOptions: input.shuffleOptions ?? prev.preferences.shuffleOptions,
@@ -334,6 +336,7 @@ export function useProgressStore() {
         bankFilter: s.bankFilter,
         topicId: s.topicId,
         keyword: s.keyword,
+        examPaperId: s.examPaperId,
         difficultyFilter: s.difficultyFilter,
         shuffleQuestions: reshuffle ? true : s.shuffleQuestions,
         shuffleOptions: reshuffle ? true : s.shuffleOptions,
